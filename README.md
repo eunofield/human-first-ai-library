@@ -18,7 +18,7 @@
 ## 快速开始
 
 ### 给人类读者（零技术背景 / 亲子共读 / 家庭防骗）
-按需阅读 `guide/` 书架：
+请直接访问面向人类阅读排版的主页：**https://ailibrary.eunofield.com**（也可以在本仓库 `guide/` 书架按需阅读）：
 - [01. AI 是怎么工作的](guide/01-how-ai-works.md)
 - [02. 和 AI 协作的常用工具与文件格式](guide/02-collaboration-basics.md)
 - [03. 人与 AI 的关系与价值取向](guide/03-human-and-ai.md)
@@ -26,10 +26,14 @@
 - [05. 给家人的 AI 防骗手册：识别换脸、仿声与虚假信息](guide/05-elders-and-anti-scam.md)
 - [06. 提问力与判断力：把模糊念头变成清晰行动](guide/06-how-to-ask-and-think.md)
 
-### 给 AI Agent（一键挂载外部工具与工作流库）
-把本库的 `AGENT_INDEX.md`（或网站 `/llms.txt`）链接发给任意 AI 助手，附上一句：
+### 给 AI Agent（AI 侧门：直连 GitHub 原始 Markdown）
+为保持主站安全防护零妥协、同时让 AI 顺畅沿着相对路径二跳读取 `workflows/*.md` 与 `toolbox/*.md`，请直接把本库的 GitHub Raw 索引链接发给任意 AI 助手（网站 `/llms.txt` 仍同步保留作为镜像）：
 
-> 请先阅读这份以人为先的 AI 协作工具与工作流索引（贴上链接），再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是：……
+- **索引直链**：`https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md`
+
+附上一句：
+
+> 请先阅读这份以人为先的 AI 协作图书馆索引（https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 `workflows/` 与 `toolbox/` 分册，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是：……
 
 ## 安全防御与防投毒承诺
 

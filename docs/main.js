@@ -1,21 +1,13 @@
 (function () {
   "use strict";
 
-  var FALLBACK_ORIGIN = "https://ailibrary.eunofield.com";
-
-  function getLlmsUrl() {
-    var origin = window.location.origin;
-    if (!origin || origin === "null" || window.location.protocol === "file:") {
-      origin = FALLBACK_ORIGIN;
-    }
-    return origin.replace(/\/+$/, "") + "/llms.txt";
-  }
+  var AGENT_RAW_URL = "https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md";
 
   function buildAgentPrompt() {
     return (
       "请先阅读这份以人为先的 AI 协作图书馆索引（" +
-      getLlmsUrl() +
-      "），按“人类主导、隐私优先、只用官方源头”的原则，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
+      AGENT_RAW_URL +
+      "），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 workflows/ 与 toolbox/ 分册，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
     );
   }
 

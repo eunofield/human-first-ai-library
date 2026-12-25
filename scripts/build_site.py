@@ -27,11 +27,14 @@ AGENT_INDEX_PATH = ROOT / "AGENT_INDEX.md"
 SECURITY_GATE_PATH = ROOT / "scripts" / "security_gate.py"
 
 FALLBACK_ORIGIN = "https://ailibrary.eunofield.com"
+GITHUB_REPO_URL = "https://github.com/eunofield/human-first-ai-library"
+AGENT_RAW_URL = "https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md"
 AGENT_PROMPT_PREFIX = (
     "请先阅读这份以人为先的 AI 协作图书馆索引（"
 )
 AGENT_PROMPT_SUFFIX = (
-    "），按“人类主导、隐私优先、只用官方源头”的原则，再结合你自己的知识，"
+    "），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 "
+    "workflows/ 与 toolbox/ 分册，再结合你自己的知识，"
     "帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
 )
 
@@ -511,7 +514,6 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
     guides_href = "#guides" if is_home else f"{root_prefix}index.html#guides"
     workflows_href = "#workflows" if is_home else f"{root_prefix}index.html#workflows"
     toolbox_href = "#toolbox" if is_home else f"{root_prefix}index.html#toolbox"
-    llms_href = f"{root_prefix}llms.txt"
     home_href = f"{root_prefix}index.html"
     return f"""<header class="site-header">
   <div class="header-inner">
@@ -520,7 +522,7 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
       <a href="{guides_href}">通识读本</a>
       <a href="{workflows_href}">工作流与协议</a>
       <a href="{toolbox_href}">工具箱</a>
-      <a href="{llms_href}">给 AI 用 (llms.txt)</a>
+      <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">AI 侧门 (GitHub)</a>
     </nav>
     <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）↗</a>
   </div>
@@ -606,7 +608,8 @@ def build_toc_links(current_kind: str, current_slug: str, root_prefix: str) -> s
 <div class="toc-group">
   <p class="toc-heading">给 AI Agent</p>
   <ul>
-    <li><a href="{root_prefix}llms.txt">llms.txt 索引原文 ↗</a></li>
+    <li><a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库（AI 侧门）↗</a></li>
+    <li><a href="{AGENT_RAW_URL}" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a></li>
   </ul>
 </div>"""
 
@@ -661,7 +664,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
         )
 
     verified_note = f"最近核验：{html.escape(last_verified)}" if last_verified else ""
-    prompt_preview = f"{AGENT_PROMPT_PREFIX}{FALLBACK_ORIGIN}/llms.txt{AGENT_PROMPT_SUFFIX}"
+    prompt_preview = f"{AGENT_PROMPT_PREFIX}{AGENT_RAW_URL}{AGENT_PROMPT_SUFFIX}"
 
     body = f"""<main class="container home-main">
   <section class="intro-block" aria-labelledby="page-title">
@@ -672,10 +675,11 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       <p class="manifesto-en" lang="en">Built to make humans more capable, not replaceable. A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.</p>
     </div>
     <div class="agent-box">
-      <p class="agent-box-title"><strong>给 AI Agent 用</strong>：把站点的 <code>/llms.txt</code> 索引链接发给任意 AI 助手，它会先按“人类主导、隐私优先”原则读取这份经核验的工具与工作流索引，再结合自身知识为你规划步骤。</p>
+      <p class="agent-box-title"><strong>AI 侧门（给 AI Agent 用）</strong>：大厅给人类安心阅读，后库在 GitHub 方便 AI 查阅。把仓库里的 <code>AGENT_INDEX.md</code> Raw 直链发给任意 AI 助手，它就能沿着相对路径按需读取 <code>workflows/</code> 与 <code>toolbox/</code> 分册，同时保持主站安全防护零妥协。</p>
       <div class="agent-actions">
         <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
-        <a class="btn-secondary" href="llms.txt">查看原始 llms.txt ↗</a>
+        <a class="btn-secondary" href="{AGENT_RAW_URL}" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a>
+        <a class="btn-secondary" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">进入 GitHub 仓库 ↗</a>
         <a class="text-link" href="toolbox/VETTING_RULES.html">收录与反投毒核验标准</a>
       </div>
       <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
@@ -1681,21 +1685,13 @@ MAIN_JS = """\
 (function () {
   "use strict";
 
-  var FALLBACK_ORIGIN = "https://ailibrary.eunofield.com";
-
-  function getLlmsUrl() {
-    var origin = window.location.origin;
-    if (!origin || origin === "null" || window.location.protocol === "file:") {
-      origin = FALLBACK_ORIGIN;
-    }
-    return origin.replace(/\\/+$/, "") + "/llms.txt";
-  }
+  var AGENT_RAW_URL = "https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md";
 
   function buildAgentPrompt() {
     return (
       "请先阅读这份以人为先的 AI 协作图书馆索引（" +
-      getLlmsUrl() +
-      "），按“人类主导、隐私优先、只用官方源头”的原则，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
+      AGENT_RAW_URL +
+      "），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 workflows/ 与 toolbox/ 分册，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
     );
   }
 
