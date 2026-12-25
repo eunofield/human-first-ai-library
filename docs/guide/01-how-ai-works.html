@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01. AI 是怎么工作的 · AI百宝箱</title>
+  <meta name="description" content="AI百宝箱：01. AI 是怎么工作的（晴旷之野 Eunofield 出品，个人与非商业免费）。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="../index.html">AI百宝箱 · AI Toolbox</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html#guides">通识读本</a>
+      <a href="../index.html#toolbox">工具箱</a>
+      <a href="../llms.txt">给 AI 用 (llms.txt)</a>
+    </nav>
+    <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）↗</a>
+  </div>
+</header>
+<div class="container doc-layout">
+  <aside class="doc-sidebar" aria-label="目录">
+    <nav class="desktop-toc">
+      <div class="toc-group">
+  <p class="toc-heading">通识读本</p>
+  <ul><li><a href="../guide/01-how-ai-works.html" class="is-active" aria-current="page">01. AI 是怎么工作的</a></li><li><a href="../guide/02-collaboration-basics.html">02. 和 AI 协作的常用工具与文件格式</a></li><li><a href="../guide/03-human-and-ai.html">03. 人与 AI 的关系与价值取向</a></li><li><a href="../guide/04-safety-and-privacy.html">04. AI 安全、防投毒与隐私底线</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">核验工具箱</p>
+  <ul><li><a href="../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../toolbox/visual-and-docs.html">文档转换与视觉</a></li><li><a href="../toolbox/web-and-coding.html">建站与前端基础件</a></li><li><a href="../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI Agent</p>
+  <ul>
+    <li><a href="../llms.txt">llms.txt 索引原文 ↗</a></li>
+  </ul>
+</div>
+    </nav>
+  </aside>
+  <main class="doc-main">
+    <details class="mobile-toc">
+      <summary>目录切换</summary>
+      <nav aria-label="移动端目录">
+        <div class="toc-group">
+  <p class="toc-heading">通识读本</p>
+  <ul><li><a href="../guide/01-how-ai-works.html" class="is-active" aria-current="page">01. AI 是怎么工作的</a></li><li><a href="../guide/02-collaboration-basics.html">02. 和 AI 协作的常用工具与文件格式</a></li><li><a href="../guide/03-human-and-ai.html">03. 人与 AI 的关系与价值取向</a></li><li><a href="../guide/04-safety-and-privacy.html">04. AI 安全、防投毒与隐私底线</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">核验工具箱</p>
+  <ul><li><a href="../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../toolbox/visual-and-docs.html">文档转换与视觉</a></li><li><a href="../toolbox/web-and-coding.html">建站与前端基础件</a></li><li><a href="../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI Agent</p>
+  <ul>
+    <li><a href="../llms.txt">llms.txt 索引原文 ↗</a></li>
+  </ul>
+</div>
+      </nav>
+    </details>
+    <article class="prose">
+      <h1 id="01-ai-是怎么工作的">01. AI 是怎么工作的</h1>
+<blockquote>
+<p>面向人群：零技术背景读者、家长与孩子</p>
+</blockquote>
+<h2 id="一句话理解大语言模型">一句话理解大语言模型</h2>
+<p>今天大家常用的对话式 AI（如 ChatGPT、Gemini、Claude），核心工作方式可以概括为一句话：<strong>根据你给它的上文，逐字（更准确地说，是逐个“词元 / Token”）预测接下来最合理的内容。</strong></p>
+<p>它并没有像人类一样“理解”世界的亲身经验，而是通过阅读海量文本，学到了极其丰富的语言规律、知识关联和推理模式。</p>
+<h2 id="三个最常用的核心概念">三个最常用的核心概念</h2>
+<ol>
+<li><p><strong>词元（Token）</strong></p>
+<p>AI 不是按“整句话”阅读，而是把文字切分成一个个小片段（中文大约 1–2 个字是一个词元，英文大约一个常见词或词根是一个词元）。你输入和 AI 输出的字数越多，消耗的词元就越多。</p></li>
+<li><p><strong>上下文窗口（Context Window）</strong></p>
+<p>你可以把上下文窗口想象成 AI 面前的一张书桌。你发给它的对话记录、上传的文件、粘贴的网页，都会摆在这张书桌上。书桌越大，AI 一次能同时看清的资料就越多；但一旦超过桌子的容量，最早放上去的东西就会被挤掉，AI 就会“忘记”前面说过的话。</p></li>
+<li><p><strong>幻觉（Hallucination）</strong></p>
+<p>因为 AI 的本质是“预测最像样子的下一句话”，而不是“查字典确认事实”，当它遇到自己不知道或记混的问题时，有时会用非常流畅、自信的语气编造出不存在的书名、人名、链接或数据。这不是它在故意撒谎，而是概率预测的固有特点。</p></li>
+</ol>
+<section class="kids-callout" aria-label="讲给孩子听">
+<h2 id="讲给孩子听">讲给孩子听</h2>
+<p>想象有一个读过全世界几乎所有图书馆的超级接龙高手。你对他说“从前有座山”，他立刻就知道后面最常接的是“山里有座庙”。</p>
+<p>AI 就是这样一个超级接龙高手，只不过它不仅会接故事，还会接数学题、接代码、接翻译。正因为它是靠“猜接下来最像什么”来回答的，所以它写出来的东西看起来特别顺，但有时也会猜错——就像一个很爱讲故事的朋友，偶尔会把记混的事情编得很像真的。所以，<strong>重要的事实，我们一定要自己去查证。</strong></p>
+</section>
+<h2 id="延伸待补充后续迭代">延伸待补充（后续迭代）</h2>
+<ul>
+<li>什么是提示词（Prompt）？怎样把需求说清楚？</li>
+<li>普通对话模型与能使用工具的 AI 助手（AI Agent）有什么区别？</li>
+</ul>
+    </article>
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <span></span><a class="pager-link pager-next" href="02-collaboration-basics.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">02. 和 AI 协作的常用工具与文件格式</span></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI百宝箱 (PolyForm Noncommercial 1.0.0)</p>
+    <p class="footer-links">
+      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://eunofield.com/support" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <span aria-hidden="true">·</span>
+      商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
+    </p>
+    <p class="footer-source-note">源码公开 · 个人与非商业免费（严禁有偿倒卖）</p>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>

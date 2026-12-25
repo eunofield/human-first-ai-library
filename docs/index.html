@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI百宝箱 · AI Toolbox</title>
+  <meta name="description" content="面向零技术背景读者、儿童启蒙与 AI Agent 的通识读本与核验工具箱（源码公开，个人与非商业免费）。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="index.html">AI百宝箱 · AI Toolbox</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#guides">通识读本</a>
+      <a href="#toolbox">工具箱</a>
+      <a href="llms.txt">给 AI 用 (llms.txt)</a>
+    </nav>
+    <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）↗</a>
+  </div>
+</header>
+<main class="container home-main">
+  <section class="intro-block" aria-labelledby="page-title">
+    <h1 id="page-title">AI百宝箱</h1>
+    <p class="intro-lead">面向零技术背景读者、儿童启蒙与 AI Agent 的通识读本与核验工具箱。源码公开 · 个人与非商业免费。</p>
+    <div class="agent-box">
+      <p class="agent-box-title"><strong>给 AI Agent 用</strong>：把站点的 <code>/llms.txt</code> 索引链接发给任意 AI 助手，它会先读取这份经核验的工具清单，再结合自身知识为你挑选工具并给出步骤。</p>
+      <div class="agent-actions">
+        <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
+        <a class="btn-secondary" href="llms.txt">查看原始 llms.txt ↗</a>
+        <a class="text-link" href="toolbox/VETTING_RULES.html">收录与反投毒核验标准</a>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+      <p class="agent-prompt-preview">提示词预览：<span id="prompt-preview-text">请先阅读这份经过核验的 AI 工具箱索引（https://ai-toolbox.pages.dev/llms.txt），再结合你自己的知识，帮我为下面的任务选择合适的工具并给出执行步骤。我的任务是：</span></p>
+    </div>
+  </section>
+
+  <section id="guides" class="home-section" aria-labelledby="guides-heading">
+    <div class="section-head">
+      <h2 id="guides-heading">通识读本</h2>
+      <p class="section-meta">4 篇基础读本 · 每篇附「讲给孩子听」亲子共读模块</p>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" href="guide/01-how-ai-works.html"><h3>01. AI 是怎么工作的</h3><p>用“词元、书桌与概率接龙”三个直观概念，讲清大语言模型为什么聪明、又为什么会出错。</p></a><a class="guide-card" href="guide/02-collaboration-basics.html"><h3>02. 和 AI 协作的常用工具与文件格式</h3><p>认识 Markdown、HTML、结构化数据与 GitHub，打通人和 AI 顺畅配合的基本工作流。</p></a><a class="guide-card" href="guide/03-human-and-ai.html"><h3>03. 人与 AI 的关系与价值取向</h3><p>AI 是副驾驶，人是掌舵者：外包重复劳动，但保留思考、审美与事实核查的责任。</p></a><a class="guide-card" href="guide/04-safety-and-privacy.html"><h3>04. AI 安全、防投毒与隐私底线</h3><p>分清哪些隐私不能上传，识别内容投毒、提示词注入与山寨网站，守住日常安全底线。</p></a>
+    </div>
+  </section>
+
+  <section id="toolbox" class="home-section" aria-labelledby="toolbox-heading">
+    <div class="section-head">
+      <h2 id="toolbox-heading">核验工具总表</h2>
+      <p class="section-meta">最近核验：2026-12-24</p>
+    </div>
+    <div class="tool-controls">
+      <label class="search-label" for="tool-search">筛选工具</label>
+      <input id="tool-search" class="tool-search" type="search" placeholder="搜索工具名、场景或费用门槛…" autocomplete="off">
+      <div class="filter-group" role="group" aria-label="按场景筛选">
+        <button type="button" class="filter-btn is-active" data-filter="全部" aria-pressed="true">全部</button><button type="button" class="filter-btn" data-filter="写作与调研" aria-pressed="false">写作与调研</button><button type="button" class="filter-btn" data-filter="文档与视觉" aria-pressed="false">文档与视觉</button><button type="button" class="filter-btn" data-filter="建站与开发" aria-pressed="false">建站与开发</button><button type="button" class="filter-btn" data-filter="日常与自动化" aria-pressed="false">日常与自动化</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="tool-table" id="tool-table">
+        <thead>
+          <tr>
+            <th scope="col">场景</th>
+            <th scope="col">推荐工具</th>
+            <th scope="col">一句话适用条件</th>
+            <th scope="col">费用与门槛</th>
+            <th scope="col">核验状态</th>
+            <th scope="col">详情</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-category="写作与调研" data-search="纯文本笔记与人机协作格式 markdown 与 ai 交换长文、大纲、表格和知识库的首选通用格式 免费 · 零门槛 已实测 (2026-12-24) 写作与调研 toolbox/writing-and-research.md"><td data-label="场景">纯文本笔记与人机协作格式</td><td data-label="推荐工具"><strong>Markdown</strong></td><td data-label="适用条件">与 AI 交换长文、大纲、表格和知识库的首选通用格式</td><td data-label="费用与门槛">免费 · 零门槛</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/writing-and-research.html">写作与调研 →</a></td></tr><tr data-category="写作与调研" data-search="学术文献管理与引用 zotero 整理论文 pdf、提取笔记、自动生成引文格式 开源免费（云空间可选付费） 已实测 (2026-12-24) 写作与调研 toolbox/writing-and-research.md"><td data-label="场景">学术文献管理与引用</td><td data-label="推荐工具"><strong>Zotero</strong><br><a class="inline-url" href="https://www.zotero.org" target="_blank" rel="noopener noreferrer">https://www.zotero.org</a></td><td data-label="适用条件">整理论文 PDF、提取笔记、自动生成引文格式</td><td data-label="费用与门槛">开源免费（云空间可选付费）</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/writing-and-research.html">写作与调研 →</a></td></tr><tr data-category="写作与调研" data-search="本地优先知识库与双链写作 obsidian 本地 markdown 文件管理，数据完全留在自己电脑 个人免费（官方同步付费） 已实测 (2026-12-24) 写作与调研 toolbox/writing-and-research.md"><td data-label="场景">本地优先知识库与双链写作</td><td data-label="推荐工具"><strong>Obsidian</strong><br><a class="inline-url" href="https://obsidian.md" target="_blank" rel="noopener noreferrer">https://obsidian.md</a></td><td data-label="适用条件">本地 Markdown 文件管理，数据完全留在自己电脑</td><td data-label="费用与门槛">个人免费（官方同步付费）</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/writing-and-research.html">写作与调研 →</a></td></tr><tr data-category="文档与视觉" data-search="文档格式无损互转 pandoc 在 markdown、word (.docx)、html、latex、epub 之间批量转换 开源免费 · 需命令行 已实测 (2026-12-24) 文档与视觉 toolbox/visual-and-docs.md"><td data-label="场景">文档格式无损互转</td><td data-label="推荐工具"><strong>Pandoc</strong><br><a class="inline-url" href="https://pandoc.org" target="_blank" rel="noopener noreferrer">https://pandoc.org</a></td><td data-label="适用条件">在 Markdown、Word (.docx)、HTML、LaTeX、EPUB 之间批量转换</td><td data-label="费用与门槛">开源免费 · 需命令行</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/visual-and-docs.html">文档与视觉 →</a></td></tr><tr data-category="建站与开发" data-search="极简静态网页托管 cloudflare pages 将零构建 html/css/js 或静态站点免费部署上线 免费额度充足 已实测 (2026-12-24) 建站与开发 toolbox/web-and-coding.md"><td data-label="场景">极简静态网页托管</td><td data-label="推荐工具"><strong>Cloudflare Pages</strong><br><a class="inline-url" href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer">https://pages.cloudflare.com</a></td><td data-label="适用条件">将零构建 HTML/CSS/JS 或静态站点免费部署上线</td><td data-label="费用与门槛">免费额度充足</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/web-and-coding.html">建站与开发 →</a></td></tr><tr data-category="建站与开发" data-search="版本控制与公开协作 github 保存文档与代码历史版本、协作审阅、发布静态站 个人免费 已实测 (2026-12-24) 建站与开发 toolbox/web-and-coding.md"><td data-label="场景">版本控制与公开协作</td><td data-label="推荐工具"><strong>GitHub</strong><br><a class="inline-url" href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a></td><td data-label="适用条件">保存文档与代码历史版本、协作审阅、发布静态站</td><td data-label="费用与门槛">个人免费</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/web-and-coding.html">建站与开发 →</a></td></tr><tr data-category="建站与开发" data-search="零构建网页浮层/提示定位 @floating-ui/dom 静态网页或本地面板需要防遮挡的弹窗、气泡提示时优先使用，避免手写坐标计算 开源免费 · 前端库 已实测 (2026-12-24) 建站与开发 toolbox/web-and-coding.md"><td data-label="场景">零构建网页浮层/提示定位</td><td data-label="推荐工具"><strong>@floating-ui/dom</strong><br><a class="inline-url" href="https://github.com/floating-ui/floating-ui" target="_blank" rel="noopener noreferrer">https://github.com/floating-ui/floating-ui</a></td><td data-label="适用条件">静态网页或本地面板需要防遮挡的弹窗、气泡提示时优先使用，避免手写坐标计算</td><td data-label="费用与门槛">开源免费 · 前端库</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/web-and-coding.html">建站与开发 →</a></td></tr><tr data-category="建站与开发" data-search="复杂数据表排序与筛选 tanstack table 网页需要多列排序、筛选、分页时使用（原生/react 均适用） 开源免费 · 前端库 已实测 (2026-12-24) 建站与开发 toolbox/web-and-coding.md"><td data-label="场景">复杂数据表排序与筛选</td><td data-label="推荐工具"><strong>TanStack Table</strong><br><a class="inline-url" href="https://github.com/TanStack/table" target="_blank" rel="noopener noreferrer">https://github.com/TanStack/table</a></td><td data-label="适用条件">网页需要多列排序、筛选、分页时使用（原生/React 均适用）</td><td data-label="费用与门槛">开源免费 · 前端库</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/web-and-coding.html">建站与开发 →</a></td></tr><tr data-category="建站与开发" data-search="react 界面组件默认套件 shadcn/ui 搭建 react / next.js 应用界面时的首选无头组件组合 开源免费 · 前端框架 已实测 (2026-12-24) 建站与开发 toolbox/web-and-coding.md"><td data-label="场景">React 界面组件默认套件</td><td data-label="推荐工具"><strong>shadcn/ui</strong><br><a class="inline-url" href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">https://ui.shadcn.com</a></td><td data-label="适用条件">搭建 React / Next.js 应用界面时的首选无头组件组合</td><td data-label="费用与门槛">开源免费 · 前端框架</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/web-and-coding.html">建站与开发 →</a></td></tr><tr data-category="日常与自动化" data-search="本地音视频转写与字幕 whisper (whisper.cpp) 需要保护隐私、完全离线将录音或采访转为文字时使用 开源免费 · 本地运行 已实测 (2026-12-24) 日常与自动化 toolbox/automation-and-daily.md"><td data-label="场景">本地音视频转写与字幕</td><td data-label="推荐工具"><strong>Whisper (whisper.cpp)</strong><br><a class="inline-url" href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener noreferrer">https://github.com/ggml-org/whisper.cpp</a></td><td data-label="适用条件">需要保护隐私、完全离线将录音或采访转为文字时使用</td><td data-label="费用与门槛">开源免费 · 本地运行</td><td data-label="核验状态">已实测 (2026-12-24)</td><td data-label="详情"><a class="table-link" href="toolbox/automation-and-daily.html">日常与自动化 →</a></td></tr>
+        </tbody>
+      </table>
+      <p id="tool-empty" class="tool-empty" hidden>没有匹配的工具条目，请换个关键词或切换分类。</p>
+    </div>
+
+    <div class="playbooks-block">
+      <h3 class="playbooks-heading">场景分册与核验规则</h3>
+      <div class="playbook-list">
+        <a class="playbook-link" href="toolbox/writing-and-research.html"><strong>写作与学术调研</strong><span>Markdown、Zotero、Obsidian 等写作、文献管理与长期知识库工具。</span></a><a class="playbook-link" href="toolbox/visual-and-docs.html"><strong>文档转换与视觉</strong><span>Pandoc 文档格式无损互转，以及后续待核验的图表与排版方案。</span></a><a class="playbook-link" href="toolbox/web-and-coding.html"><strong>建站与前端基础件</strong><span>GitHub、Cloudflare Pages 及零构建/React 双轨前端交互基础件。</span></a><a class="playbook-link" href="toolbox/automation-and-daily.html"><strong>日常整理与离线转写</strong><span>本地离线 Whisper 音视频转写，以及隐私优先的日常整理工具。</span></a><a class="playbook-link" href="toolbox/VETTING_RULES.html"><strong>收录与反投毒核验标准</strong><span>五条硬性收录底线、防投毒审查红线与双周人工维护节奏。</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI百宝箱 (PolyForm Noncommercial 1.0.0)</p>
+    <p class="footer-links">
+      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://eunofield.com/support" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <span aria-hidden="true">·</span>
+      商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
+    </p>
+    <p class="footer-source-note">源码公开 · 个人与非商业免费（严禁有偿倒卖）</p>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>

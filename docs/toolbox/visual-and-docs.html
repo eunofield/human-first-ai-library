@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文档转换、排版与视觉工具箱（Visual &amp; Docs） · AI百宝箱</title>
+  <meta name="description" content="AI百宝箱：文档转换、排版与视觉工具箱（Visual &amp; Docs）（晴旷之野 Eunofield 出品，个人与非商业免费）。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="../index.html">AI百宝箱 · AI Toolbox</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html#guides">通识读本</a>
+      <a href="../index.html#toolbox">工具箱</a>
+      <a href="../llms.txt">给 AI 用 (llms.txt)</a>
+    </nav>
+    <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）↗</a>
+  </div>
+</header>
+<div class="container doc-layout">
+  <aside class="doc-sidebar" aria-label="目录">
+    <nav class="desktop-toc">
+      <div class="toc-group">
+  <p class="toc-heading">通识读本</p>
+  <ul><li><a href="../guide/01-how-ai-works.html">01. AI 是怎么工作的</a></li><li><a href="../guide/02-collaboration-basics.html">02. 和 AI 协作的常用工具与文件格式</a></li><li><a href="../guide/03-human-and-ai.html">03. 人与 AI 的关系与价值取向</a></li><li><a href="../guide/04-safety-and-privacy.html">04. AI 安全、防投毒与隐私底线</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">核验工具箱</p>
+  <ul><li><a href="../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../toolbox/visual-and-docs.html" class="is-active" aria-current="page">文档转换与视觉</a></li><li><a href="../toolbox/web-and-coding.html">建站与前端基础件</a></li><li><a href="../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI Agent</p>
+  <ul>
+    <li><a href="../llms.txt">llms.txt 索引原文 ↗</a></li>
+  </ul>
+</div>
+    </nav>
+  </aside>
+  <main class="doc-main">
+    <details class="mobile-toc">
+      <summary>目录切换</summary>
+      <nav aria-label="移动端目录">
+        <div class="toc-group">
+  <p class="toc-heading">通识读本</p>
+  <ul><li><a href="../guide/01-how-ai-works.html">01. AI 是怎么工作的</a></li><li><a href="../guide/02-collaboration-basics.html">02. 和 AI 协作的常用工具与文件格式</a></li><li><a href="../guide/03-human-and-ai.html">03. 人与 AI 的关系与价值取向</a></li><li><a href="../guide/04-safety-and-privacy.html">04. AI 安全、防投毒与隐私底线</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">核验工具箱</p>
+  <ul><li><a href="../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../toolbox/visual-and-docs.html" class="is-active" aria-current="page">文档转换与视觉</a></li><li><a href="../toolbox/web-and-coding.html">建站与前端基础件</a></li><li><a href="../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI Agent</p>
+  <ul>
+    <li><a href="../llms.txt">llms.txt 索引原文 ↗</a></li>
+  </ul>
+</div>
+      </nav>
+    </details>
+    <article class="prose">
+      <h1 id="文档转换排版与视觉工具箱visual-docs">文档转换、排版与视觉工具箱（Visual &amp; Docs）</h1>
+<blockquote>
+<p>适用对象：AI Agent 编排参考 / 日常文档与视觉制作 最后核验：<code>2026-12-24</code></p>
+</blockquote>
+<h2 id="1-pandoc">1. Pandoc</h2>
+<ul>
+<li><strong>官方链接</strong>：<a class="inline-url" href="https://pandoc.org" target="_blank" rel="noopener noreferrer">https://pandoc.org</a></li>
+<li><strong>适用场景</strong>：在 Markdown、Word（<code>.docx</code>）、HTML、LaTeX、EPUB 等文档格式之间进行无损或批量转换。非常适合“先用 Markdown 和 AI 改稿，定稿一键转 Word”的工作流。</li>
+<li><strong>门槛与费用</strong>：开源免费，本地离线运行；需使用命令行（通常可直接让 AI Agent 代为生成并运行转换命令）。</li>
+<li><strong>何时不要用</strong>：需要极精细的杂志级版面设计或复杂 Word 宏模板时，转换后仍需人工微调。</li>
+<li><strong>核验状态</strong>：已实测（2026-12-24）。</li>
+</ul>
+<h2 id="待补充槽位后续双周巡检核验后填入">待补充槽位（后续双周巡检核验后填入）</h2>
+<ul>
+<li>零基础做信息图与流程图（如 Mermaid / Excalidraw 等）</li>
+<li>表格与数据可视化轻量方案</li>
+<li>演示文稿与 PDF 排版方案</li>
+</ul>
+    </article>
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-link pager-prev" href="writing-and-research.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">写作与学术调研</span></a><a class="pager-link pager-next" href="web-and-coding.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">建站与前端基础件</span></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI百宝箱 (PolyForm Noncommercial 1.0.0)</p>
+    <p class="footer-links">
+      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://eunofield.com/support" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <span aria-hidden="true">·</span>
+      商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
+    </p>
+    <p class="footer-source-note">源码公开 · 个人与非商业免费（严禁有偿倒卖）</p>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>零基础建站、小工具与前端组件箱（Web &amp; Coding） · AI百宝箱</title>
+  <meta name="description" content="AI百宝箱：零基础建站、小工具与前端组件箱（Web &amp; Coding）（晴旷之野 Eunofield 出品，个人与非商业免费）。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="../index.html">AI百宝箱 · AI Toolbox</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html#guides">通识读本</a>
+      <a href="../index.html#toolbox">工具箱</a>
+      <a href="../llms.txt">给 AI 用 (llms.txt)</a>
+    </nav>
+    <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）↗</a>
+  </div>
+</header>
+<div class="container doc-layout">
+  <aside class="doc-sidebar" aria-label="目录">
+    <nav class="desktop-toc">
+      <div class="toc-group">
+  <p class="toc-heading">通识读本</p>
+  <ul><li><a href="../guide/01-how-ai-works.html">01. AI 是怎么工作的</a></li><li><a href="../guide/02-collaboration-basics.html">02. 和 AI 协作的常用工具与文件格式</a></li><li><a href="../guide/03-human-and-ai.html">03. 人与 AI 的关系与价值取向</a></li><li><a href="../guide/04-safety-and-privacy.html">04. AI 安全、防投毒与隐私底线</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">核验工具箱</p>
+  <ul><li><a href="../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../toolbox/visual-and-docs.html">文档转换与视觉</a></li><li><a href="../toolbox/web-and-coding.html" class="is-active" aria-current="page">建站与前端基础件</a></li><li><a href="../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI Agent</p>
+  <ul>
+    <li><a href="../llms.txt">llms.txt 索引原文 ↗</a></li>
+  </ul>
+</div>
+    </nav>
+  </aside>
+  <main class="doc-main">
+    <details class="mobile-toc">
+      <summary>目录切换</summary>
+      <nav aria-label="移动端目录">
+        <div class="toc-group">
+  <p class="toc-heading">通识读本</p>
+  <ul><li><a href="../guide/01-how-ai-works.html">01. AI 是怎么工作的</a></li><li><a href="../guide/02-collaboration-basics.html">02. 和 AI 协作的常用工具与文件格式</a></li><li><a href="../guide/03-human-and-ai.html">03. 人与 AI 的关系与价值取向</a></li><li><a href="../guide/04-safety-and-privacy.html">04. AI 安全、防投毒与隐私底线</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">核验工具箱</p>
+  <ul><li><a href="../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../toolbox/visual-and-docs.html">文档转换与视觉</a></li><li><a href="../toolbox/web-and-coding.html" class="is-active" aria-current="page">建站与前端基础件</a></li><li><a href="../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI Agent</p>
+  <ul>
+    <li><a href="../llms.txt">llms.txt 索引原文 ↗</a></li>
+  </ul>
+</div>
+      </nav>
+    </details>
+    <article class="prose">
+      <h1 id="零基础建站小工具与前端组件箱web-coding">零基础建站、小工具与前端组件箱（Web &amp; Coding）</h1>
+<blockquote>
+<p>适用对象：AI Agent 编排参考 / 建站与开发 核心原则：简单交互优先用原生 HTML/CSS/JS；遇到视口防遮挡、复杂表格、快捷键面板等容易写坏的交互，直接选用成熟开源基础件，避免手写脆弱代码。 最后核验：<code>2026-12-24</code></p>
+</blockquote>
+<h2 id="1-托管与协作基础">1. 托管与协作基础</h2>
+<h3 id="github">GitHub</h3>
+<ul>
+<li><strong>官方链接</strong>：<a class="inline-url" href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a></li>
+<li><strong>适用场景</strong>：保存文本与代码历史版本、公开分享工具箱、作为 AI Agent 的稳定在线上下文源。</li>
+<li><strong>门槛与费用</strong>：个人公开/私有仓库均免费。</li>
+<li><strong>何时不要用</strong>：严禁将包含个人密码、API Key 或私密数据的文件上传到公开仓库。</li>
+<li><strong>核验状态</strong>：已实测（2026-12-24）。</li>
+</ul>
+<h3 id="cloudflare-pages">Cloudflare Pages</h3>
+<ul>
+<li><strong>官方链接</strong>：<a class="inline-url" href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer">https://pages.cloudflare.com</a></li>
+<li><strong>适用场景</strong>：绑定 GitHub 仓库，将静态网页或零构建 HTML 工具自动部署成可访问的网站，自带 HTTPS 与全球加速。</li>
+<li><strong>门槛与费用</strong>：免费额度充足，适合个人与非商业站点。</li>
+<li><strong>何时不要用</strong>：需要复杂长时运行的后端常驻进程时，需配合专门的后端托管。</li>
+<li><strong>核验状态</strong>：已实测（2026-12-24）。</li>
+</ul>
+<h2 id="2-前端交互基础件按技术栈分轨">2. 前端交互基础件（按技术栈分轨）</h2>
+<h3 id="轨道-a零构建纯-htmljs静态工具本地面板阅读页">轨道 A：零构建纯 HTML/JS（静态工具、本地面板、阅读页）</h3>
+<ul>
+<li><strong>浮层与提示防遮挡定位</strong>：<code>@floating-ui/dom</code>（<a class="inline-url" href="https://github.com/floating-ui/floating-ui" target="_blank" rel="noopener noreferrer">https://github.com/floating-ui/floating-ui</a>）— 自动处理弹窗/气泡边缘翻转与箭头对齐。</li>
+<li><strong>复杂排序与筛选表格</strong>：<code>TanStack Table</code>（<a class="inline-url" href="https://github.com/TanStack/table" target="_blank" rel="noopener noreferrer">https://github.com/TanStack/table</a>）— 多列排序、筛选、分页时使用。</li>
+<li><strong>轻量触摸轮播</strong>：<code>embla-carousel</code>（<a class="inline-url" href="https://github.com/davidjerleke/embla-carousel" target="_blank" rel="noopener noreferrer">https://github.com/davidjerleke/embla-carousel</a>）— 无依赖、手势顺滑。</li>
+<li><strong>动态数字翻牌</strong>：<code>number-flow</code>（<a class="inline-url" href="https://github.com/barvian/number-flow" target="_blank" rel="noopener noreferrer">https://github.com/barvian/number-flow</a>）— Web Component，适合仪表盘计数。</li>
+<li><em>避坑提示</em>：简单弹窗、普通列表、文件拖拽上传用原生 Web API 即可，不要引入 React 专属库。</li>
+</ul>
+<h3 id="轨道-breact-nextjs-应用">轨道 B：React / Next.js 应用</h3>
+<p>默认选用 <strong><code>shadcn/ui</code></strong>（<a class="inline-url" href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">https://ui.shadcn.com</a>）及其背后经验证的无头基础件：</p>
+<ul>
+<li>浮层定位：<code>floating-ui/floating-ui</code></li>
+<li>数据表格：<code>TanStack/table</code></li>
+<li>命令搜索面板（Cmd+K）：<code>pacocoursey/cmdk</code>（<a class="inline-url" href="https://github.com/pacocoursey/cmdk" target="_blank" rel="noopener noreferrer">https://github.com/pacocoursey/cmdk</a>）</li>
+<li>拖拽排序：<code>clauderic/dnd-kit</code>（<a class="inline-url" href="https://github.com/clauderic/dnd-kit" target="_blank" rel="noopener noreferrer">https://github.com/clauderic/dnd-kit</a>）</li>
+<li>日历与日期区间：<code>gpbl/react-day-picker</code>（<a class="inline-url" href="https://github.com/gpbl/react-day-picker" target="_blank" rel="noopener noreferrer">https://github.com/gpbl/react-day-picker</a>）</li>
+<li>轻提示通知：<code>emilkowalski/sonner</code>（<a class="inline-url" href="https://github.com/emilkowalski/sonner" target="_blank" rel="noopener noreferrer">https://github.com/emilkowalski/sonner</a>）</li>
+<li>文件拖拽上传：<code>react-dropzone/react-dropzone</code>（<a class="inline-url" href="https://github.com/react-dropzone/react-dropzone" target="_blank" rel="noopener noreferrer">https://github.com/react-dropzone/react-dropzone</a>）</li>
+<li>验证码输入：<code>guilhermerodz/input-otp</code>（<a class="inline-url" href="https://github.com/guilhermerodz/input-otp" target="_blank" rel="noopener noreferrer">https://github.com/guilhermerodz/input-otp</a>）</li>
+<li>轮播与动态数字：<code>embla-carousel</code>、<code>number-flow</code></li>
+</ul>
+    </article>
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-link pager-prev" href="visual-and-docs.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">文档转换与视觉</span></a><a class="pager-link pager-next" href="automation-and-daily.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">日常整理与离线转写</span></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI百宝箱 (PolyForm Noncommercial 1.0.0)</p>
+    <p class="footer-links">
+      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://eunofield.com/support" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <span aria-hidden="true">·</span>
+      商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
+    </p>
+    <p class="footer-source-note">源码公开 · 个人与非商业免费（严禁有偿倒卖）</p>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+</body>
+</html>
