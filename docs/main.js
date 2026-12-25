@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var FALLBACK_ORIGIN = "https://toolbox.eunofield.com";
+  var FALLBACK_ORIGIN = "https://ailibrary.eunofield.com";
 
   function getLlmsUrl() {
     var origin = window.location.origin;
@@ -13,9 +13,9 @@
 
   function buildAgentPrompt() {
     return (
-      "请先阅读这份经过核验的 AI 工具箱索引（" +
+      "请先阅读这份以人为先的 AI 协作图书馆索引（" +
       getLlmsUrl() +
-      "），再结合你自己的知识，帮我为下面的任务选择合适的工具并给出执行步骤。我的任务是："
+      "），按“人类主导、隐私优先、只用官方源头”的原则，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
     );
   }
 
@@ -23,9 +23,7 @@
     var textarea = document.createElement("textarea");
     textarea.value = text;
     textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.top = "-9999px";
-    textarea.style.left = "-9999px";
+    textarea.className = "sr-only-copy";
     document.body.appendChild(textarea);
     textarea.select();
     var ok = false;

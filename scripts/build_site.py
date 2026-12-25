@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Zero-dependency static site generator for AI百宝箱 · AI Toolbox.
+"""Zero-dependency static site generator for AI 协作图书馆 · Human-First AI Library.
 
-Reads AGENT_INDEX.md, guide/*.md, and toolbox/*.md, and writes a zero-build
-static reading site plus llms.txt to docs/.
+Runs scripts/security_gate.py first, reads AGENT_INDEX.md, guide/*.md,
+workflows/*.md, and toolbox/*.md, and writes a zero-build static reading site
+plus llms.txt to docs/ while preserving docs/_headers.
 
 Usage (from repository root):
     python3 scripts/build_site.py
@@ -13,15 +14,26 @@ from __future__ import annotations
 import html
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 GUIDE_DIR = ROOT / "guide"
+WORKFLOWS_DIR = ROOT / "workflows"
 TOOLBOX_DIR = ROOT / "toolbox"
 AGENT_INDEX_PATH = ROOT / "AGENT_INDEX.md"
+SECURITY_GATE_PATH = ROOT / "scripts" / "security_gate.py"
 
-FALLBACK_ORIGIN = "https://toolbox.eunofield.com"
+FALLBACK_ORIGIN = "https://ailibrary.eunofield.com"
+AGENT_PROMPT_PREFIX = (
+    "请先阅读这份以人为先的 AI 协作图书馆索引（"
+)
+AGENT_PROMPT_SUFFIX = (
+    "），按“人类主导、隐私优先、只用官方源头”的原则，再结合你自己的知识，"
+    "帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
+)
 
 GUIDES = [
     {
@@ -47,6 +59,46 @@ GUIDES = [
         "title": "04. AI 安全、防投毒与隐私底线",
         "short": "安全、防投毒与隐私底线",
         "summary": "分清哪些隐私不能上传，识别内容投毒、提示词注入与山寨网站，守住日常安全底线。",
+    },
+    {
+        "slug": "05-elders-and-anti-scam",
+        "title": "05. 给家人的 AI 防骗手册：识别换脸、仿声与虚假信息",
+        "short": "给家人的 AI 防骗手册",
+        "summary": "不恐慌也不轻信：掌握挂断回拨、家庭暗语与核验来源三条防线，识破换脸仿声与虚假科普。",
+    },
+    {
+        "slug": "06-how-to-ask-and-think",
+        "title": "06. 提问力与判断力：把模糊念头变成清晰行动",
+        "short": "提问力与判断力",
+        "summary": "用四步提问法把想法说清，保留自己的思考卡壳期，并用交叉核验守住独立判断。",
+    },
+]
+
+WORKFLOW_DOCS = [
+    {
+        "slug": "README",
+        "title": "工作流总览与组装原则",
+        "summary": "把干净的传统软件与轻量 AI 串成人主导的端到端工作流，降低试错与隐私风险。",
+    },
+    {
+        "slug": "voice-to-finished-doc",
+        "title": "工作流 01：口述灵感 → 离线转写 → 协作改稿 → 导出成品",
+        "summary": "先口述保留真实想法，再用 Buzz/whisper.cpp 离线转写、Markdown 理顺结构并导出文档。",
+    },
+    {
+        "slug": "deep-inquiry-and-research",
+        "title": "工作流 02：零基础主题探究与学术调研",
+        "summary": "用 OpenAlex、Zotero、Docling/MinerU 与 Obsidian 先建可信材料库，再人主导核验写作。",
+    },
+    {
+        "slug": "private-local-files",
+        "title": "工作流 03：家庭与个人私密文件全离线处理",
+        "summary": "全程 100% 本地与局域网：LocalSend、BentoPDF、RAWGraphs 与 Buzz 守住家庭隐私。",
+    },
+    {
+        "slug": "open-protocols-and-refs",
+        "title": "参考框架与开放协议",
+        "summary": "面向 AI Agent 的 llms.txt、Agent Skills 安全扫描与 OWASP Agentic Top 10 参考。",
     },
 ]
 
@@ -362,7 +414,7 @@ def render_guide_markdown(md_text: str) -> tuple[str, str]:
     current_lines: list[str] = []
 
     for line in lines:
-        if re.match(r"^##\s+讲给孩子听\s*$", line.strip()):
+        if re.match(r"^##\s+(?:[一二三四五六七八九十]+、\s*)?讲给孩子听\s*$", line.strip()):
             if current_lines:
                 sections.append((current_kind, current_lines))
             current_kind = "kids"
@@ -435,17 +487,14 @@ def parse_agent_index_table(md_text: str) -> tuple[str, list[dict[str, str]]]:
             scene, tool_raw, when, tier, status, playbook_raw = cells[:6]
             pb_path = playbook_raw.strip("` ")
             category, pb_href = PLAYBOOK_CATEGORY.get(pb_path, ("其他", pb_path))
-            # Extract tool display name & optional official URL
-            url_match = re.search(r"`(https?://[^`]+)`", tool_raw)
-            tool_url = url_match.group(1) if url_match else ""
-            tool_name = re.sub(r"\s*\(`https?://[^`]+`\)", "", tool_raw)
-            tool_name = re.sub(r"\*\*", "", tool_name).strip()
-            search_blob = " ".join([scene, tool_name, when, tier, status, category, pb_path]).lower()
+            # Preserve every official URL in multi-tool cells
+            tool_html = render_inline(tool_raw)
+            tool_plain = re.sub(r"[`*]", "", tool_raw).strip()
+            search_blob = " ".join([scene, tool_plain, when, tier, status, category, pb_path]).lower()
             rows.append(
                 {
                     "scene": scene,
-                    "tool_name": tool_name,
-                    "tool_url": tool_url,
+                    "tool_html": tool_html,
                     "when": when,
                     "tier": tier,
                     "status": status,
@@ -460,14 +509,16 @@ def parse_agent_index_table(md_text: str) -> tuple[str, list[dict[str, str]]]:
 
 def build_header(root_prefix: str, is_home: bool = False) -> str:
     guides_href = "#guides" if is_home else f"{root_prefix}index.html#guides"
+    workflows_href = "#workflows" if is_home else f"{root_prefix}index.html#workflows"
     toolbox_href = "#toolbox" if is_home else f"{root_prefix}index.html#toolbox"
     llms_href = f"{root_prefix}llms.txt"
     home_href = f"{root_prefix}index.html"
     return f"""<header class="site-header">
   <div class="header-inner">
-    <a class="site-title" href="{home_href}">AI百宝箱 · AI Toolbox</a>
+    <a class="site-title" href="{home_href}">AI 协作图书馆 · Human-First AI Library</a>
     <nav class="site-nav" aria-label="主导航">
       <a href="{guides_href}">通识读本</a>
+      <a href="{workflows_href}">工作流与协议</a>
       <a href="{toolbox_href}">工具箱</a>
       <a href="{llms_href}">给 AI 用 (llms.txt)</a>
     </nav>
@@ -479,7 +530,7 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
 def build_footer() -> str:
     return """<footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI百宝箱 (PolyForm Noncommercial 1.0.0)</p>
+    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI 协作图书馆 (PolyForm Noncommercial 1.0.0)</p>
     <p class="footer-links">
       <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
       <span aria-hidden="true">·</span>
@@ -528,6 +579,12 @@ def build_toc_links(current_kind: str, current_slug: str, root_prefix: str) -> s
         guide_items.append(
             f'<li><a href="{root_prefix}guide/{g["slug"]}.html"{cls}>{html.escape(g["title"])}</a></li>'
         )
+    wf_items = []
+    for w in WORKFLOW_DOCS:
+        cls = ' class="is-active" aria-current="page"' if (current_kind == "workflow" and current_slug == w["slug"]) else ""
+        wf_items.append(
+            f'<li><a href="{root_prefix}workflows/{w["slug"]}.html"{cls}>{html.escape(w["title"])}</a></li>'
+        )
     tb_items = []
     for t in TOOLBOX_DOCS:
         cls = ' class="is-active" aria-current="page"' if (current_kind == "toolbox" and current_slug == t["slug"]) else ""
@@ -537,6 +594,10 @@ def build_toc_links(current_kind: str, current_slug: str, root_prefix: str) -> s
     return f"""<div class="toc-group">
   <p class="toc-heading">通识读本</p>
   <ul>{"".join(guide_items)}</ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">工作流与协议</p>
+  <ul>{"".join(wf_items)}</ul>
 </div>
 <div class="toc-group">
   <p class="toc-heading">核验工具箱</p>
@@ -560,6 +621,15 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
             f"</a>"
         )
 
+    workflow_cards = []
+    for w in WORKFLOW_DOCS:
+        workflow_cards.append(
+            f'<a class="workflow-card" href="workflows/{w["slug"]}.html">'
+            f'<h3>{html.escape(w["title"])}</h3>'
+            f'<p>{html.escape(w["summary"])}</p>'
+            f"</a>"
+        )
+
     filter_btns = []
     for idx, cat in enumerate(FILTER_CATEGORIES):
         active = " is-active" if idx == 0 else ""
@@ -570,20 +640,12 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
     rows_html = []
     for row in tools:
-        if row["tool_url"]:
-            tool_cell = (
-                f'<strong>{html.escape(row["tool_name"])}</strong><br>'
-                f'<a class="inline-url" href="{html.escape(row["tool_url"], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(row["tool_url"])}</a>'
-            )
-        else:
-            tool_cell = f'<strong>{html.escape(row["tool_name"])}</strong>'
-
         rows_html.append(
             f'<tr data-category="{html.escape(row["category"], quote=True)}" data-search="{html.escape(row["search"], quote=True)}">'
             f'<td data-label="场景">{html.escape(row["scene"])}</td>'
-            f'<td data-label="推荐工具">{tool_cell}</td>'
+            f'<td data-label="推荐工具">{row["tool_html"]}</td>'
             f'<td data-label="适用条件">{html.escape(row["when"])}</td>'
-            f'<td data-label="费用与门槛">{html.escape(row["tier"])}</td>'
+            f'<td data-label="费用与隐私">{html.escape(row["tier"])}</td>'
             f'<td data-label="核验状态">{html.escape(row["status"])}</td>'
             f'<td data-label="详情"><a class="table-link" href="{html.escape(row["pb_href"], quote=True)}">{html.escape(row["category"])} →</a></td>'
             f"</tr>"
@@ -599,30 +661,45 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
         )
 
     verified_note = f"最近核验：{html.escape(last_verified)}" if last_verified else ""
+    prompt_preview = f"{AGENT_PROMPT_PREFIX}{FALLBACK_ORIGIN}/llms.txt{AGENT_PROMPT_SUFFIX}"
 
     body = f"""<main class="container home-main">
   <section class="intro-block" aria-labelledby="page-title">
-    <h1 id="page-title">AI百宝箱</h1>
-    <p class="intro-lead">面向零技术背景读者、儿童启蒙与 AI Agent 的通识读本与核验工具箱。源码公开 · 个人与非商业免费。</p>
+    <h1 id="page-title">AI 协作图书馆</h1>
+    <p class="intro-subtitle">Human-First AI Library · 源码公开 · 个人与非商业免费</p>
+    <div class="manifesto" aria-label="开馆宣言">
+      <p class="manifesto-zh">工具为人而生，书库为智识而建。这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的通识读本、干净工具与工作流参考。</p>
+      <p class="manifesto-en" lang="en">Built to make humans more capable, not replaceable. A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.</p>
+    </div>
     <div class="agent-box">
-      <p class="agent-box-title"><strong>给 AI Agent 用</strong>：把站点的 <code>/llms.txt</code> 索引链接发给任意 AI 助手，它会先读取这份经核验的工具清单，再结合自身知识为你挑选工具并给出步骤。</p>
+      <p class="agent-box-title"><strong>给 AI Agent 用</strong>：把站点的 <code>/llms.txt</code> 索引链接发给任意 AI 助手，它会先按“人类主导、隐私优先”原则读取这份经核验的工具与工作流索引，再结合自身知识为你规划步骤。</p>
       <div class="agent-actions">
         <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
         <a class="btn-secondary" href="llms.txt">查看原始 llms.txt ↗</a>
         <a class="text-link" href="toolbox/VETTING_RULES.html">收录与反投毒核验标准</a>
       </div>
       <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
-      <p class="agent-prompt-preview">提示词预览：<span id="prompt-preview-text">请先阅读这份经过核验的 AI 工具箱索引（{FALLBACK_ORIGIN}/llms.txt），再结合你自己的知识，帮我为下面的任务选择合适的工具并给出执行步骤。我的任务是：</span></p>
+      <p class="agent-prompt-preview">提示词预览：<span id="prompt-preview-text">{html.escape(prompt_preview)}</span></p>
     </div>
   </section>
 
   <section id="guides" class="home-section" aria-labelledby="guides-heading">
     <div class="section-head">
       <h2 id="guides-heading">通识读本</h2>
-      <p class="section-meta">4 篇基础读本 · 每篇附「讲给孩子听」亲子共读模块</p>
+      <p class="section-meta">6 篇通识读本 · 覆盖零基础入门、亲子共读与家庭防骗</p>
     </div>
     <div class="guide-grid">
       {"".join(guide_cards)}
+    </div>
+  </section>
+
+  <section id="workflows" class="home-section" aria-labelledby="workflows-heading">
+    <div class="section-head">
+      <h2 id="workflows-heading">工作流与协议</h2>
+      <p class="section-meta">人主导的端到端配方 · 含开放协议与安全框架参考</p>
+    </div>
+    <div class="workflow-grid">
+      {"".join(workflow_cards)}
     </div>
   </section>
 
@@ -633,7 +710,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
     </div>
     <div class="tool-controls">
       <label class="search-label" for="tool-search">筛选工具</label>
-      <input id="tool-search" class="tool-search" type="search" placeholder="搜索工具名、场景或费用门槛…" autocomplete="off">
+      <input id="tool-search" class="tool-search" type="search" placeholder="搜索工具名、场景或费用隐私…" autocomplete="off">
       <div class="filter-group" role="group" aria-label="按场景筛选">
         {"".join(filter_btns)}
       </div>
@@ -645,7 +722,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
             <th scope="col">场景</th>
             <th scope="col">推荐工具</th>
             <th scope="col">一句话适用条件</th>
-            <th scope="col">费用与门槛</th>
+            <th scope="col">费用与隐私</th>
             <th scope="col">核验状态</th>
             <th scope="col">详情</th>
           </tr>
@@ -667,8 +744,8 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 </main>"""
 
     return build_page_shell(
-        title="AI百宝箱 · AI Toolbox",
-        description="面向零技术背景读者、儿童启蒙与 AI Agent 的通识读本与核验工具箱（源码公开，个人与非商业免费）。",
+        title="AI 协作图书馆 · Human-First AI Library",
+        description="工具为人而生，书库为智识而建。面向零技术背景读者、家庭、学生与 AI Agent 的通识读本、干净工具与人类主导工作流参考（源码公开，个人与非商业免费）。",
         body_html=body,
         root_prefix="",
         is_home=True,
@@ -721,8 +798,8 @@ def build_article_page(
 </div>"""
 
     return build_page_shell(
-        title=f"{doc_title} · AI百宝箱",
-        description=f"AI百宝箱：{doc_title}（晴旷之野 Eunofield 出品，个人与非商业免费）。",
+        title=f"{doc_title} · AI 协作图书馆",
+        description=f"AI 协作图书馆：{doc_title}（晴旷之野 Eunofield 出品，个人与非商业免费）。",
         body_html=body,
         root_prefix="../",
         is_home=False,
@@ -889,15 +966,48 @@ code {
   font-family: var(--font-serif);
   font-size: clamp(1.75rem, 3.2vw, 2.35rem);
   line-height: 1.25;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.25rem;
   color: var(--ink);
 }
 
-.intro-lead {
-  margin: 0 0 1.25rem;
+.intro-subtitle {
+  margin: 0 0 1rem;
   color: var(--ink-muted);
-  max-width: 65ch;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+.manifesto {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid rgba(23, 69, 54, 0.35);
+  background-color: var(--bg-subtle);
+  border-radius: 0 4px 4px 0;
+  max-width: 72ch;
+}
+
+.manifesto-zh {
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.manifesto-en {
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.sr-only-copy {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .agent-box {
@@ -1005,14 +1115,16 @@ code {
   color: var(--ink-muted);
 }
 
-/* Guides grid */
-.guide-grid {
+/* Guides & Workflows grids */
+.guide-grid,
+.workflow-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.guide-card {
+.guide-card,
+.workflow-card {
   display: block;
   padding: 1.15rem 1.2rem;
   background-color: #FFFFFF;
@@ -1023,19 +1135,22 @@ code {
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.guide-card:hover {
+.guide-card:hover,
+.workflow-card:hover {
   border-color: var(--accent);
   background-color: var(--bg-kids);
 }
 
-.guide-card h3 {
+.guide-card h3,
+.workflow-card h3 {
   font-family: var(--font-serif);
   font-size: 1.1rem;
   margin: 0 0 0.4rem;
   color: var(--ink);
 }
 
-.guide-card p {
+.guide-card p,
+.workflow-card p {
   margin: 0;
   font-size: 0.92rem;
   color: var(--ink-muted);
@@ -1463,6 +1578,7 @@ code {
 
 @media (max-width: 720px) {
   .guide-grid,
+  .workflow-grid,
   .playbook-list,
   .doc-pager {
     grid-template-columns: 1fr;
@@ -1517,8 +1633,14 @@ code {
     gap: 0.45rem 0.75rem;
   }
 
+  .site-title {
+    white-space: normal;
+    line-height: 1.3;
+    font-size: 0.98rem;
+  }
+
   .site-nav {
-    gap: 0.8rem;
+    gap: 0.65rem 0.85rem;
     font-size: 0.86rem;
     order: 3;
     width: 100%;
@@ -1559,7 +1681,7 @@ MAIN_JS = """\
 (function () {
   "use strict";
 
-  var FALLBACK_ORIGIN = "https://toolbox.eunofield.com";
+  var FALLBACK_ORIGIN = "https://ailibrary.eunofield.com";
 
   function getLlmsUrl() {
     var origin = window.location.origin;
@@ -1571,9 +1693,9 @@ MAIN_JS = """\
 
   function buildAgentPrompt() {
     return (
-      "请先阅读这份经过核验的 AI 工具箱索引（" +
+      "请先阅读这份以人为先的 AI 协作图书馆索引（" +
       getLlmsUrl() +
-      "），再结合你自己的知识，帮我为下面的任务选择合适的工具并给出执行步骤。我的任务是："
+      "），按“人类主导、隐私优先、只用官方源头”的原则，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
     );
   }
 
@@ -1581,9 +1703,7 @@ MAIN_JS = """\
     var textarea = document.createElement("textarea");
     textarea.value = text;
     textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.top = "-9999px";
-    textarea.style.left = "-9999px";
+    textarea.className = "sr-only-copy";
     document.body.appendChild(textarea);
     textarea.select();
     var ok = false;
@@ -1691,17 +1811,39 @@ HEADERS_FILE = """/*
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-
-/llms.txt
-  Content-Type: text/plain; charset=utf-8
-  Access-Control-Allow-Origin: *
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 """
 
 
+def run_security_gate() -> None:
+    res = subprocess.run(
+        [sys.executable, str(SECURITY_GATE_PATH)],
+        cwd=str(ROOT),
+        check=False,
+    )
+    if res.returncode != 0:
+        print(
+            f"Build aborted: security_gate.py exited with code {res.returncode}.",
+            file=sys.stderr,
+        )
+        raise SystemExit(res.returncode)
+
+
 def main() -> None:
+    # 0. Anti-poisoning gate before touching docs/
+    run_security_gate()
+
+    existing_headers_path = DOCS / "_headers"
+    preserved_headers = (
+        existing_headers_path.read_bytes() if existing_headers_path.exists() else None
+    )
+
     if DOCS.exists():
         shutil.rmtree(DOCS)
     (DOCS / "guide").mkdir(parents=True, exist_ok=True)
+    (DOCS / "workflows").mkdir(parents=True, exist_ok=True)
     (DOCS / "toolbox").mkdir(parents=True, exist_ok=True)
 
     # 1. Exact UTF-8 copy of AGENT_INDEX.md -> docs/llms.txt
@@ -1723,11 +1865,27 @@ def main() -> None:
         if idx + 1 < len(GUIDES):
             next_link = (GUIDES[idx + 1]["title"], f"{GUIDES[idx + 1]['slug']}.html")
         else:
-            next_link = (TOOLBOX_DOCS[0]["title"], f"../toolbox/{TOOLBOX_DOCS[0]['slug']}.html")
+            next_link = (WORKFLOW_DOCS[0]["title"], f"../workflows/{WORKFLOW_DOCS[0]['slug']}.html")
         page = build_article_page("guide", g["slug"], doc_title or g["title"], article_html, prev_link, next_link)
         (DOCS / "guide" / f"{g['slug']}.html").write_text(page, encoding="utf-8")
 
-    # 4. Toolbox pages
+    # 4. Workflow pages
+    for idx, w in enumerate(WORKFLOW_DOCS):
+        src = WORKFLOWS_DIR / f"{w['slug']}.md"
+        md_text = src.read_text(encoding="utf-8")
+        doc_title, article_html = render_toolbox_markdown(md_text)
+        if idx > 0:
+            prev_link = (WORKFLOW_DOCS[idx - 1]["title"], f"{WORKFLOW_DOCS[idx - 1]['slug']}.html")
+        else:
+            prev_link = (GUIDES[-1]["title"], f"../guide/{GUIDES[-1]['slug']}.html")
+        if idx + 1 < len(WORKFLOW_DOCS):
+            next_link = (WORKFLOW_DOCS[idx + 1]["title"], f"{WORKFLOW_DOCS[idx + 1]['slug']}.html")
+        else:
+            next_link = (TOOLBOX_DOCS[0]["title"], f"../toolbox/{TOOLBOX_DOCS[0]['slug']}.html")
+        page = build_article_page("workflow", w["slug"], doc_title or w["title"], article_html, prev_link, next_link)
+        (DOCS / "workflows" / f"{w['slug']}.html").write_text(page, encoding="utf-8")
+
+    # 5. Toolbox pages
     for idx, t in enumerate(TOOLBOX_DOCS):
         src = TOOLBOX_DIR / f"{t['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
@@ -1735,20 +1893,24 @@ def main() -> None:
         if idx > 0:
             prev_link = (TOOLBOX_DOCS[idx - 1]["title"], f"{TOOLBOX_DOCS[idx - 1]['slug']}.html")
         else:
-            prev_link = (GUIDES[-1]["title"], f"../guide/{GUIDES[-1]['slug']}.html")
+            prev_link = (WORKFLOW_DOCS[-1]["title"], f"../workflows/{WORKFLOW_DOCS[-1]['slug']}.html")
         next_link = (TOOLBOX_DOCS[idx + 1]["title"], f"{TOOLBOX_DOCS[idx + 1]['slug']}.html") if idx + 1 < len(TOOLBOX_DOCS) else None
         page = build_article_page("toolbox", t["slug"], doc_title or t["title"], article_html, prev_link, next_link)
         (DOCS / "toolbox" / f"{t['slug']}.html").write_text(page, encoding="utf-8")
 
-    # 5. Static assets
+    # 6. Static assets & preserved _headers
     (DOCS / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
     (DOCS / "main.js").write_text(MAIN_JS, encoding="utf-8")
     (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
-    (DOCS / "_headers").write_text(HEADERS_FILE, encoding="utf-8")
+    if preserved_headers is not None:
+        (DOCS / "_headers").write_bytes(preserved_headers)
+    else:
+        (DOCS / "_headers").write_text(HEADERS_FILE, encoding="utf-8")
 
     print(
         f"Built static site in {DOCS}: "
-        f"index.html, llms.txt, {len(GUIDES)} guides, {len(TOOLBOX_DOCS)} toolbox docs."
+        f"index.html, llms.txt, {len(GUIDES)} guides, "
+        f"{len(WORKFLOW_DOCS)} workflows, {len(TOOLBOX_DOCS)} toolbox docs."
     )
 
 
