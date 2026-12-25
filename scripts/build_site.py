@@ -674,17 +674,6 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       <p class="manifesto-zh">工具为人而生，书库为智识而建。这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的通识读本、干净工具与工作流参考。</p>
       <p class="manifesto-en" lang="en">Built to make humans more capable, not replaceable. A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.</p>
     </div>
-    <div class="agent-box">
-      <p class="agent-box-title"><strong>AI 侧门（给 AI Agent 用）</strong>：大厅给人类安心阅读，后库在 GitHub 方便 AI 查阅。把仓库里的 <code>AGENT_INDEX.md</code> Raw 直链发给任意 AI 助手，它就能沿着相对路径按需读取 <code>workflows/</code> 与 <code>toolbox/</code> 分册，同时保持主站安全防护零妥协。</p>
-      <div class="agent-actions">
-        <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
-        <a class="btn-secondary" href="{AGENT_RAW_URL}" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a>
-        <a class="btn-secondary" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">进入 GitHub 仓库 ↗</a>
-        <a class="text-link" href="toolbox/VETTING_RULES.html">收录与反投毒核验标准</a>
-      </div>
-      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
-      <p class="agent-prompt-preview">提示词预览：<span id="prompt-preview-text">{html.escape(prompt_preview)}</span></p>
-    </div>
   </section>
 
   <section id="guides" class="home-section" aria-labelledby="guides-heading">
@@ -704,6 +693,31 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
     </div>
     <div class="workflow-grid">
       {"".join(workflow_cards)}
+    </div>
+  </section>
+
+  <section id="ai-side-door" class="home-section side-door-section" aria-labelledby="side-door-heading">
+    <div class="agent-strip">
+      <div class="agent-strip-row">
+        <div class="agent-strip-copy">
+          <div class="side-door-title-line">
+            <span class="side-door-badge">AI 侧门</span>
+            <h2 id="side-door-heading">给 AI Agent 的直连入口</h2>
+          </div>
+          <p class="side-door-desc">前厅留给人类安心阅读；需要 AI 帮忙选工具时，直接把仓库里的 <code>AGENT_INDEX.md</code> Raw 直链交给它，它会按需查阅 <code>workflows/</code> 与 <code>toolbox/</code> 分册。</p>
+        </div>
+        <div class="agent-actions">
+          <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
+          <a class="btn-secondary" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+          <a class="text-link" href="{AGENT_RAW_URL}" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md ↗</a>
+          <a class="text-link" href="toolbox/VETTING_RULES.html">核验标准</a>
+        </div>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+      <details class="prompt-details">
+        <summary>查看给 AI 的提示词全文</summary>
+        <p class="agent-prompt-preview"><span id="prompt-preview-text">{html.escape(prompt_preview)}</span></p>
+      </details>
     </div>
   </section>
 
@@ -982,7 +996,7 @@ code {
 }
 
 .manifesto {
-  margin: 0 0 1.25rem;
+  margin: 0;
   padding: 0.85rem 1.1rem;
   border-left: 3px solid rgba(23, 69, 54, 0.35);
   background-color: var(--bg-subtle);
@@ -1014,25 +1028,73 @@ code {
   pointer-events: none;
 }
 
-.agent-box {
-  background-color: var(--bg-kids);
-  border: 1px solid rgba(23, 69, 54, 0.2);
-  border-left: 4px solid var(--accent);
-  padding: 1.1rem 1.25rem;
+/* Quiet AI side-door strip */
+.side-door-section {
+  margin-top: 2.25rem;
+}
+
+.agent-strip {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 2px solid rgba(23, 69, 54, 0.45);
+  padding: 0.95rem 1.15rem;
   border-radius: 4px;
 }
 
-.agent-box-title {
-  margin: 0 0 0.85rem;
-  max-width: 68ch;
-  font-size: 0.96rem;
+.agent-strip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.agent-strip-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.side-door-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.side-door-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid rgba(23, 69, 54, 0.18);
+  padding: 0.05rem 0.42rem;
+  border-radius: 3px;
+  line-height: 1.5;
+}
+
+.side-door-title-line h2 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.side-door-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 62ch;
 }
 
 .agent-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 1rem;
+  gap: 0.55rem 0.85rem;
 }
 
 .btn-primary {
@@ -1041,9 +1103,9 @@ code {
   background-color: var(--accent);
   color: #F8F8F5;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.5rem 1rem;
+  padding: 0.44rem 0.9rem;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 160ms ease;
@@ -1058,8 +1120,8 @@ code {
   border: 1px solid var(--border);
   background-color: var(--bg);
   color: var(--ink);
-  font-size: 0.9rem;
-  padding: 0.42rem 0.85rem;
+  font-size: 0.86rem;
+  padding: 0.36rem 0.75rem;
   border-radius: 4px;
   text-decoration: none;
 }
@@ -1070,29 +1132,58 @@ code {
 }
 
 .text-link {
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   color: var(--ink-muted);
 }
 
 .copy-feedback {
-  margin: 0.55rem 0 0;
-  min-height: 1.25em;
-  font-size: 0.88rem;
+  margin: 0.45rem 0 0;
+  min-height: 0;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--accent);
 }
 
-.agent-prompt-preview {
-  margin: 0.25rem 0 0;
+.copy-feedback:empty {
+  display: none;
+}
+
+.prompt-details {
+  margin-top: 0.45rem;
   font-size: 0.84rem;
   color: var(--ink-muted);
-  max-width: 72ch;
+}
+
+.prompt-details summary {
+  cursor: pointer;
+  display: inline-block;
+  color: var(--ink-muted);
+}
+
+.prompt-details summary:hover {
+  color: var(--accent);
+}
+
+.agent-prompt-preview {
+  margin: 0.35rem 0 0;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 78ch;
   word-break: break-word;
+  line-height: 1.6;
 }
 
 .home-section {
   margin-top: 2.75rem;
   scroll-margin-top: 5rem;
+}
+
+.intro-block + .home-section {
+  margin-top: 1.75rem;
 }
 
 .section-head {
@@ -1635,6 +1726,14 @@ code {
 
   .header-inner {
     gap: 0.45rem 0.75rem;
+  }
+
+  .agent-strip-row {
+    align-items: flex-start;
+  }
+
+  .agent-strip-copy {
+    flex: 1 1 100%;
   }
 
   .site-title {

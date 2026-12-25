@@ -29,17 +29,6 @@
       <p class="manifesto-zh">工具为人而生，书库为智识而建。这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的通识读本、干净工具与工作流参考。</p>
       <p class="manifesto-en" lang="en">Built to make humans more capable, not replaceable. A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.</p>
     </div>
-    <div class="agent-box">
-      <p class="agent-box-title"><strong>AI 侧门（给 AI Agent 用）</strong>：大厅给人类安心阅读，后库在 GitHub 方便 AI 查阅。把仓库里的 <code>AGENT_INDEX.md</code> Raw 直链发给任意 AI 助手，它就能沿着相对路径按需读取 <code>workflows/</code> 与 <code>toolbox/</code> 分册，同时保持主站安全防护零妥协。</p>
-      <div class="agent-actions">
-        <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
-        <a class="btn-secondary" href="https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a>
-        <a class="btn-secondary" href="https://github.com/eunofield/human-first-ai-library" target="_blank" rel="noopener noreferrer">进入 GitHub 仓库 ↗</a>
-        <a class="text-link" href="toolbox/VETTING_RULES.html">收录与反投毒核验标准</a>
-      </div>
-      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
-      <p class="agent-prompt-preview">提示词预览：<span id="prompt-preview-text">请先阅读这份以人为先的 AI 协作图书馆索引（https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 workflows/ 与 toolbox/ 分册，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是：</span></p>
-    </div>
   </section>
 
   <section id="guides" class="home-section" aria-labelledby="guides-heading">
@@ -59,6 +48,31 @@
     </div>
     <div class="workflow-grid">
       <a class="workflow-card" href="workflows/README.html"><h3>工作流总览与组装原则</h3><p>把干净的传统软件与轻量 AI 串成人主导的端到端工作流，降低试错与隐私风险。</p></a><a class="workflow-card" href="workflows/voice-to-finished-doc.html"><h3>工作流 01：口述灵感 → 离线转写 → 协作改稿 → 导出成品</h3><p>先口述保留真实想法，再用 Buzz/whisper.cpp 离线转写、Markdown 理顺结构并导出文档。</p></a><a class="workflow-card" href="workflows/deep-inquiry-and-research.html"><h3>工作流 02：零基础主题探究与学术调研</h3><p>用 OpenAlex、Zotero、Docling/MinerU 与 Obsidian 先建可信材料库，再人主导核验写作。</p></a><a class="workflow-card" href="workflows/private-local-files.html"><h3>工作流 03：家庭与个人私密文件全离线处理</h3><p>全程 100% 本地与局域网：LocalSend、BentoPDF、RAWGraphs 与 Buzz 守住家庭隐私。</p></a><a class="workflow-card" href="workflows/open-protocols-and-refs.html"><h3>参考框架与开放协议</h3><p>面向 AI Agent 的 llms.txt、Agent Skills 安全扫描与 OWASP Agentic Top 10 参考。</p></a>
+    </div>
+  </section>
+
+  <section id="ai-side-door" class="home-section side-door-section" aria-labelledby="side-door-heading">
+    <div class="agent-strip">
+      <div class="agent-strip-row">
+        <div class="agent-strip-copy">
+          <div class="side-door-title-line">
+            <span class="side-door-badge">AI 侧门</span>
+            <h2 id="side-door-heading">给 AI Agent 的直连入口</h2>
+          </div>
+          <p class="side-door-desc">前厅留给人类安心阅读；需要 AI 帮忙选工具时，直接把仓库里的 <code>AGENT_INDEX.md</code> Raw 直链交给它，它会按需查阅 <code>workflows/</code> 与 <code>toolbox/</code> 分册。</p>
+        </div>
+        <div class="agent-actions">
+          <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
+          <a class="btn-secondary" href="https://github.com/eunofield/human-first-ai-library" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+          <a class="text-link" href="https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md ↗</a>
+          <a class="text-link" href="toolbox/VETTING_RULES.html">核验标准</a>
+        </div>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+      <details class="prompt-details">
+        <summary>查看给 AI 的提示词全文</summary>
+        <p class="agent-prompt-preview"><span id="prompt-preview-text">请先阅读这份以人为先的 AI 协作图书馆索引（https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 workflows/ 与 toolbox/ 分册，再结合你自己的知识，帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是：</span></p>
+      </details>
     </div>
   </section>
 
