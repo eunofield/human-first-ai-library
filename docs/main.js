@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var FALLBACK_ORIGIN = "https://ai-toolbox.pages.dev";
+  var FALLBACK_ORIGIN = "https://toolbox.eunofield.com";
 
   function getLlmsUrl() {
     var origin = window.location.origin;

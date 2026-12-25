@@ -21,7 +21,7 @@ GUIDE_DIR = ROOT / "guide"
 TOOLBOX_DIR = ROOT / "toolbox"
 AGENT_INDEX_PATH = ROOT / "AGENT_INDEX.md"
 
-FALLBACK_ORIGIN = "https://ai-toolbox.pages.dev"
+FALLBACK_ORIGIN = "https://toolbox.eunofield.com"
 
 GUIDES = [
     {
@@ -1559,7 +1559,7 @@ MAIN_JS = """\
 (function () {
   "use strict";
 
-  var FALLBACK_ORIGIN = "https://ai-toolbox.pages.dev";
+  var FALLBACK_ORIGIN = "https://toolbox.eunofield.com";
 
   function getLlmsUrl() {
     var origin = window.location.origin;
