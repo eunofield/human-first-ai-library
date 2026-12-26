@@ -924,7 +924,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
     <div class="lobby-search-box">
       <label class="search-label" for="lobby-search">全馆检索</label>
-      <input id="lobby-search" class="lobby-search-input" type="search" placeholder="全馆检索：输入问题、主题或工具，例如“防骗”“孩子”“PDF”“转写”“DeepSeek”…" autocomplete="off">
+      <input id="lobby-search" class="lobby-search-input" type="search" placeholder="搜全馆：防骗、孩子、PDF、转写…" autocomplete="off">
       <div id="lobby-search-results" class="lobby-search-results" hidden aria-live="polite"></div>
     </div>
 
