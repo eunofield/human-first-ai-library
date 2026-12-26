@@ -714,14 +714,14 @@ def build_page_shell(
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
   <link rel="stylesheet" href="{root_prefix}styles.css">
-  <link rel="stylesheet" href="{root_prefix}support-qr.css?v=20261226a">
+  <link rel="stylesheet" href="{root_prefix}support-qr.css?v=20261226c">
 </head>
 <body>
 {build_header(root_prefix, is_home=is_home)}
 {body_html}
 {build_footer()}
 <script src="{root_prefix}main.js" defer></script>
-<script src="{root_prefix}support-qr.js?v=20261226b" data-qr="{root_prefix}" defer></script>
+<script src="{root_prefix}support-qr.js?v=20261226c" data-qr="{root_prefix}" defer></script>
 </body>
 </html>
 """
