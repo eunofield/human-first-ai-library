@@ -714,12 +714,14 @@ def build_page_shell(
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
   <link rel="stylesheet" href="{root_prefix}styles.css">
+  <link rel="stylesheet" href="{root_prefix}support-qr.css?v=20261226a">
 </head>
 <body>
 {build_header(root_prefix, is_home=is_home)}
 {body_html}
 {build_footer()}
 <script src="{root_prefix}main.js" defer></script>
+<script src="{root_prefix}support-qr.js?v=20261226a" data-qr="{root_prefix}" defer></script>
 </body>
 </html>
 """
@@ -2835,6 +2837,11 @@ def main() -> None:
     (DOCS / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
     (DOCS / "main.js").write_text(main_js, encoding="utf-8")
     (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+    support_src_dir = ROOT / "assets" / "support"
+    if support_src_dir.exists():
+        for asset in sorted(support_src_dir.iterdir()):
+            if asset.is_file():
+                shutil.copy2(asset, DOCS / asset.name)
     if preserved_headers is not None:
         (DOCS / "_headers").write_bytes(preserved_headers)
     else:
