@@ -721,7 +721,7 @@ def build_page_shell(
 {body_html}
 {build_footer()}
 <script src="{root_prefix}main.js" defer></script>
-<script src="{root_prefix}support-qr.js?v=20261226a" data-qr="{root_prefix}" defer></script>
+<script src="{root_prefix}support-qr.js?v=20261226b" data-qr="{root_prefix}" defer></script>
 </body>
 </html>
 """
@@ -2705,7 +2705,7 @@ HEADERS_FILE = """/*
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://pulse.eunofield.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 """
 
 
