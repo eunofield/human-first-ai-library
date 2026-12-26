@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency static site generator for AI 协作图书馆 · Human-First AI Library.
 
-Runs scripts/security_gate.py first, reads AGENT_INDEX.md, guide/*.md,
+Runs scripts/security_gate.py first, reads AGENT_INDEX.md, guide/<topic>/*.md,
 workflows/*.md, and toolbox/*.md, and writes a zero-build static reading site
 plus llms.txt to docs/ while preserving docs/_headers.
 
@@ -12,6 +12,7 @@ Usage (from repository root):
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import subprocess
@@ -29,59 +30,198 @@ SECURITY_GATE_PATH = ROOT / "scripts" / "security_gate.py"
 FALLBACK_ORIGIN = "https://ailibrary.eunofield.com"
 GITHUB_REPO_URL = "https://github.com/eunofield/human-first-ai-library"
 AGENT_RAW_URL = "https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md"
-AGENT_PROMPT_PREFIX = (
-    "请先阅读这份以人为先的 AI 协作图书馆索引（"
-)
+AGENT_PROMPT_PREFIX = "请先阅读这份以人为先的 AI 协作图书馆索引（"
 AGENT_PROMPT_SUFFIX = (
     "），按“人类主导、隐私优先、只用官方源头”的原则，按需查阅同仓库内的 "
     "workflows/ 与 toolbox/ 分册，再结合你自己的知识，"
     "帮我为下面的任务挑选干净、低门槛的工具并给出由我主导的执行步骤。我的任务是："
 )
 
-GUIDES = [
+GUIDE_TOPICS = [
     {
-        "slug": "01-how-ai-works",
-        "title": "01. AI 是怎么工作的",
-        "short": "AI 是怎么工作的",
-        "summary": "用“词元、书桌与概率接龙”三个直观概念，讲清大语言模型为什么聪明、又为什么会出错。",
+        "id": "01-how-ai-works",
+        "short": "认识原理",
+        "map_note": "看懂词元、幻觉与常见术语",
+        "title": "主题一：认识 AI 的工作原理与边界",
+        "intro": "不讲公式，只用日常例子讲清 AI 为什么聪明、为什么会编造、擅长哪些任务，以及新闻里常见的 AI 词汇到底指什么。",
+        "cards": [
+            {
+                "slug": "01-tokens-and-prediction",
+                "title": "词元、书桌与概率接龙：AI 为什么聪明又会编造？",
+                "summary": "用三个直观比喻看懂大语言模型的脾气，知道什么时候必须核对事实。",
+            },
+            {
+                "slug": "02-strengths-and-limits",
+                "title": "为什么 AI 擅长写代码和做题，却不能替人做人生决定？",
+                "summary": "凡是有“自动批改器”的任务 AI 进步飞快；开放生活取舍仍须由人拍板。",
+            },
+            {
+                "slug": "03-glossary-basics",
+                "title": "白话词汇卡（上）：模型、参数、推理模型、多模态与开源闭源",
+                "summary": "2 分钟读懂新闻与软件设置里最常出现的 6 个基础词。",
+            },
+            {
+                "slug": "04-glossary-advanced",
+                "title": "白话词汇卡（下）：RAG、记忆、微调、API、MCP 与数字水印",
+                "summary": "看清 AI 怎么查资料、连软件，以及数字水印能防什么、防不了什么。",
+            },
+        ],
     },
     {
-        "slug": "02-collaboration-basics",
-        "title": "02. 和 AI 协作的常用工具与文件格式",
-        "short": "常用工具与文件格式",
-        "summary": "认识 Markdown、HTML、结构化数据与 GitHub，打通人和 AI 顺畅配合的基本工作流。",
+        "id": "02-human-and-mind",
+        "short": "心智保护",
+        "map_note": "守住独立判断与真实关系",
+        "title": "主题二：人与 AI 的关系与心智保护",
+        "intro": "工具是为了让人更强，而不是替代人。看懂拟人错觉与过度依赖陷阱，守住自己的独立判断与真实人际关系。",
+        "cards": [
+            {
+                "slug": "01-intelligence-augmentation",
+                "title": "心智增幅：AI 是副驾驶，人是掌舵者",
+                "summary": "把机械重复交给工具，把思考方向、审美判断和最终责任留在自己手里。",
+            },
+            {
+                "slug": "02-anthropomorphism-and-companionship",
+                "title": "为什么 AI 说话那么像人？看懂“拟人错觉”与情感陪伴边界",
+                "summary": "从 ELIZA 效应到大模型角色扮演，分清聊天解闷与真实可靠的人际承诺。",
+            },
+            {
+                "slug": "03-automation-bias",
+                "title": "警惕“过度依赖”：为什么平时全交给 AI，出错时反而接管不过来？",
+                "summary": "了解自动化偏见与脱离回路，用“看过程、留判断”守住掌控力。",
+            },
+        ],
     },
     {
-        "slug": "03-human-and-ai",
-        "title": "03. 人与 AI 的关系与价值取向",
-        "short": "人与 AI 的关系与价值取向",
-        "summary": "AI 是副驾驶，人是掌舵者：外包重复劳动，但保留思考、审美与事实核查的责任。",
+        "id": "03-inquiry-and-collaboration",
+        "short": "提问协作",
+        "map_note": "提问法、核验习惯与省钱搭配",
+        "title": "主题三：提问、思考与日常协作",
+        "intro": "不背会过时的提示词模板，掌握真正长期管用的提问法、核验习惯、通用文件格式与省钱搭配方案。",
+        "cards": [
+            {
+                "slug": "01-four-step-asking",
+                "title": "四步提问法：把模糊念头变成清晰行动",
+                "summary": "用背景、结果、约束、反问四句大白话，把想法说清，让普通 AI 也听得懂。",
+            },
+            {
+                "slug": "02-thinking-space-and-verification",
+                "title": "守住“思考卡壳期”与交叉核验三步法",
+                "summary": "先自己想 5 分钟再请 AI 进场，并用追出处、找反例、跨源比对三步把关。",
+            },
+            {
+                "slug": "03-common-formats",
+                "title": "和 AI 配合的通用格式：Markdown、HTML 与 GitHub",
+                "summary": "告别复制乱码与改丢原稿，用轻量纯文本和版本书架顺畅配合任何 AI。",
+            },
+            {
+                "slug": "04-choosing-and-budgeting",
+                "title": "怎么选 AI 不花冤枉钱：免费档、付费档与本地离线三层搭配",
+                "summary": "先判断什么时候根本不需要 AI，再按需三层搭配，不为营销焦虑买单。",
+            },
+        ],
     },
     {
-        "slug": "04-safety-and-privacy",
-        "title": "04. AI 安全、防投毒与隐私底线",
-        "short": "安全、防投毒与隐私底线",
-        "summary": "分清哪些隐私不能上传，识别内容投毒、提示词注入与山寨网站，守住日常安全底线。",
+        "id": "04-safety-and-anti-scam",
+        "short": "安全防骗",
+        "map_note": "隐私红线与长辈防骗口诀",
+        "title": "主题四：安全、隐私与家庭防骗",
+        "intro": "不恐慌也不轻信：守住云端隐私红线、识别内容投毒与智能体权限风险，把可打印的防骗口诀交给家中长辈。",
+        "cards": [
+            {
+                "slug": "01-privacy-redlines",
+                "title": "隐私红线：哪些信息绝不能发给云端 AI？",
+                "summary": "把云端对话框当成没有信封的明信片，守住四类禁发信息与脱敏办法。",
+            },
+            {
+                "slug": "02-poisoning-and-fakes",
+                "title": "识破内容投毒、提示词注入与山寨下载站",
+                "summary": "避开高仿广告站、文档隐藏指令与来路不明的一键脚本。",
+            },
+            {
+                "slug": "03-agent-permissions",
+                "title": "当 AI 开始“自己动手”：智能体（Agent）的四条权限底线",
+                "summary": "最小权限、可撤销优先、把听话与安全分开、现实后果始终由人承担。",
+            },
+            {
+                "slug": "04-family-anti-scam-card",
+                "title": "给家人的防骗三道防线：识破换脸、仿声与虚假科普（可打印口诀卡）",
+                "summary": "挂断回拨、家庭暗语、核验官方来源，建议打印或直接转发给长辈。",
+            },
+        ],
     },
     {
-        "slug": "05-elders-and-anti-scam",
-        "title": "05. 给家人的 AI 防骗手册：识别换脸、仿声与虚假信息",
-        "short": "给家人的 AI 防骗手册",
-        "summary": "不恐慌也不轻信：掌握挂断回拨、家庭暗语与核验来源三条防线，识破换脸仿声与虚假科普。",
-    },
-    {
-        "slug": "06-how-to-ask-and-think",
-        "title": "06. 提问力与判断力：把模糊念头变成清晰行动",
-        "short": "提问力与判断力",
-        "summary": "用四步提问法把想法说清，保留自己的思考卡壳期，并用交叉核验守住独立判断。",
+        "id": "05-kids-and-family",
+        "short": "孩子与家庭",
+        "map_note": "分龄陪伴、亲子项目与家庭公约",
+        "title": "主题五：孩子、学生与家庭共读",
+        "intro": "把 AI 用成孩子成长的脚手架而不是代写枪手，提供分龄陪伴建议、周末亲子小项目与可打印家庭公约。",
+        "cards": [
+            {
+                "slug": "01-age-tiered-guide",
+                "title": "分龄陪伴指南：6–9 岁、10–15 岁、16 岁以上怎么用 AI？",
+                "summary": "从家长陪同的百科放大镜，逐步过渡到独立探究与学术诚信。",
+            },
+            {
+                "slug": "02-family-projects",
+                "title": "4 个周末就能做的亲子探究小项目",
+                "summary": "自然观察日记、找茬小侦探、长辈大字说明书与家庭辩论赛。",
+            },
+            {
+                "slug": "03-family-agreement-card",
+                "title": "《家庭 AI 使用小约定》（可打印行动卡）",
+                "summary": "5 条大人和孩子平等遵守的小原则，可打印签字贴在书桌旁。",
+            },
+        ],
     },
 ]
+
+LOBBY_PATHS = [
+    {
+        "title": "初次接触 AI，想先弄懂怎么回事",
+        "desc": "不看公式、不背术语，从“词元、书桌与概率接龙”开始，10 分钟建立清醒认知。",
+        "href": "guide/01-how-ai-works/01-tokens-and-prediction.html",
+        "action": "从第一张卡读起 →",
+    },
+    {
+        "title": "想把 AI 用成称手工具，提高探究与创作",
+        "desc": "先看“四步提问法”和“怎么选 AI 不花冤枉钱”，再直接套用实用工作流。",
+        "href": "guide/03-inquiry-and-collaboration/01-four-step-asking.html",
+        "action": "查看提问与协作 →",
+    },
+    {
+        "title": "担心隐私泄露、换脸诈骗，或给长辈看",
+        "desc": "直达可打印的家庭防骗三道防线，以及绝不能发给云端 AI 的隐私红线。",
+        "href": "guide/04-safety-and-anti-scam/04-family-anti-scam-card.html",
+        "action": "打开防骗口诀卡 →",
+    },
+    {
+        "title": "带孩子一起学，或给自己的 AI 接工具箱",
+        "desc": "查看分龄陪伴指南与家庭小约定，或走 AI 侧门一键把精选工具箱交给 AI 助手。",
+        "href": "#ai-side-door",
+        "action": "前往 AI 侧门与工具箱 →",
+    },
+]
+
+ALL_GUIDE_CARDS: list[dict[str, str]] = []
+for _topic in GUIDE_TOPICS:
+    for _card in _topic["cards"]:
+        ALL_GUIDE_CARDS.append(
+            {
+                "topic_id": _topic["id"],
+                "topic_short": _topic["short"],
+                "topic_title": _topic["title"],
+                "slug": _card["slug"],
+                "rel": f"{_topic['id']}/{_card['slug']}",
+                "title": _card["title"],
+                "summary": _card["summary"],
+            }
+        )
 
 WORKFLOW_DOCS = [
     {
         "slug": "README",
         "title": "工作流总览与组装原则",
-        "summary": "把干净的传统软件与轻量 AI 串成人主导的端到端工作流，降低试错与隐私风险。",
+        "summary": "把干净的传统软件与轻量 AI 串成人主导的分步工作流，降低试错与隐私风险。",
     },
     {
         "slug": "voice-to-finished-doc",
@@ -100,8 +240,8 @@ WORKFLOW_DOCS = [
     },
     {
         "slug": "open-protocols-and-refs",
-        "title": "参考框架与开放协议",
-        "summary": "面向 AI Agent 的 llms.txt、Agent Skills 安全扫描与 OWASP Agentic Top 10 参考。",
+        "title": "进阶参考：开放协议与 AI 安全框架",
+        "summary": "面向开发者与 AI Agent 的 llms.txt、Agent Skills 安全扫描与 OWASP Agentic Top 10 参考。",
     },
 ]
 
@@ -110,13 +250,13 @@ TOOLBOX_DOCS = [
         "slug": "writing-and-research",
         "title": "写作与学术调研",
         "category": "写作与调研",
-        "summary": "Markdown、Zotero、Obsidian 等写作、文献管理与长期知识库工具。",
+        "summary": "Markdown、Zotero、Obsidian、OpenAlex、Docling 与 MinerU 等写作与文献工具。",
     },
     {
         "slug": "visual-and-docs",
         "title": "文档转换与视觉",
         "category": "文档与视觉",
-        "summary": "Pandoc 文档格式无损互转，以及后续待核验的图表与排版方案。",
+        "summary": "Pandoc、BentoPDF、Mermaid、Excalidraw、RAWGraphs 与 Typst 等文档与图表工具。",
     },
     {
         "slug": "web-and-coding",
@@ -128,7 +268,7 @@ TOOLBOX_DOCS = [
         "slug": "automation-and-daily",
         "title": "日常整理与离线转写",
         "category": "日常与自动化",
-        "summary": "本地离线 Whisper 音视频转写，以及隐私优先的日常整理工具。",
+        "summary": "whisper.cpp、Buzz、LocalSend、Ollama、LM Studio 等离线隐私与日常整理工具。",
     },
     {
         "slug": "VETTING_RULES",
@@ -166,7 +306,6 @@ def render_inline(text: str, rel_prefix: str = "") -> str:
         tokens.append(fragment)
         return f"\x00T{idx}\x00"
 
-    # Inline code (`...`) — auto-linkify bare https:// URLs inside backticks
     def repl_code(match: re.Match[str]) -> str:
         content = match.group(1)
         if re.fullmatch(r"https?://\S+", content.strip()):
@@ -179,7 +318,6 @@ def render_inline(text: str, rel_prefix: str = "") -> str:
 
     work = re.sub(r"`([^`]+)`", repl_code, text)
 
-    # Markdown links [label](url)
     def repl_link(match: re.Match[str]) -> str:
         label = match.group(1)
         url = match.group(2).strip()
@@ -203,18 +341,43 @@ def render_inline(text: str, rel_prefix: str = "") -> str:
         return stash(f'<a href="{esc_url}">{rendered_label}</a>')
 
     work = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, work)
-
-    # Escape remaining HTML
     work = html.escape(work)
-
-    # Bold and italic
     work = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", work)
     work = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", work)
 
-    # Restore stashed HTML tokens
     for idx, fragment in enumerate(tokens):
         work = work.replace(f"\x00T{idx}\x00", fragment)
     return work
+
+
+def render_tool_cell(tool_raw: str) -> tuple[str, str]:
+    """Turn '**Name** (`https://...`)' into clean clickable official tool names without raw URL clutter."""
+    pat = re.compile(r"\*\*([^*]+)\*\*\s*\(`(https?://[^`]+)`\)")
+    if not pat.search(tool_raw):
+        return render_inline(tool_raw), re.sub(r"[`*]", "", tool_raw).strip()
+
+    parts: list[str] = []
+    plain_names: list[str] = []
+    pos = 0
+    for m in pat.finditer(tool_raw):
+        between = tool_raw[pos : m.start()]
+        if between:
+            parts.append(render_inline(between))
+        name = m.group(1).strip()
+        url = m.group(2).strip()
+        plain_names.append(name)
+        esc_url = html.escape(url, quote=True)
+        esc_name = html.escape(name)
+        esc_title = html.escape(f"官方地址：{url}", quote=True)
+        parts.append(
+            f'<a class="tool-name-link" href="{esc_url}" target="_blank" rel="noopener noreferrer" title="{esc_title}">'
+            f'{esc_name}<span class="ext-arrow" aria-hidden="true"> ↗</span></a>'
+        )
+        pos = m.end()
+    tail = tool_raw[pos:]
+    if tail:
+        parts.append(render_inline(tail))
+    return "".join(parts), " / ".join(plain_names)
 
 
 def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: str) -> tuple[str, int]:
@@ -230,7 +393,6 @@ def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: s
     while i < len(lines):
         line = lines[i]
         if not line.strip():
-            # Look ahead: only break the list if the next non-empty line is not a list item/continuation
             j = i + 1
             while j < len(lines) and not lines[j].strip():
                 j += 1
@@ -253,7 +415,6 @@ def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: s
             while i < len(lines):
                 nxt = lines[i]
                 if not nxt.strip():
-                    # Check if indented continuation follows
                     k = i + 1
                     while k < len(lines) and not lines[k].strip():
                         k += 1
@@ -269,7 +430,6 @@ def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: s
                     continue
                 break
 
-            # Flush nested/continuation lines
             if sub_lines:
                 sub_chunks: list[str] = []
                 k = 0
@@ -302,7 +462,6 @@ def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: s
                 else:
                     parts.extend(sub_chunks)
 
-            # Decide inline vs block formatting inside <li>
             if len(parts) == 1:
                 items_html.append(f"<li>{parts[0]}</li>")
             else:
@@ -341,13 +500,11 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             i += 1
             continue
 
-        # Horizontal rule
         if re.match(r"^-{3,}$", stripped):
             out.append("<hr>")
             i += 1
             continue
 
-        # Headings
         hm = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if hm:
             level = len(hm.group(1))
@@ -357,7 +514,6 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             i += 1
             continue
 
-        # Blockquote
         if stripped.startswith(">"):
             bq_lines: list[str] = []
             while i < n and (lines[i].strip().startswith(">")):
@@ -367,19 +523,16 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             out.append(f"<blockquote>\n{inner}\n</blockquote>")
             continue
 
-        # Ordered list
         if re.match(r"^\d+\.\s+", line):
             list_html, i = _parse_list_items(lines, i, True, rel_prefix)
             out.append(list_html)
             continue
 
-        # Unordered list
         if re.match(r"^[-*]\s+", line):
             list_html, i = _parse_list_items(lines, i, False, rel_prefix)
             out.append(list_html)
             continue
 
-        # Paragraph
         para: list[str] = [stripped]
         i += 1
         while i < n:
@@ -402,16 +555,12 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
 
 
 def render_guide_markdown(md_text: str) -> tuple[str, str]:
-    """Render a guide/*.md file, wrapping '## 讲给孩子听' in a callout section.
-
-    Returns (title, html_content).
-    """
+    """Render a guide card markdown file, wrapping '## 讲给孩子听' in a callout section."""
     lines = md_text.splitlines()
     title = ""
     if lines and lines[0].startswith("# "):
         title = lines[0][2:].strip()
 
-    # Split out '## 讲给孩子听' section if present
     sections: list[tuple[str, list[str]]] = []
     current_kind = "normal"
     current_lines: list[str] = []
@@ -435,7 +584,6 @@ def render_guide_markdown(md_text: str) -> tuple[str, str]:
     html_parts: list[str] = []
     for kind, sec_lines in sections:
         if kind == "kids":
-            # Render heading as section title and unwrap outer blockquote for cleaner reading
             heading_line = sec_lines[0]
             body_lines = sec_lines[1:]
             unwrapped: list[str] = []
@@ -459,7 +607,7 @@ def render_guide_markdown(md_text: str) -> tuple[str, str]:
 
 
 def render_toolbox_markdown(md_text: str) -> tuple[str, str]:
-    """Render a toolbox/*.md file and return (title, html_content)."""
+    """Render a workflows/*.md or toolbox/*.md file and return (title, html_content)."""
     lines = md_text.splitlines()
     title = ""
     if lines and lines[0].startswith("# "):
@@ -490,14 +638,14 @@ def parse_agent_index_table(md_text: str) -> tuple[str, list[dict[str, str]]]:
             scene, tool_raw, when, tier, status, playbook_raw = cells[:6]
             pb_path = playbook_raw.strip("` ")
             category, pb_href = PLAYBOOK_CATEGORY.get(pb_path, ("其他", pb_path))
-            # Preserve every official URL in multi-tool cells
-            tool_html = render_inline(tool_raw)
-            tool_plain = re.sub(r"[`*]", "", tool_raw).strip()
-            search_blob = " ".join([scene, tool_plain, when, tier, status, category, pb_path]).lower()
+            tool_html, tool_plain = render_tool_cell(tool_raw)
+            raw_search = re.sub(r"[`*]", "", tool_raw).strip()
+            search_blob = " ".join([scene, tool_plain, raw_search, when, tier, status, category, pb_path]).lower()
             rows.append(
                 {
                     "scene": scene,
                     "tool_html": tool_html,
+                    "tool_plain": tool_plain,
                     "when": when,
                     "tier": tier,
                     "status": status,
@@ -511,20 +659,23 @@ def parse_agent_index_table(md_text: str) -> tuple[str, list[dict[str, str]]]:
 
 
 def build_header(root_prefix: str, is_home: bool = False) -> str:
+    lobby_href = "#lobby" if is_home else f"{root_prefix}index.html#lobby"
     guides_href = "#guides" if is_home else f"{root_prefix}index.html#guides"
     workflows_href = "#workflows" if is_home else f"{root_prefix}index.html#workflows"
     toolbox_href = "#toolbox" if is_home else f"{root_prefix}index.html#toolbox"
+    side_door_href = "#ai-side-door" if is_home else f"{root_prefix}index.html#ai-side-door"
     home_href = f"{root_prefix}index.html"
     return f"""<header class="site-header">
   <div class="header-inner">
-    <a class="site-title" href="{home_href}">AI 协作图书馆 · Human-First AI Library</a>
+    <a class="site-title" href="{home_href}">AI 协作图书馆</a>
     <nav class="site-nav" aria-label="主导航">
-      <a href="{guides_href}">通识读本</a>
-      <a href="{workflows_href}">工作流与协议</a>
-      <a href="{toolbox_href}">工具箱</a>
-      <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">AI 侧门 (GitHub)</a>
+      <a href="{lobby_href}">大厅导览</a>
+      <a href="{guides_href}">AI 通识</a>
+      <a href="{workflows_href}">实用工作流</a>
+      <a href="{toolbox_href}">精选工具箱</a>
+      <a href="{side_door_href}">AI 侧门</a>
     </nav>
-    <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）↗</a>
+    <a class="brand-mark" href="https://eunofield.com" target="_blank" rel="noopener noreferrer">Eunofield 晴旷之野 ↗</a>
   </div>
 </header>"""
 
@@ -532,7 +683,7 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
 def build_footer() -> str:
     return """<footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">晴旷之野（Eunofield）</a> · AI 协作图书馆 (PolyForm Noncommercial 1.0.0)</p>
+    <p class="footer-copy">© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">Eunofield 晴旷之野</a> · AI 协作图书馆 (PolyForm Noncommercial 1.0.0)</p>
     <p class="footer-links">
       <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
       <span aria-hidden="true">·</span>
@@ -540,7 +691,7 @@ def build_footer() -> str:
       <span aria-hidden="true">·</span>
       商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
     </p>
-    <p class="footer-source-note">源码公开 · 个人与非商业免费（严禁有偿倒卖）</p>
+    <p class="footer-source-note">源码公开 · 个人及非商业使用免费，商业使用欢迎联系</p>
   </div>
 </footer>"""
 
@@ -574,39 +725,49 @@ def build_page_shell(
 """
 
 
-def build_toc_links(current_kind: str, current_slug: str, root_prefix: str) -> str:
-    guide_items = []
-    for g in GUIDES:
-        cls = ' class="is-active" aria-current="page"' if (current_kind == "guide" and current_slug == g["slug"]) else ""
-        guide_items.append(
-            f'<li><a href="{root_prefix}guide/{g["slug"]}.html"{cls}>{html.escape(g["title"])}</a></li>'
+def build_toc_links(current_kind: str, current_key: str, root_prefix: str) -> str:
+    topic_blocks = []
+    for topic in GUIDE_TOPICS:
+        card_items = []
+        for card in topic["cards"]:
+            key = f"{topic['id']}/{card['slug']}"
+            cls = ' class="is-active" aria-current="page"' if (current_kind == "guide" and current_key == key) else ""
+            card_items.append(
+                f'<li><a href="{root_prefix}guide/{key}.html"{cls}>{html.escape(card["title"])}</a></li>'
+            )
+        topic_blocks.append(
+            f'<div class="toc-sub">'
+            f'<p class="toc-subhead">{html.escape(topic["title"])}</p>'
+            f'<ul>{"".join(card_items)}</ul>'
+            f'</div>'
         )
+
     wf_items = []
     for w in WORKFLOW_DOCS:
-        cls = ' class="is-active" aria-current="page"' if (current_kind == "workflow" and current_slug == w["slug"]) else ""
+        cls = ' class="is-active" aria-current="page"' if (current_kind == "workflow" and current_key == w["slug"]) else ""
         wf_items.append(
             f'<li><a href="{root_prefix}workflows/{w["slug"]}.html"{cls}>{html.escape(w["title"])}</a></li>'
         )
     tb_items = []
     for t in TOOLBOX_DOCS:
-        cls = ' class="is-active" aria-current="page"' if (current_kind == "toolbox" and current_slug == t["slug"]) else ""
+        cls = ' class="is-active" aria-current="page"' if (current_kind == "toolbox" and current_key == t["slug"]) else ""
         tb_items.append(
             f'<li><a href="{root_prefix}toolbox/{t["slug"]}.html"{cls}>{html.escape(t["title"])}</a></li>'
         )
     return f"""<div class="toc-group">
-  <p class="toc-heading">通识读本</p>
-  <ul>{"".join(guide_items)}</ul>
+  <p class="toc-heading">AI 通识卡片</p>
+  {"".join(topic_blocks)}
 </div>
 <div class="toc-group">
-  <p class="toc-heading">工作流与协议</p>
+  <p class="toc-heading">实用工作流</p>
   <ul>{"".join(wf_items)}</ul>
 </div>
 <div class="toc-group">
-  <p class="toc-heading">核验工具箱</p>
+  <p class="toc-heading">精选工具箱</p>
   <ul>{"".join(tb_items)}</ul>
 </div>
 <div class="toc-group">
-  <p class="toc-heading">给 AI Agent</p>
+  <p class="toc-heading">给 AI 助手</p>
   <ul>
     <li><a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库（AI 侧门）↗</a></li>
     <li><a href="{AGENT_RAW_URL}" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a></li>
@@ -614,20 +775,98 @@ def build_toc_links(current_kind: str, current_slug: str, root_prefix: str) -> s
 </div>"""
 
 
+def build_search_index_data(tools: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Build lightweight global search records for the Lobby Directory."""
+    items: list[dict[str, str]] = []
+    for card in ALL_GUIDE_CARDS:
+        items.append(
+            {
+                "type": f"AI 通识 · {card['topic_short']}",
+                "title": card["title"],
+                "desc": card["summary"],
+                "href": f"guide/{card['rel']}.html",
+                "q": f"{card['title']} {card['summary']} {card['topic_title']} {card['topic_short']}".lower(),
+            }
+        )
+    for w in WORKFLOW_DOCS:
+        items.append(
+            {
+                "type": "实用工作流",
+                "title": w["title"],
+                "desc": w["summary"],
+                "href": f"workflows/{w['slug']}.html",
+                "q": f"{w['title']} {w['summary']} 工作流 协议".lower(),
+            }
+        )
+    for row in tools:
+        items.append(
+            {
+                "type": f"精选工具 · {row['category']}",
+                "title": f"{row['tool_plain']}（{row['scene']}）",
+                "desc": f"{row['when']} · {row['tier']}",
+                "href": row["pb_href"],
+                "q": row["search"],
+            }
+        )
+    return items
+
+
 def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
-    guide_cards = []
-    for g in GUIDES:
-        guide_cards.append(
-            f'<a class="guide-card" href="guide/{g["slug"]}.html">'
-            f'<h3>{html.escape(g["title"])}</h3>'
-            f'<p>{html.escape(g["summary"])}</p>'
+    lobby_path_cards = []
+    for p in LOBBY_PATHS:
+        lobby_path_cards.append(
+            f'<a class="path-card" href="{html.escape(p["href"], quote=True)}">'
+            f'<h3>{html.escape(p["title"])}</h3>'
+            f'<p>{html.escape(p["desc"])}</p>'
+            f'<span class="path-action">{html.escape(p["action"])}</span>'
             f"</a>"
         )
 
+    map_nodes = []
+    topic_tabs = [
+        '<button type="button" class="topic-tab is-active" data-topic-filter="all" aria-pressed="true">全部主题（18）</button>'
+    ]
+    topic_shelves = []
+
+    for topic in GUIDE_TOPICS:
+        tid = topic["id"]
+        count = len(topic["cards"])
+        map_nodes.append(
+            f'<button type="button" class="kmap-node" data-topic-jump="{html.escape(tid, quote=True)}">'
+            f'<span class="kmap-node-title">{html.escape(topic["short"])}</span>'
+            f'<span class="kmap-node-meta">{count} 张卡片 · {html.escape(topic["map_note"])}</span>'
+            f"</button>"
+        )
+        topic_tabs.append(
+            f'<button type="button" class="topic-tab" data-topic-filter="{html.escape(tid, quote=True)}" aria-pressed="false">'
+            f'{html.escape(topic["short"])}（{count}）</button>'
+        )
+
+        cards_html = []
+        for card in topic["cards"]:
+            href = f"guide/{tid}/{card['slug']}.html"
+            cards_html.append(
+                f'<a class="guide-card" href="{href}">'
+                f'<h4>{html.escape(card["title"])}</h4>'
+                f'<p>{html.escape(card["summary"])}</p>'
+                f"</a>"
+            )
+        grid_cls = "guide-grid guide-grid--three" if count == 3 else "guide-grid"
+        topic_shelves.append(
+            f'<div class="topic-shelf" id="topic-{html.escape(tid, quote=True)}" data-topic-id="{html.escape(tid, quote=True)}">'
+            f'<div class="topic-shelf-head">'
+            f'<h3>{html.escape(topic["title"])}</h3>'
+            f'<p>{html.escape(topic["intro"])}</p>'
+            f"</div>"
+            f'<div class="{grid_cls}">{"".join(cards_html)}</div>'
+            f"</div>"
+        )
+
     workflow_cards = []
-    for w in WORKFLOW_DOCS:
+    for idx, w in enumerate(WORKFLOW_DOCS):
+        cls = "workflow-card workflow-card--featured" if idx == 0 else "workflow-card"
         workflow_cards.append(
-            f'<a class="workflow-card" href="workflows/{w["slug"]}.html">'
+            f'<a class="{cls}" href="workflows/{w["slug"]}.html">'
             f'<h3>{html.escape(w["title"])}</h3>'
             f'<p>{html.escape(w["summary"])}</p>'
             f"</a>"
@@ -647,7 +886,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
             f'<tr data-category="{html.escape(row["category"], quote=True)}" data-search="{html.escape(row["search"], quote=True)}">'
             f'<td data-label="场景">{html.escape(row["scene"])}</td>'
             f'<td data-label="推荐工具">{row["tool_html"]}</td>'
-            f'<td data-label="适用条件">{html.escape(row["when"])}</td>'
+            f'<td data-label="适用场景">{html.escape(row["when"])}</td>'
             f'<td data-label="费用与隐私">{html.escape(row["tier"])}</td>'
             f'<td data-label="核验状态">{html.escape(row["status"])}</td>'
             f'<td data-label="详情"><a class="table-link" href="{html.escape(row["pb_href"], quote=True)}">{html.escape(row["category"])} →</a></td>'
@@ -656,8 +895,9 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
     playbook_links = []
     for t in TOOLBOX_DOCS:
+        cls = "playbook-link playbook-link--featured" if t["slug"] == "VETTING_RULES" else "playbook-link"
         playbook_links.append(
-            f'<a class="playbook-link" href="toolbox/{t["slug"]}.html">'
+            f'<a class="{cls}" href="toolbox/{t["slug"]}.html">'
             f'<strong>{html.escape(t["title"])}</strong>'
             f'<span>{html.escape(t["summary"])}</span>'
             f"</a>"
@@ -669,27 +909,74 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
     body = f"""<main class="container home-main">
   <section class="intro-block" aria-labelledby="page-title">
     <h1 id="page-title">AI 协作图书馆</h1>
-    <p class="intro-subtitle">Human-First AI Library · 源码公开 · 个人与非商业免费</p>
+    <p class="intro-subtitle">Human-First AI Library · 源码公开 · 个人及非商业使用免费</p>
     <div class="manifesto" aria-label="开馆宣言">
-      <p class="manifesto-zh">工具为人而生，书库为智识而建。这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的通识读本、干净工具与工作流参考。</p>
-      <p class="manifesto-en" lang="en">Built to make humans more capable, not replaceable. A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.</p>
+      <p class="manifesto-zh">工具为人而生，书库为智识而建。这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的 AI 通识卡片、干净工具与实用工作流参考。</p>
+      <p class="manifesto-en" lang="en">Built to make humans more capable, not replaceable. A curated library of plain-language AI knowledge cards, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.</p>
+    </div>
+  </section>
+
+  <section id="lobby" class="home-section lobby-section" aria-labelledby="lobby-heading">
+    <div class="section-head">
+      <h2 id="lobby-heading">入馆导览</h2>
+      <p class="section-meta">先按来意找入口，或直接搜全馆卡片、工作流与工具</p>
+    </div>
+
+    <div class="lobby-search-box">
+      <label class="search-label" for="lobby-search">全馆检索</label>
+      <input id="lobby-search" class="lobby-search-input" type="search" placeholder="全馆检索：输入问题、主题或工具，例如“防骗”“孩子”“PDF”“转写”“DeepSeek”…" autocomplete="off">
+      <div id="lobby-search-results" class="lobby-search-results" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="floor-map" aria-label="全馆楼层导览">
+      <a class="floor-item" href="#guides">
+        <span class="floor-label">一楼 · AI 通识卡片</span>
+        <span class="floor-desc">{len(GUIDE_TOPICS)} 大主题 · {len(ALL_GUIDE_CARDS)} 张卡片，每张 2–3 分钟读完</span>
+      </a>
+      <a class="floor-item" href="#workflows">
+        <span class="floor-label">二楼 · 实用工作流</span>
+        <span class="floor-desc">3 套常见任务步骤 · 总览与开放协议参考</span>
+      </a>
+      <a class="floor-item" href="#toolbox">
+        <span class="floor-label">三楼 · 精选工具箱与 AI 侧门</span>
+        <span class="floor-desc">{len(tools)} 款官方直链工具 · 一键复制给 AI 助手</span>
+      </a>
+    </div>
+
+    <div class="path-grid" aria-label="按来意选择起点">
+      {"".join(lobby_path_cards)}
     </div>
   </section>
 
   <section id="guides" class="home-section" aria-labelledby="guides-heading">
     <div class="section-head">
-      <h2 id="guides-heading">通识读本</h2>
-      <p class="section-meta">6 篇通识读本 · 覆盖零基础入门、亲子共读与家庭防骗</p>
+      <h2 id="guides-heading">AI 通识卡片</h2>
+      <p class="section-meta">{len(GUIDE_TOPICS)} 大主题 · {len(ALL_GUIDE_CARDS)} 张卡片 · 每张 2–3 分钟读完，均附「讲给孩子听」</p>
     </div>
-    <div class="guide-grid">
-      {"".join(guide_cards)}
+
+    <div class="kmap-wrap" aria-label="AI 通识知识脉络图">
+      <div class="kmap-hub">
+        <span class="kmap-hub-title">以人为先 · AI 协作通识脉络</span>
+        <span class="kmap-hub-sub">点击任意主题节点，直接聚焦对应书架；按顺序读或按需跳读皆可</span>
+      </div>
+      <div class="kmap-nodes">
+        {"".join(map_nodes)}
+      </div>
+    </div>
+
+    <div class="topic-tabs" role="group" aria-label="按主题切换书架">
+      {"".join(topic_tabs)}
+    </div>
+
+    <div class="topic-shelves">
+      {"".join(topic_shelves)}
     </div>
   </section>
 
   <section id="workflows" class="home-section" aria-labelledby="workflows-heading">
     <div class="section-head">
-      <h2 id="workflows-heading">工作流与协议</h2>
-      <p class="section-meta">人主导的端到端配方 · 含开放协议与安全框架参考</p>
+      <h2 id="workflows-heading">实用工作流</h2>
+      <p class="section-meta">人主导的常见任务步骤 · 附开发者与 AI 协议参考</p>
     </div>
     <div class="workflow-grid">
       {"".join(workflow_cards)}
@@ -701,10 +988,9 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       <div class="agent-strip-row">
         <div class="agent-strip-copy">
           <div class="side-door-title-line">
-            <span class="side-door-badge">AI 侧门</span>
-            <h2 id="side-door-heading">给 AI Agent 的直连入口</h2>
+            <h2 id="side-door-heading">AI 侧门：给 AI 助手的直连入口</h2>
           </div>
-          <p class="side-door-desc">前厅留给人类安心阅读；需要 AI 帮忙选工具时，直接把仓库里的 <code>AGENT_INDEX.md</code> Raw 直链交给它，它会按需查阅 <code>workflows/</code> 与 <code>toolbox/</code> 分册。</p>
+          <p class="side-door-desc">点一下复制提示词，直接发给你的 AI 助手，它就会按这份清单帮你挑干净工具、搭执行步骤；开发者也可直接读取仓库里的 <code>AGENT_INDEX.md</code>、<code>workflows/</code> 与 <code>toolbox/</code>。</p>
         </div>
         <div class="agent-actions">
           <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
@@ -723,8 +1009,8 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
   <section id="toolbox" class="home-section" aria-labelledby="toolbox-heading">
     <div class="section-head">
-      <h2 id="toolbox-heading">核验工具总表</h2>
-      <p class="section-meta">{verified_note}</p>
+      <h2 id="toolbox-heading">精选工具箱</h2>
+      <p class="section-meta">{verified_note} · 点击工具名直达官网</p>
     </div>
     <div class="tool-controls">
       <label class="search-label" for="tool-search">筛选工具</label>
@@ -739,7 +1025,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
           <tr>
             <th scope="col">场景</th>
             <th scope="col">推荐工具</th>
-            <th scope="col">一句话适用条件</th>
+            <th scope="col">适用场景</th>
             <th scope="col">费用与隐私</th>
             <th scope="col">核验状态</th>
             <th scope="col">详情</th>
@@ -763,7 +1049,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
     return build_page_shell(
         title="AI 协作图书馆 · Human-First AI Library",
-        description="工具为人而生，书库为智识而建。面向零技术背景读者、家庭、学生与 AI Agent 的通识读本、干净工具与人类主导工作流参考（源码公开，个人与非商业免费）。",
+        description="工具为人而生，书库为智识而建。面向零技术背景读者、家庭、学生与 AI 助手的 AI 通识卡片、精选工具箱与人类主导实用工作流参考（源码公开，个人及非商业使用免费）。",
         body_html=body,
         root_prefix="",
         is_home=True,
@@ -772,26 +1058,38 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
 def build_article_page(
     current_kind: str,
-    current_slug: str,
+    current_key: str,
     doc_title: str,
     article_html: str,
     prev_link: tuple[str, str] | None,
     next_link: tuple[str, str] | None,
+    root_prefix: str = "../",
+    topic_label: str = "",
+    topic_id: str = "",
 ) -> str:
-    toc_html = build_toc_links(current_kind, current_slug, "../")
+    toc_html = build_toc_links(current_kind, current_key, root_prefix)
+    prev_label = "← 上一张" if current_kind == "guide" else "← 上一篇"
+    next_label = "下一张 →" if current_kind == "guide" else "下一篇 →"
+
     nav_parts: list[str] = []
     if prev_link:
         nav_parts.append(
             f'<a class="pager-link pager-prev" href="{html.escape(prev_link[1], quote=True)}">'
-            f'<span class="pager-dir">← 上一篇</span><span class="pager-title">{html.escape(prev_link[0])}</span></a>'
+            f'<span class="pager-dir">{prev_label}</span><span class="pager-title">{html.escape(prev_link[0])}</span></a>'
         )
     else:
         nav_parts.append("<span></span>")
     if next_link:
         nav_parts.append(
             f'<a class="pager-link pager-next" href="{html.escape(next_link[1], quote=True)}">'
-            f'<span class="pager-dir">下一篇 →</span><span class="pager-title">{html.escape(next_link[0])}</span></a>'
+            f'<span class="pager-dir">{next_label}</span><span class="pager-title">{html.escape(next_link[0])}</span></a>'
         )
+
+    topic_badge_html = (
+        f'<p class="card-breadcrumb"><a href="{root_prefix}index.html#topic-{html.escape(topic_id, quote=True)}">← {html.escape(topic_label)}</a></p>\n'
+        if topic_label and topic_id
+        else ""
+    )
 
     body = f"""<div class="container doc-layout">
   <aside class="doc-sidebar" aria-label="目录">
@@ -807,7 +1105,7 @@ def build_article_page(
       </nav>
     </details>
     <article class="prose">
-      {article_html}
+      {topic_badge_html}{article_html}
     </article>
     <nav class="doc-pager" aria-label="上下篇导航">
       {"".join(nav_parts)}
@@ -817,9 +1115,9 @@ def build_article_page(
 
     return build_page_shell(
         title=f"{doc_title} · AI 协作图书馆",
-        description=f"AI 协作图书馆：{doc_title}（晴旷之野 Eunofield 出品，个人与非商业免费）。",
+        description=f"AI 协作图书馆：{doc_title}（Eunofield 晴旷之野 制作，源码公开，个人及非商业使用免费）。",
         body_html=body,
-        root_prefix="../",
+        root_prefix=root_prefix,
         is_home=False,
     )
 
@@ -922,7 +1220,7 @@ code {
 .header-inner {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  padding: 0.72rem clamp(1rem, 4vw, 2.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -933,7 +1231,7 @@ code {
 .site-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
@@ -1028,6 +1326,306 @@ code {
   pointer-events: none;
 }
 
+/* Lobby Directory */
+.lobby-search-box {
+  position: relative;
+  margin-bottom: 1.15rem;
+}
+
+.lobby-search-input {
+  width: 100%;
+  padding: 0.68rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: border-color 160ms ease;
+}
+
+.lobby-search-input:focus {
+  border-color: var(--accent);
+}
+
+.lobby-search-results {
+  margin-top: 0.45rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0;
+}
+
+.lobby-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 140ms ease;
+}
+
+.lobby-result-item:last-child {
+  border-bottom: 0;
+}
+
+.lobby-result-item:hover {
+  background-color: var(--bg-kids);
+}
+
+.lobby-result-type {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lobby-result-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.lobby-result-desc {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.lobby-result-empty {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.floor-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.floor-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.8rem 0.95rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.floor-item:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-kids);
+}
+
+.floor-label {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.floor-desc {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.95rem 1.1rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.path-card:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-kids);
+}
+
+.path-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--ink);
+}
+
+.path-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.path-action {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+/* Knowledge Map & Topic Tabs */
+.kmap-wrap {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.kmap-hub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px dashed rgba(23, 69, 54, 0.25);
+}
+
+.kmap-hub-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.kmap-hub-sub {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.kmap-nodes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.kmap-node {
+  appearance: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.68rem 0.78rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 3px solid rgba(23, 69, 54, 0.32);
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.kmap-node:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-kids);
+  transform: translateY(-1px);
+}
+
+.kmap-node.is-selected {
+  border-color: var(--accent);
+  border-top-color: var(--accent);
+  background-color: var(--bg-kids);
+}
+
+.kmap-node-title {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kmap-node-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.topic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.topic-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.topic-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.topic-tab.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #F8F8F5;
+}
+
+/* Topic shelves */
+.topic-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.topic-shelf[hidden] {
+  display: none;
+}
+
+.topic-shelf-head {
+  margin-bottom: 0.85rem;
+}
+
+.topic-shelf-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  margin: 0 0 0.2rem;
+  color: var(--accent);
+}
+
+.topic-shelf-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
 /* Quiet AI side-door strip */
 .side-door-section {
   margin-top: 2.25rem;
@@ -1036,7 +1634,7 @@ code {
 .agent-strip {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-left: 2px solid rgba(23, 69, 54, 0.45);
+  border-left: 3px solid rgba(23, 69, 54, 0.45);
   padding: 0.95rem 1.15rem;
   border-radius: 4px;
 }
@@ -1062,21 +1660,9 @@ code {
   margin-bottom: 0.2rem;
 }
 
-.side-door-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  border: 1px solid rgba(23, 69, 54, 0.18);
-  padding: 0.05rem 0.42rem;
-  border-radius: 3px;
-  line-height: 1.5;
-}
-
 .side-door-title-line h2 {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   margin: 0;
   color: var(--ink);
   line-height: 1.35;
@@ -1087,7 +1673,7 @@ code {
   font-size: 0.88rem;
   color: var(--ink-muted);
   line-height: 1.6;
-  max-width: 62ch;
+  max-width: 64ch;
 }
 
 .agent-actions {
@@ -1183,7 +1769,7 @@ code {
 }
 
 .intro-block + .home-section {
-  margin-top: 1.75rem;
+  margin-top: 1.85rem;
 }
 
 .section-head {
@@ -1194,7 +1780,7 @@ code {
   gap: 0.25rem 1rem;
   border-bottom: 1px solid var(--border);
   padding-bottom: 0.45rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .section-head h2 {
@@ -1215,13 +1801,17 @@ code {
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.9rem;
+}
+
+.guide-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .guide-card,
 .workflow-card {
   display: block;
-  padding: 1.15rem 1.2rem;
+  padding: 1rem 1.15rem;
   background-color: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -1230,26 +1820,32 @@ code {
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
+.workflow-card--featured {
+  grid-column: 1 / -1;
+  background-color: var(--bg-subtle);
+}
+
 .guide-card:hover,
 .workflow-card:hover {
   border-color: var(--accent);
   background-color: var(--bg-kids);
 }
 
-.guide-card h3,
+.guide-card h4,
 .workflow-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
-  margin: 0 0 0.4rem;
+  font-size: 1.04rem;
+  line-height: 1.4;
+  margin: 0 0 0.35rem;
   color: var(--ink);
 }
 
 .guide-card p,
 .workflow-card p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 /* Controls & tool table */
@@ -1354,6 +1950,19 @@ code {
   display: none;
 }
 
+.tool-name-link {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 69, 54, 0.3);
+  white-space: nowrap;
+}
+
+.ext-arrow {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+
 .table-link {
   white-space: nowrap;
   font-size: 0.86rem;
@@ -1395,6 +2004,11 @@ code {
   border-radius: 4px;
   text-decoration: none;
   color: inherit;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.playbook-link--featured {
+  grid-column: 1 / -1;
 }
 
 .playbook-link:hover {
@@ -1416,7 +2030,7 @@ code {
 /* Article layout */
 .doc-layout {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 2.5rem;
   padding-top: 2rem;
   padding-bottom: 3.5rem;
@@ -1426,8 +2040,10 @@ code {
 .doc-sidebar {
   position: sticky;
   top: 4.5rem;
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
   border-right: 1px solid var(--border);
-  padding-right: 1.25rem;
+  padding-right: 1.15rem;
 }
 
 .toc-group + .toc-group {
@@ -1435,11 +2051,22 @@ code {
 }
 
 .toc-heading {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--ink);
   letter-spacing: 0.04em;
+}
+
+.toc-sub + .toc-sub {
+  margin-top: 0.85rem;
+}
+
+.toc-subhead {
+  margin: 0 0 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .toc-group ul {
@@ -1449,16 +2076,16 @@ code {
 }
 
 .toc-group li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.28rem;
 }
 
 .toc-group a {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   line-height: 1.45;
   color: var(--ink-muted);
   text-decoration: none;
-  padding: 0.18rem 0.4rem;
+  padding: 0.16rem 0.4rem;
   border-radius: 3px;
 }
 
@@ -1494,6 +2121,21 @@ code {
   border-top: 1px solid var(--border);
 }
 
+.card-breadcrumb {
+  margin: 0 0 0.65rem;
+  font-size: 0.86rem;
+}
+
+.card-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.card-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
 /* Prose */
 .prose {
   max-width: 65ch;
@@ -1502,17 +2144,17 @@ code {
 
 .prose h1 {
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
-  line-height: 1.3;
+  font-size: clamp(1.5rem, 2.7vw, 1.95rem);
+  line-height: 1.32;
   margin: 0 0 1rem;
   color: var(--ink);
 }
 
 .prose h2 {
   font-family: var(--font-serif);
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   line-height: 1.38;
-  margin: 2rem 0 0.7rem;
+  margin: 1.85rem 0 0.65rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--border);
   color: var(--ink);
@@ -1520,9 +2162,9 @@ code {
 
 .prose h3 {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   line-height: 1.4;
-  margin: 1.45rem 0 0.45rem;
+  margin: 1.35rem 0 0.45rem;
   color: var(--ink);
 }
 
@@ -1546,11 +2188,11 @@ code {
 
 .prose blockquote {
   margin: 1rem 0 1.25rem;
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1rem;
   border-left: 3px solid rgba(23, 69, 54, 0.35);
   background-color: var(--bg-subtle);
-  color: var(--ink-muted);
-  font-size: 0.95rem;
+  color: var(--ink);
+  font-size: 0.96rem;
 }
 
 .prose blockquote p:last-child {
@@ -1565,8 +2207,8 @@ code {
 
 /* Kids callout for parent-child co-reading */
 .kids-callout {
-  margin: 2rem 0 1.5rem;
-  padding: 1.1rem 1.25rem 0.4rem;
+  margin: 1.85rem 0 1.25rem;
+  padding: 1.05rem 1.25rem 0.35rem;
   background-color: var(--bg-kids);
   border: 1px solid rgba(23, 69, 54, 0.16);
   border-left: 4px solid var(--accent);
@@ -1575,10 +2217,10 @@ code {
 
 .kids-callout h2 {
   border-bottom: 0;
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.6rem;
   padding-bottom: 0;
   color: var(--accent);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
 
 /* Prev / Next */
@@ -1669,10 +2311,22 @@ code {
   .mobile-toc {
     display: block;
   }
+
+  .kmap-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
+  .floor-map,
+  .path-grid,
+  .kmap-nodes,
   .guide-grid,
+  .guide-grid--three,
   .workflow-grid,
   .playbook-list,
   .doc-pager {
@@ -1689,7 +2343,6 @@ code {
     flex: 1 1 100%;
   }
 
-  /* Stack table into readable cards on narrow mobile viewports */
   .tool-table thead {
     display: none;
   }
@@ -1724,6 +2377,10 @@ code {
     font-size: 0.84rem;
   }
 
+  .tool-name-link {
+    white-space: normal;
+  }
+
   .header-inner {
     gap: 0.45rem 0.75rem;
   }
@@ -1739,7 +2396,7 @@ code {
   .site-title {
     white-space: normal;
     line-height: 1.3;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
 
   .site-nav {
@@ -1755,11 +2412,25 @@ code {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 @media print {
   .site-header,
   .doc-sidebar,
   .mobile-toc,
   .doc-pager,
+  .card-breadcrumb,
   .footer-source-note {
     display: none !important;
   }
@@ -1780,11 +2451,12 @@ code {
 }
 """
 
-MAIN_JS = """\
+MAIN_JS_TEMPLATE = """\
 (function () {
   "use strict";
 
   var AGENT_RAW_URL = "https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md";
+  var LIBRARY_INDEX = __LIBRARY_INDEX_JSON__;
 
   function buildAgentPrompt() {
     return (
@@ -1842,6 +2514,127 @@ MAIN_JS = """\
     });
   }
 
+  function setupLobbySearch() {
+    var input = document.getElementById("lobby-search");
+    var box = document.getElementById("lobby-search-results");
+    if (!input || !box || !Array.isArray(LIBRARY_INDEX)) return;
+
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        input.value = "";
+        box.hidden = true;
+      }
+    });
+
+    input.addEventListener("input", function () {
+      var query = input.value.trim().toLowerCase();
+      while (box.firstChild) {
+        box.removeChild(box.firstChild);
+      }
+      if (!query) {
+        box.hidden = true;
+        return;
+      }
+
+      var matches = LIBRARY_INDEX.filter(function (item) {
+        return item.q && item.q.indexOf(query) !== -1;
+      }).slice(0, 8);
+
+      if (!matches.length) {
+        var empty = document.createElement("p");
+        empty.className = "lobby-result-empty";
+        empty.textContent = "没有找到匹配内容，可以换个关键词试试，或直接浏览下方书架。";
+        box.appendChild(empty);
+        box.hidden = false;
+        return;
+      }
+
+      matches.forEach(function (item) {
+        var link = document.createElement("a");
+        link.className = "lobby-result-item";
+        link.href = item.href;
+
+        var typeEl = document.createElement("span");
+        typeEl.className = "lobby-result-type";
+        typeEl.textContent = item.type;
+
+        var titleEl = document.createElement("span");
+        titleEl.className = "lobby-result-title";
+        titleEl.textContent = item.title;
+
+        var descEl = document.createElement("span");
+        descEl.className = "lobby-result-desc";
+        descEl.textContent = item.desc;
+
+        link.appendChild(typeEl);
+        link.appendChild(titleEl);
+        link.appendChild(descEl);
+        box.appendChild(link);
+      });
+      box.hidden = false;
+    });
+  }
+
+  function setupTopicNavigation() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".topic-tab"));
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(".kmap-node"));
+    var shelves = Array.prototype.slice.call(document.querySelectorAll(".topic-shelf"));
+    if (!tabs.length || !shelves.length) return;
+
+    function selectTopic(topicId, scrollToShelf) {
+      tabs.forEach(function (tab) {
+        var isCurrent = tab.getAttribute("data-topic-filter") === topicId;
+        tab.classList.toggle("is-active", isCurrent);
+        tab.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+      });
+
+      nodes.forEach(function (node) {
+        var isCurrent = node.getAttribute("data-topic-jump") === topicId;
+        node.classList.toggle("is-selected", isCurrent);
+      });
+
+      shelves.forEach(function (shelf) {
+        var sid = shelf.getAttribute("data-topic-id");
+        shelf.hidden = topicId !== "all" && sid !== topicId;
+      });
+
+      if (scrollToShelf && topicId !== "all") {
+        var target = document.getElementById("topic-" + topicId);
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        selectTopic(tab.getAttribute("data-topic-filter") || "all", false);
+      });
+    });
+
+    nodes.forEach(function (node) {
+      node.addEventListener("click", function () {
+        var tid = node.getAttribute("data-topic-jump") || "all";
+        var alreadySelected = node.classList.contains("is-selected");
+        if (alreadySelected) {
+          selectTopic("all", false);
+        } else {
+          selectTopic(tid, true);
+        }
+      });
+    });
+
+    if (window.location.hash && window.location.hash.indexOf("#topic-") === 0) {
+      var hashTopic = window.location.hash.slice("#topic-".length);
+      var exists = shelves.some(function (s) {
+        return s.getAttribute("data-topic-id") === hashTopic;
+      });
+      if (exists) {
+        selectTopic(hashTopic, false);
+      }
+    }
+  }
+
   function setupToolFilter() {
     var searchInput = document.getElementById("tool-search");
     var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
@@ -1888,6 +2681,8 @@ MAIN_JS = """\
   }
 
   setupCopyPrompt();
+  setupLobbySearch();
+  setupTopicNavigation();
   setupToolFilter();
 })();
 """
@@ -1937,7 +2732,8 @@ def main() -> None:
 
     if DOCS.exists():
         shutil.rmtree(DOCS)
-    (DOCS / "guide").mkdir(parents=True, exist_ok=True)
+    for topic in GUIDE_TOPICS:
+        (DOCS / "guide" / topic["id"]).mkdir(parents=True, exist_ok=True)
     (DOCS / "workflows").mkdir(parents=True, exist_ok=True)
     (DOCS / "toolbox").mkdir(parents=True, exist_ok=True)
 
@@ -1946,25 +2742,46 @@ def main() -> None:
     (DOCS / "llms.txt").write_bytes(agent_bytes)
     agent_text = agent_bytes.decode("utf-8")
 
-    # 2. Home page
+    # 2. Home page & search index
     last_verified, tools = parse_agent_index_table(agent_text)
     home_html = build_home_page(last_verified, tools)
     (DOCS / "index.html").write_text(home_html, encoding="utf-8")
 
-    # 3. Guide pages
-    for idx, g in enumerate(GUIDES):
-        src = GUIDE_DIR / f"{g['slug']}.md"
+    search_index = build_search_index_data(tools)
+    safe_json = json.dumps(search_index, ensure_ascii=False).replace("</", "<\\/")
+    main_js = MAIN_JS_TEMPLATE.replace("__LIBRARY_INDEX_JSON__", safe_json)
+
+    # 3. Knowledge card pages (2 levels deep: docs/guide/<topic>/<card>.html)
+    for idx, card in enumerate(ALL_GUIDE_CARDS):
+        src = GUIDE_DIR / card["topic_id"] / f"{card['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
         doc_title, article_html = render_guide_markdown(md_text)
-        prev_link = (GUIDES[idx - 1]["title"], f"{GUIDES[idx - 1]['slug']}.html") if idx > 0 else None
-        if idx + 1 < len(GUIDES):
-            next_link = (GUIDES[idx + 1]["title"], f"{GUIDES[idx + 1]['slug']}.html")
+        prev_link = (
+            (ALL_GUIDE_CARDS[idx - 1]["title"], f"../../guide/{ALL_GUIDE_CARDS[idx - 1]['rel']}.html")
+            if idx > 0
+            else None
+        )
+        if idx + 1 < len(ALL_GUIDE_CARDS):
+            next_link = (
+                ALL_GUIDE_CARDS[idx + 1]["title"],
+                f"../../guide/{ALL_GUIDE_CARDS[idx + 1]['rel']}.html",
+            )
         else:
-            next_link = (WORKFLOW_DOCS[0]["title"], f"../workflows/{WORKFLOW_DOCS[0]['slug']}.html")
-        page = build_article_page("guide", g["slug"], doc_title or g["title"], article_html, prev_link, next_link)
-        (DOCS / "guide" / f"{g['slug']}.html").write_text(page, encoding="utf-8")
+            next_link = (WORKFLOW_DOCS[0]["title"], f"../../workflows/{WORKFLOW_DOCS[0]['slug']}.html")
+        page = build_article_page(
+            current_kind="guide",
+            current_key=card["rel"],
+            doc_title=doc_title or card["title"],
+            article_html=article_html,
+            prev_link=prev_link,
+            next_link=next_link,
+            root_prefix="../../",
+            topic_label=card["topic_title"],
+            topic_id=card["topic_id"],
+        )
+        (DOCS / "guide" / card["topic_id"] / f"{card['slug']}.html").write_text(page, encoding="utf-8")
 
-    # 4. Workflow pages
+    # 4. Workflow pages (1 level deep: docs/workflows/<slug>.html)
     for idx, w in enumerate(WORKFLOW_DOCS):
         src = WORKFLOWS_DIR / f"{w['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
@@ -1972,15 +2789,24 @@ def main() -> None:
         if idx > 0:
             prev_link = (WORKFLOW_DOCS[idx - 1]["title"], f"{WORKFLOW_DOCS[idx - 1]['slug']}.html")
         else:
-            prev_link = (GUIDES[-1]["title"], f"../guide/{GUIDES[-1]['slug']}.html")
+            last_card = ALL_GUIDE_CARDS[-1]
+            prev_link = (last_card["title"], f"../guide/{last_card['rel']}.html")
         if idx + 1 < len(WORKFLOW_DOCS):
             next_link = (WORKFLOW_DOCS[idx + 1]["title"], f"{WORKFLOW_DOCS[idx + 1]['slug']}.html")
         else:
             next_link = (TOOLBOX_DOCS[0]["title"], f"../toolbox/{TOOLBOX_DOCS[0]['slug']}.html")
-        page = build_article_page("workflow", w["slug"], doc_title or w["title"], article_html, prev_link, next_link)
+        page = build_article_page(
+            current_kind="workflow",
+            current_key=w["slug"],
+            doc_title=doc_title or w["title"],
+            article_html=article_html,
+            prev_link=prev_link,
+            next_link=next_link,
+            root_prefix="../",
+        )
         (DOCS / "workflows" / f"{w['slug']}.html").write_text(page, encoding="utf-8")
 
-    # 5. Toolbox pages
+    # 5. Toolbox pages (1 level deep: docs/toolbox/<slug>.html)
     for idx, t in enumerate(TOOLBOX_DOCS):
         src = TOOLBOX_DIR / f"{t['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
@@ -1989,13 +2815,25 @@ def main() -> None:
             prev_link = (TOOLBOX_DOCS[idx - 1]["title"], f"{TOOLBOX_DOCS[idx - 1]['slug']}.html")
         else:
             prev_link = (WORKFLOW_DOCS[-1]["title"], f"../workflows/{WORKFLOW_DOCS[-1]['slug']}.html")
-        next_link = (TOOLBOX_DOCS[idx + 1]["title"], f"{TOOLBOX_DOCS[idx + 1]['slug']}.html") if idx + 1 < len(TOOLBOX_DOCS) else None
-        page = build_article_page("toolbox", t["slug"], doc_title or t["title"], article_html, prev_link, next_link)
+        next_link = (
+            (TOOLBOX_DOCS[idx + 1]["title"], f"{TOOLBOX_DOCS[idx + 1]['slug']}.html")
+            if idx + 1 < len(TOOLBOX_DOCS)
+            else None
+        )
+        page = build_article_page(
+            current_kind="toolbox",
+            current_key=t["slug"],
+            doc_title=doc_title or t["title"],
+            article_html=article_html,
+            prev_link=prev_link,
+            next_link=next_link,
+            root_prefix="../",
+        )
         (DOCS / "toolbox" / f"{t['slug']}.html").write_text(page, encoding="utf-8")
 
     # 6. Static assets & preserved _headers
     (DOCS / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
-    (DOCS / "main.js").write_text(MAIN_JS, encoding="utf-8")
+    (DOCS / "main.js").write_text(main_js, encoding="utf-8")
     (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     if preserved_headers is not None:
         (DOCS / "_headers").write_bytes(preserved_headers)
@@ -2004,8 +2842,9 @@ def main() -> None:
 
     print(
         f"Built static site in {DOCS}: "
-        f"index.html, llms.txt, {len(GUIDES)} guides, "
-        f"{len(WORKFLOW_DOCS)} workflows, {len(TOOLBOX_DOCS)} toolbox docs."
+        f"index.html, llms.txt, {len(GUIDE_TOPICS)} topics ({len(ALL_GUIDE_CARDS)} cards), "
+        f"{len(WORKFLOW_DOCS)} workflows, {len(TOOLBOX_DOCS)} toolbox docs, "
+        f"{len(search_index)} global search entries."
     )
 
 

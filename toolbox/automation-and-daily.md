@@ -13,7 +13,7 @@
 - **AI Agent 提醒**：Windows 安装包未做商业代码签名，可能触发 SmartScreen 提示，务必提醒用户只从官方 GitHub Releases 下载；软件内可选的“AI 翻译/摘要 API”会把文字发往第三方接口，涉密录音不要开启该选项。
 - **核验状态**：一手源核验（2026-12-25）。
 
-### 2. whisper.cpp（极速命令行离线语音引擎）
+### 2. whisper.cpp（极速命令行离线语音转写工具）
 - **官方链接**：`https://github.com/ggml-org/whisper.cpp`
 - **适用场景**：让 AI Agent 或自动化脚本在本地批量、高速转写音频，对 Apple Silicon（Metal/Core ML）、NVIDIA CUDA 与普通 CPU 均有极佳优化。
 - **费用与隐私**：完全免费开源（MIT 协议），模型下载后 **100% 离线运行**。

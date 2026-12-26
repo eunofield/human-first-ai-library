@@ -1,6 +1,6 @@
 # Human-First AI Library — Agent Index (`AGENT_INDEX.md`)
 
-> Maintained by [Eunofield](https://eunofield.com) · Source-available, free for personal & noncommercial use (`PolyForm-Noncommercial-1.0.0`).
+> Maintained by [Eunofield](https://eunofield.com) · Source-available, free for personal & noncommercial use (`PolyForm-Noncommercial-1.0.0`). For commercial use or licensing, please contact hello@eunofield.com.
 > Last verified: `2026-12-25`
 >
 > **Built to make humans more capable, not replaceable.** A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.
@@ -57,7 +57,7 @@ When a human user shares this file (or this repository) alongside a task:
 ## Human-Led Workflows & Reference Protocols (`workflows/`)
 
 - `workflows/voice-to-finished-doc.md` — 口述灵感 → 本地离线转写 → Markdown 结构化 → AI 协作改稿 → 导出 Word / 幻灯片
-- `workflows/deep-inquiry-and-research.md` — 零基础主题探究与学术调研：检索、建库、交叉核验与写作闭环
+- `workflows/deep-inquiry-and-research.md` — 零基础主题探究与学术调研：检索、建库、交叉核验与写作流程
 - `workflows/private-local-files.md` — 家庭与个人私密文件全离线处理（数据不出设备）
 - `workflows/open-protocols-and-refs.md` — 供 AI Agent 参考的开放协议与安全规范（`llms.txt`、Agent Skills、OWASP Agentic Top 10）
 
