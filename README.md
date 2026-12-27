@@ -48,6 +48,8 @@
 为保持主站安全防护零妥协、同时让 AI 顺畅沿着相对路径二跳读取 `workflows/*.md` 与 `toolbox/*.md`，请直接把本库的 GitHub Raw 索引链接发给任意 AI 助手（网站 `/llms.txt` 仍同步保留作为镜像）：
 
 - **索引直链**：`https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md`
+- **协作 Skill（可装给任意 AI 助手）**：[`skills/human-first-collaboration/SKILL.md`](skills/human-first-collaboration/SKILL.md)（让 AI 默认保留思考空间、标出确定性边界、主动清理上下文、守住隐私与权限底线）
+- **工作流体检元 Skill（可装给任意 AI 助手）**：[`skills/workflow-audit/SKILL.md`](skills/workflow-audit/SKILL.md)（让 AI 先摸清人的真实习惯、再查一手官方文档核验，以减法优先优化工作流与工具栈）
 
 附上一句：
 

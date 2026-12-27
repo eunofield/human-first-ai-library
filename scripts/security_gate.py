@@ -49,7 +49,7 @@ def iter_markdown_files() -> list[Path]:
         p = ROOT / rel
         if p.exists():
             files.append(p)
-    for folder in ("guide", "toolbox", "workflows"):
+    for folder in ("guide", "toolbox", "workflows", "skills"):
         d = ROOT / folder
         if d.exists():
             files.extend(sorted(d.rglob("*.md")))

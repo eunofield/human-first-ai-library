@@ -998,6 +998,8 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
           <button type="button" id="copy-agent-prompt" class="btn-primary">一键复制给 AI 的提示词</button>
           <a class="btn-secondary" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
           <a class="text-link" href="{AGENT_RAW_URL}" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md ↗</a>
+          <a class="text-link" href="{GITHUB_REPO_URL}/blob/main/skills/human-first-collaboration/SKILL.md" target="_blank" rel="noopener noreferrer">协作 Skill ↗</a>
+          <a class="text-link" href="{GITHUB_REPO_URL}/blob/main/skills/workflow-audit/SKILL.md" target="_blank" rel="noopener noreferrer">工作流体检 Skill ↗</a>
           <a class="text-link" href="toolbox/VETTING_RULES.html">核验标准</a>
         </div>
       </div>

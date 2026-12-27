@@ -166,6 +166,34 @@
 <li><strong>何时不要用</strong>：<strong>绝不可用于涉密或含个人隐私（PII）的数据</strong>（所有粘贴的数据都会存储在 Datawrapper 云端服务器，此时应改用 RAWGraphs）。</li>
 <li><strong>核验状态</strong>：一手源核验（2026-12-25）。</li>
 </ul>
+<hr>
+<h2 id="五ai-视频分镜与生成前质检方法论与轻量参考">五、AI 视频分镜与生成前质检（方法论与轻量参考）</h2>
+<blockquote>
+<p><strong>选型说明</strong>：AI 视频生成模型迭代极快且大多按积分计费，容易把预算浪费在“盲抽”上。真正长期管用的不是堆砌长提示词，而是<strong>把影视分镜与连续性检查拆成生成前的文字与草图步骤</strong>。以下两项为小体量 MIT 开源参考（暂不列入主总表，仅供按需查阅其纯文本规则或浏览器工具）。</p>
+</blockquote>
+<h3 id="可迁移的四条人主导原则">可迁移的四条人主导原则</h3>
+<ol>
+<li><strong>先定制作档案，再写分镜</strong>：动笔前先锁定目标模型（如 Veo 3 / 3.1、Kling、Wan、Seedance、Runway）、单段时长上限、画幅比例与是否支持原生音频，避免写完才发现超限或不支持切镜。</li>
+<li><strong>把连续性写成显式台账</strong>：AI 视频生成没有可靠的隐式记忆，人物外貌、服装、关键道具和场景应固定命名并写入资产清单，跨镜头复用同一描述。</li>
+<li><strong>生成前先做机械质检（Lint）</strong>：扣积分前先检查时间轴是否有空档或重叠、是否混入了冲突指令或模型不支持的负面词。</li>
+<li><strong>人守住两道关口</strong>：<strong>分镜定稿</strong>与<strong>点击扣费生成</strong>必须由人确认，不建议让 Agent 无人值守操控浏览器自动消耗视频额度，也不要把七八个不同作者的重叠 Skill 硬塞进同一个对话导致指令打架。</li>
+</ol>
+<h3 id="10-video-director跨模型分镜与生成前校验参考">10. video-director（跨模型分镜与生成前校验参考）</h3>
+<ul>
+<li><strong>官方链接</strong>：<a class="inline-url" href="https://github.com/uniqaiapp/video-director" target="_blank" rel="noopener noreferrer">https://github.com/uniqaiapp/video-director</a>（浏览器免安装版：<a class="inline-url" href="https://uniqaiapp.github.io/video-director/" target="_blank" rel="noopener noreferrer">https://uniqaiapp.github.io/video-director/</a>）</li>
+<li><strong>适用场景</strong>：把一句话创意拆成按秒分拍的结构化分镜（镜头运动、焦段、光线、物理规律、声音与负面词），先做 <code>check</code> 校验，再按 Kling 3.0、Veo 3、Wan 2.5、Seedance 2.0 或 Runway Gen-4 的各自格式输出提示词。</li>
+<li><strong>费用与隐私</strong>：代码开源免费（MIT，词表 CC BY 4.0），零依赖 Python 脚本或纯浏览器运行。</li>
+<li><strong>何时不要用</strong>：需要现成视频剪辑或自动出片时（它只做分镜与提示词校验，仓库含开发团队商业产品 UniqAI 的引流链接，按需取用纯文本规则即可）。</li>
+<li><strong>核验状态</strong>：一手源核验（2026-12-26，早期开源项目，5 Stars / 3 Forks）。</li>
+</ul>
+<h3 id="11-google-flow-scripting-skillgoogle-flow-veo-连续性剧本参考">11. google-flow-scripting-skill（Google Flow / Veo 连续性剧本参考）</h3>
+<ul>
+<li><strong>官方链接</strong>：<a class="inline-url" href="https://github.com/agbelemi/google-flow-scripting-skill" target="_blank" rel="noopener noreferrer">https://github.com/agbelemi/google-flow-scripting-skill</a></li>
+<li><strong>适用场景</strong>：针对 Google Flow / Veo 3.1 的多镜头连续性制作参考，包含固定角色/场景代号（<code>@PascalCase</code>）、分镜接触表（contact sheet）与生成前脚本校验思路。</li>
+<li><strong>费用与隐私</strong>：开源免费（MIT）。</li>
+<li><strong>AI Agent 提醒</strong>：仓库自带 Python 安装与更新脚本且体量较重；普通用户与 Agent <strong>直接阅读其 <code>SKILL.md</code> 与 <code>core/</code> 纯文本规则即可，不必运行第三方安装器脚本</strong>。</li>
+<li><strong>核验状态</strong>：一手源核验（2026-12-26，58 Stars / 11 Forks，最后更新约 5 个月前）。</li>
+</ul>
     </article>
     <nav class="doc-pager" aria-label="上下篇导航">
       <a class="pager-link pager-prev" href="writing-and-research.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">写作与学术调研</span></a><a class="pager-link pager-next" href="web-and-coding.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">建站与前端基础件</span></a>

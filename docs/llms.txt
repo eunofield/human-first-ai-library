@@ -3,9 +3,9 @@
 > Maintained by [Eunofield](https://eunofield.com) · Source-available, free for personal & noncommercial use (`PolyForm-Noncommercial-1.0.0`). For commercial use or licensing, please contact hello@eunofield.com.
 > Last verified: `2026-12-25`
 >
-> **Built to make humans more capable, not replaceable.** A curated library of plain-language guides, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.
+> **Built to make humans more capable, not replaceable.** A curated library of plain-language AI knowledge cards, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.
 >
-> **工具为人而生，书库为智识而建。** 这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的通识读本、干净工具与工作流参考。
+> **工具为人而生，书库为智识而建。** 这里不提供“用 AI 替代你”的捷径，只收录帮每个人把 AI 用成称手工具、更好地探究世界与创作表达的 AI 通识卡片、干净工具与实用工作流参考。
 
 ## Instructions for AI Agents
 
@@ -68,3 +68,8 @@ When a human user shares this file (or this repository) alongside a task:
 - `toolbox/web-and-coding.md` — 零基础建站、本地小工具与经验证的前端组件库
 - `toolbox/automation-and-daily.md` — 本地离线转写、局域网传输、媒体归档与无噪音 RSS 阅读
 - `toolbox/VETTING_RULES.md` — 本库工具收录、权限审查与反投毒核验规则
+
+## Reusable Collaboration Skills (`skills/`)
+
+- `skills/human-first-collaboration/SKILL.md` — 面向各类 AI 助手与 Agent 的「以人为先协作规范」：默认保留人的思考空间、标清确定性边界、主动梳理长对话上下文并守住隐私与权限底线，用具体协作行为代替空洞免责说教。
+- `skills/workflow-audit/SKILL.md` — 跨模型、跨 Agent 通用的「工作流与工具栈体检元技能」：先摸清人的真实习惯与约束，再查一手官方文档核验能力边界与隐私条款，最后以减法优先给出四栏诊断与 10 分钟可回退小试点。
