@@ -239,6 +239,11 @@ WORKFLOW_DOCS = [
         "summary": "全程 100% 本地与局域网：LocalSend、BentoPDF、RAWGraphs 与 Buzz 守住家庭隐私。",
     },
     {
+        "slug": "three-tier-writing-and-review",
+        "title": "工作流 04：三级写作与审阅（原文、主协作与侧边栏监督）",
+        "summary": "把原文、主协作与侧边栏质询拆成三级并三级封顶，附纯浏览器双标签页零配置法与本地 Agent 模式。",
+    },
+    {
         "slug": "open-protocols-and-refs",
         "title": "进阶参考：开放协议与 AI 安全框架",
         "summary": "面向开发者与 AI Agent 的 llms.txt、Agent Skills 安全扫描与 OWASP Agentic Top 10 参考。",
@@ -866,7 +871,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
     workflow_cards = []
     for idx, w in enumerate(WORKFLOW_DOCS):
-        cls = "workflow-card workflow-card--featured" if idx == 0 else "workflow-card"
+        cls = "workflow-card workflow-card--featured" if (idx == 0 or w["slug"] == "open-protocols-and-refs") else "workflow-card"
         workflow_cards.append(
             f'<a class="{cls}" href="workflows/{w["slug"]}.html">'
             f'<h3>{html.escape(w["title"])}</h3>'
@@ -937,7 +942,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       </a>
       <a class="floor-item" href="#workflows">
         <span class="floor-label">二楼 · 实用工作流</span>
-        <span class="floor-desc">3 套常见任务步骤 · 总览与开放协议参考</span>
+        <span class="floor-desc">4 套常见任务步骤 · 总览与开放协议参考</span>
       </a>
       <a class="floor-item" href="#toolbox">
         <span class="floor-label">三楼 · 精选工具箱与 AI 侧门</span>

@@ -11,4 +11,5 @@
 - [口述灵感 → 离线转写 → 协作改稿 → 导出成品](voice-to-finished-doc.md)
 - [零基础主题探究与学术调研](deep-inquiry-and-research.md)
 - [家庭与个人私密文件全离线处理](private-local-files.md)
+- [三级写作与审阅（原文、主协作与侧边栏监督）](three-tier-writing-and-review.md)
 - [供 AI Agent 参考的开放协议与安全规范](open-protocols-and-refs.md)

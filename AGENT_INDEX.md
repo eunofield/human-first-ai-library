@@ -59,6 +59,7 @@ When a human user shares this file (or this repository) alongside a task:
 - `workflows/voice-to-finished-doc.md` — 口述灵感 → 本地离线转写 → Markdown 结构化 → AI 协作改稿 → 导出 Word / 幻灯片
 - `workflows/deep-inquiry-and-research.md` — 零基础主题探究与学术调研：检索、建库、交叉核验与写作流程
 - `workflows/private-local-files.md` — 家庭与个人私密文件全离线处理（数据不出设备）
+- `workflows/three-tier-writing-and-review.md` — 三级写作与审阅：原文、主协作与侧边栏监督（含纯浏览器双标签页零配置法与本地 Agent 模式）
 - `workflows/open-protocols-and-refs.md` — 供 AI Agent 参考的开放协议与安全规范（`llms.txt`、Agent Skills、OWASP Agentic Top 10）
 
 ## Scenario Playbooks (`toolbox/`)
