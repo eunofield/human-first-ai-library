@@ -273,7 +273,7 @@ TOOLBOX_DOCS = [
         "slug": "automation-and-daily",
         "title": "日常整理与离线转写",
         "category": "日常与自动化",
-        "summary": "whisper.cpp、Buzz、LocalSend、Ollama、LM Studio 等离线隐私与日常整理工具。",
+        "summary": "whisper.cpp、Buzz、LocalSend、yt-dlp、Miniflux / FreshRSS 等离线隐私与日常整理工具。",
     },
     {
         "slug": "VETTING_RULES",
@@ -617,6 +617,9 @@ def render_toolbox_markdown(md_text: str) -> tuple[str, str]:
     title = ""
     if lines and lines[0].startswith("# "):
         title = lines[0][2:].strip()
+        title = re.sub(r"（`[^`]+`）", "", title)
+        title = re.sub(r"\(`[^`]+`\)", "", title)
+        title = title.replace("`", "").strip()
     return title, render_blocks(lines)
 
 
@@ -691,14 +694,15 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
 </header>"""
 
 
-def build_footer() -> str:
-    return """<footer class="site-footer">
+def build_footer(root_prefix: str = "", is_home: bool = False) -> str:
+    support_item = "" if is_home else """
+      <span aria-hidden="true">·</span>
+      <a href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持与赞助</a>"""
+    return f"""<footer class="site-footer">
   <div class="footer-inner">
     <p class="footer-copy"><span class="footer-meta"><img class="footer-emblem" src="{root_prefix}eunofield-emblem-white-inline.svg" alt="" aria-hidden="true"><span>© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">Eunofield 晴旷之野</a> · AI 协作图书馆 (PolyForm Noncommercial 1.0.0)</span></span></p>
     <p class="footer-links">
-      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>{support_item}
       <span aria-hidden="true">·</span>
       商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
     </p>
@@ -724,13 +728,16 @@ def build_page_shell(
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
-  <link rel="stylesheet" href="{root_prefix}styles.css">
+  <link rel="stylesheet" href="{root_prefix}styles.css?v=20261230r1">
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
 {build_header(root_prefix, is_home=is_home)}
+<div id="main-content" tabindex="-1">
 {body_html}
-{build_footer()}
-<script src="{root_prefix}main.js" defer></script>
+</div>
+{build_footer(root_prefix, is_home=is_home)}
+<script src="{root_prefix}main.js?v=20261230r1" defer></script>
 </body>
 </html>
 """
@@ -1173,6 +1180,7 @@ STYLES_CSS = """\
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1201,12 +1209,40 @@ a:hover {
   text-decoration-color: var(--accent-hover);
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: #174536;
+  color: #FFFFFF;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  outline: 2px solid #C8B898;
+  outline-offset: 2px;
+}
+#main-content:focus {
+  outline: none;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline-color: #C8B898;
 }
 
 code {
@@ -1267,6 +1303,7 @@ code {
 }
 
 .site-emblem {
+  display: block;
   height: 0.62em;
   width: auto;
   flex-shrink: 0;
@@ -2410,6 +2447,7 @@ footer a:hover {
 }
 
 .footer-emblem {
+  display: block;
   height: 0.66em;
   width: auto;
   flex-shrink: 0;
@@ -2422,7 +2460,7 @@ footer a:hover {
 }
 
 .footer-source-note {
-  color: rgba(248, 248, 245, 0.62);
+  color: rgba(248, 248, 245, 0.76);
   font-size: 0.82rem;
 }
 
@@ -2452,6 +2490,7 @@ footer a:hover {
 }
 
 @media (max-width: 720px) {
+  html { scroll-padding-top: 7.25rem; }
   .floor-map,
   .path-grid,
   .kmap-nodes,
