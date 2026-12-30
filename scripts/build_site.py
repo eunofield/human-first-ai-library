@@ -183,7 +183,7 @@ LOBBY_PATHS = [
         "action": "从第一张卡读起 →",
     },
     {
-        "title": "想把 AI 用成称手工具，提高探究与创作",
+        "title": "想把 AI 用成称手工具，更高效地探究与创作",
         "desc": "先看“四步提问法”和“怎么选 AI 不花冤枉钱”，再直接套用实用工作流。",
         "href": "guide/03-inquiry-and-collaboration/01-four-step-asking.html",
         "action": "查看提问与协作 →",
