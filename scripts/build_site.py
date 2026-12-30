@@ -719,14 +719,12 @@ def build_page_shell(
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
   <link rel="stylesheet" href="{root_prefix}styles.css">
-  <link rel="stylesheet" href="{root_prefix}support-qr.css?v=20261226c">
 </head>
 <body>
 {build_header(root_prefix, is_home=is_home)}
 {body_html}
 {build_footer()}
 <script src="{root_prefix}main.js" defer></script>
-<script src="{root_prefix}support-qr.js?v=20261230d" data-qr="{root_prefix}" defer></script>
 </body>
 </html>
 """
@@ -1054,11 +1052,24 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       </div>
     </div>
   </section>
+
+  <section id="support" class="home-section" aria-labelledby="support-heading">
+    <div class="section-head">
+      <h2 id="support-heading">分享与支持</h2>
+      <p class="section-meta">源码公开 · 个人及非商业使用免费</p>
+    </div>
+    <p class="support-desc">本项目不设付费门槛（限个人及非商业使用）。如果这些卡片和工具箱对你有帮助，欢迎分享给身边的朋友或家人；也欢迎自愿支持项目持续维护。</p>
+    <div class="support-actions">
+      <button type="button" id="share-library-btn" class="btn-primary">分享给朋友</button>
+      <a class="btn-secondary" href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持项目 →</a>
+    </div>
+    <p id="share-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+  </section>
 </main>"""
 
     return build_page_shell(
         title="AI 协作图书馆 · Human-First AI Library",
-        description="工具为人而生，书库为智识而建。面向零技术背景读者、家庭、学生与 AI 助手的 AI 通识卡片、精选工具箱与人类主导实用工作流参考（源码公开，个人及非商业使用免费）。",
+        description="工具为人而生，书库为智识而建。面向普通读者、家庭、学生与 AI 助手的 AI 通识卡片、精选工具箱与人类主导实用工作流参考（源码公开，个人及非商业使用免费）。",
         body_html=body,
         root_prefix="",
         is_home=True,
@@ -1734,6 +1745,22 @@ code {
 .btn-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.support-desc {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
 }
 
 .text-link {
@@ -2711,10 +2738,32 @@ MAIN_JS_TEMPLATE = """\
     }
   }
 
+  function setupShareLibrary() {
+    var btn = document.getElementById("share-library-btn");
+    var feedback = document.getElementById("share-feedback");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var text = "推荐《AI 协作图书馆 · Human-First AI Library》（Eunofield 晴旷之野）：面向普通读者、家庭与学生的 AI 通识卡片、实用工作流与精选工具箱，个人及非商业使用免费：https://ailibrary.eunofield.com";
+      var onDone = function (success) {
+        if (!feedback) return;
+        feedback.textContent = success ? "已复制推荐语，欢迎分享。" : "当前环境限制自动复制，可直接转发本页链接。";
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(
+          function () { onDone(true); },
+          function () { onDone(copyTextFallback(text)); }
+        );
+      } else {
+        onDone(copyTextFallback(text));
+      }
+    });
+  }
+
   setupCopyPrompt();
   setupLobbySearch();
   setupTopicNavigation();
   setupToolFilter();
+  setupShareLibrary();
 })();
 """
 

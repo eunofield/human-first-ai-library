@@ -226,8 +226,30 @@
     }
   }
 
+  function setupShareLibrary() {
+    var btn = document.getElementById("share-library-btn");
+    var feedback = document.getElementById("share-feedback");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var text = "推荐《AI 协作图书馆 · Human-First AI Library》（Eunofield 晴旷之野）：面向普通读者、家庭与学生的 AI 通识卡片、实用工作流与精选工具箱，个人及非商业使用免费：https://ailibrary.eunofield.com";
+      var onDone = function (success) {
+        if (!feedback) return;
+        feedback.textContent = success ? "已复制推荐语，欢迎分享。" : "当前环境限制自动复制，可直接转发本页链接。";
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(
+          function () { onDone(true); },
+          function () { onDone(copyTextFallback(text)); }
+        );
+      } else {
+        onDone(copyTextFallback(text));
+      }
+    });
+  }
+
   setupCopyPrompt();
   setupLobbySearch();
   setupTopicNavigation();
   setupToolFilter();
+  setupShareLibrary();
 })();

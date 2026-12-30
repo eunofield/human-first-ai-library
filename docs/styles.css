@@ -602,6 +602,22 @@ code {
   color: var(--accent);
 }
 
+.support-desc {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
 .text-link {
   font-size: 0.86rem;
   color: var(--ink-muted);

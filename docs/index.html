@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 协作图书馆 · Human-First AI Library</title>
-  <meta name="description" content="工具为人而生，书库为智识而建。面向零技术背景读者、家庭、学生与 AI 助手的 AI 通识卡片、精选工具箱与人类主导实用工作流参考（源码公开，个人及非商业使用免费）。">
+  <meta name="description" content="工具为人而生，书库为智识而建。面向普通读者、家庭、学生与 AI 助手的 AI 通识卡片、精选工具箱与人类主导实用工作流参考（源码公开，个人及非商业使用免费）。">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="support-qr.css?v=20261226c">
 </head>
 <body>
 <header class="site-header">
@@ -164,6 +163,19 @@
       </div>
     </div>
   </section>
+
+  <section id="support" class="home-section" aria-labelledby="support-heading">
+    <div class="section-head">
+      <h2 id="support-heading">分享与支持</h2>
+      <p class="section-meta">源码公开 · 个人及非商业使用免费</p>
+    </div>
+    <p class="support-desc">本项目不设付费门槛（限个人及非商业使用）。如果这些卡片和工具箱对你有帮助，欢迎分享给身边的朋友或家人；也欢迎自愿支持项目持续维护。</p>
+    <div class="support-actions">
+      <button type="button" id="share-library-btn" class="btn-primary">分享给朋友</button>
+      <a class="btn-secondary" href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持项目 →</a>
+    </div>
+    <p id="share-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -179,6 +191,5 @@
   </div>
 </footer>
 <script src="main.js" defer></script>
-<script src="support-qr.js?v=20261230d" data-qr="" defer></script>
 </body>
 </html>
