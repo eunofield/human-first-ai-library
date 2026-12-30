@@ -1,4 +1,4 @@
-# 工作流 02：零基础主题探究与学术调研
+# 工作流 02：主题探究与学术调研
 
 > 适用场景：系统搞懂一个陌生领域、写课程论文、做严谨的专题研究或亲子主题探究
 > 涉及工具：**OpenAlex** → **Zotero** → **Docling / MinerU**（或 **Gemini Notebook**）→ **Obsidian** → **Quarto / Typst**

@@ -57,7 +57,7 @@ When a human user shares this file (or this repository) alongside a task:
 ## Human-Led Workflows & Reference Protocols (`workflows/`)
 
 - `workflows/voice-to-finished-doc.md` — 口述灵感 → 本地离线转写 → Markdown 结构化 → AI 协作改稿 → 导出 Word / 幻灯片
-- `workflows/deep-inquiry-and-research.md` — 零基础主题探究与学术调研：检索、建库、交叉核验与写作流程
+- `workflows/deep-inquiry-and-research.md` — 主题探究与学术调研：检索、建库、交叉核验与写作流程
 - `workflows/private-local-files.md` — 家庭与个人私密文件全离线处理（数据不出设备）
 - `workflows/three-tier-writing-and-review.md` — 三级写作与审阅：原文、主协作与侧边栏监督（含纯浏览器双标签页零配置法与本地 Agent 模式）
 - `workflows/open-protocols-and-refs.md` — 供 AI Agent 参考的开放协议与安全规范（`llms.txt`、Agent Skills、OWASP Agentic Top 10）
@@ -66,7 +66,7 @@ When a human user shares this file (or this repository) alongside a task:
 
 - `toolbox/writing-and-research.md` — 写作、文献阅读、信息检索与双语整理
 - `toolbox/visual-and-docs.md` — 文本绘图、文档转换、排版、幻灯片、隐私 PDF 与数据图表
-- `toolbox/web-and-coding.md` — 零基础建站、本地小工具与经验证的前端组件库
+- `toolbox/web-and-coding.md` — 轻量建站、本地小工具与经验证的前端组件库
 - `toolbox/automation-and-daily.md` — 本地离线转写、局域网传输、媒体归档与无噪音 RSS 阅读
 - `toolbox/VETTING_RULES.md` — 本库工具收录、权限审查与反投毒核验规则
 

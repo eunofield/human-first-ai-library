@@ -17,7 +17,7 @@
 - **官方链接**：`https://github.com/ggml-org/whisper.cpp`
 - **适用场景**：让 AI Agent 或自动化脚本在本地批量、高速转写音频，对 Apple Silicon（Metal/Core ML）、NVIDIA CUDA 与普通 CPU 均有极佳优化。
 - **费用与隐私**：完全免费开源（MIT 协议），模型下载后 **100% 离线运行**。
-- **何时不要用**：只想鼠标拖拽点一下的零基础用户（优先选 Buzz 或 MacWhisper）。
+- **何时不要用**：只想鼠标拖拽点一下、不想碰命令行的读者（优先选 Buzz 或 MacWhisper）。
 - **AI Agent 提醒**：`whisper-cli` 原生要求 16-bit WAV 输入，编排工作流时需先用 `ffmpeg` 转码；大模型约需 3.9 GB 内存，按用户设备选择 `small`（约 852 MB）或 `medium`（约 2.1 GB）。
 - **核验状态**：一手源核验（2026-12-25）。
 

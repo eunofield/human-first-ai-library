@@ -230,7 +230,7 @@ WORKFLOW_DOCS = [
     },
     {
         "slug": "deep-inquiry-and-research",
-        "title": "工作流 02：零基础主题探究与学术调研",
+        "title": "工作流 02：主题探究与学术调研",
         "summary": "用 OpenAlex、Zotero、Docling/MinerU 与 Obsidian 先建可信材料库，再人主导核验写作。",
     },
     {
