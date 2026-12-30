@@ -692,7 +692,7 @@ def build_footer() -> str:
     <p class="footer-links">
       <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
       <span aria-hidden="true">·</span>
-      <a href="https://eunofield.com/support" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <a href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持与赞助</a>
       <span aria-hidden="true">·</span>
       商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
     </p>
@@ -726,7 +726,7 @@ def build_page_shell(
 {body_html}
 {build_footer()}
 <script src="{root_prefix}main.js" defer></script>
-<script src="{root_prefix}support-qr.js?v=20261226c" data-qr="{root_prefix}" defer></script>
+<script src="{root_prefix}support-qr.js?v=20261230a" data-qr="{root_prefix}" defer></script>
 </body>
 </html>
 """
