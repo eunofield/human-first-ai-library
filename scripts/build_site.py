@@ -726,7 +726,7 @@ def build_page_shell(
 {body_html}
 {build_footer()}
 <script src="{root_prefix}main.js" defer></script>
-<script src="{root_prefix}support-qr.js?v=20261230c" data-qr="{root_prefix}" defer></script>
+<script src="{root_prefix}support-qr.js?v=20261230d" data-qr="{root_prefix}" defer></script>
 </body>
 </html>
 """

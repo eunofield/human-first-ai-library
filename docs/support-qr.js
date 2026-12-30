@@ -28,10 +28,10 @@
       blurb: "推荐「AI 协作图书馆」：18 张 2 分钟读完的白话 AI 通识卡片（含防骗口诀与亲子约定卡）、干净的官方工具箱与人主导的工作流参考，个人及非商业使用免费：https://ailibrary.eunofield.com",
       copyBtn: "一键复制推荐语",
       copiedBtn: "已复制 ✓",
-      extraTitle: "去 GitHub 点星，或分享给家人朋友",
-      extraDesc: "如果这些卡片或工具清单帮到了你，欢迎去 GitHub 点个 Star，或顺手推荐给身边的人，免费就能帮更多人发现它。",
-      extraBtn: "☆ 去 GitHub 点个 Star ↗",
-      extraHint: "不熟悉 GitHub 也没关系：打开页面后登录账号（可用邮箱免费注册），点击页面右上角的 ☆ Star 按钮即可。",
+      extraTitle: "免费分享给家人和朋友",
+      extraDesc: "如果这些卡片或工具清单帮到了你，把链接转发给有需要的家人、朋友或群聊，免费就能帮更多人避坑与受益。",
+      extraBtn: "☆ 熟悉 GitHub？也可以去点个 Star ↗",
+      extraHint: "",
       supportTitle: "自愿支持（国内 · 微信 / 支付宝）",
       supportDescPrefix: "本项目面向个人及非商业使用免费提供，不设付费门槛，不希望费用成为思考、学习与创作的阻碍。如果你手头宽裕且觉得有帮助，欢迎随心支持一点——既是助力作者持续开发与维护更多免费作品，也是替暂时不便付费的朋友多托一把，让更多人安心受益。更多作品见 ",
       supportDescSuffix: "。",
@@ -43,7 +43,8 @@
         return "已选 ¥" + tier.amount + "（" + tier.label + " · 单次赞赏），微信 / 支付宝扫码支付：";
       },
       payMeta: "由爱发电合规代收（单次赞赏、不自动续费），扫码后需手机号或邮箱简单验证。",
-      openBtn: "前往爱发电支付 ↗"
+      openBtn: "前往爱发电支付 ↗",
+      kofiLink: "没有微信 / 支付宝？通过 PayPal / 国际卡支持（Ko-fi）→"
     },
     en: {
       dialogLabel: "Support Human-First AI Library",
@@ -55,15 +56,16 @@
       blurb: "Check out Human-First AI Library — plain-language AI guides, clean official tools, and human-led workflows (free for personal & noncommercial use): https://ailibrary.eunofield.com",
       copyBtn: "Copy blurb & link",
       copiedBtn: "Copied ✓",
-      extraTitle: "Star on GitHub or share with friends",
-      extraDesc: "Starring the repository on GitHub or sharing this library with someone who needs it is a free way to help more people discover it.",
-      extraBtn: "☆ Star on GitHub ↗",
-      extraHint: "New to GitHub? Open the page, sign in (or register free with an email), and click ☆ Star in the top right.",
+      extraTitle: "Share with friends & family (free)",
+      extraDesc: "Sharing this library with someone who wants a calm, plain-language guide to AI is one of the best ways to help more people discover it.",
+      extraBtn: "☆ On GitHub? Star the repo ↗",
+      extraHint: "",
       supportTitle: "Voluntary support",
       supportDescPrefix: "This project is free for personal and noncommercial use with no paywalls, so that cost does not stand in the way of thinking, learning, or creative work. When people who can comfortably spare a little choose to support—or simply share the work—they help sustain ongoing maintenance and keep these tools and readings open for everyone else. More works at ",
       supportDescSuffix: ".",
       brandText: "Eunofield ↗",
-      enStatus: "International voluntary tipping is not set up yet — sharing this library, starring on GitHub, or writing to hello@eunofield.com is the best support right now. For commercial licensing, please contact hello@eunofield.com.",
+      enStatus: "One-time or monthly support via PayPal or card on Ko-fi. Small gestures are warmly welcomed — the price of a bottle of water or a simple meal where you live is plenty. If money is tight, simply sharing this with someone who needs it means just as much.",
+      enKofiBtn: "Support on Ko-fi ↗",
       enAltPrefix: "Using WeChat Pay or Alipay? ",
       enAltLink: "Support via Afdian →"
     }
@@ -235,15 +237,16 @@
     overlay.querySelector('[data-pane="support"]').hidden = isShare;
 
     overlay.querySelector('[data-ss="shareDesc"]').textContent = t.shareDesc;
-    overlay.querySelector('[data-ss="blurbLabel"]').textContent = t.blurbLabel;
-    overlay.querySelector('[data-ss="blurb"]').textContent = t.blurb;
-    var copyBtn = overlay.querySelector(".ef-qr-copy-btn");
-    if (copyBtn && !copyBtn.classList.contains("is-copied")) copyBtn.textContent = t.copyBtn;
+    overlay.querySelectorAll('[data-ss="blurbLabel"]').forEach(function (el) { el.textContent = t.blurbLabel; });
+    overlay.querySelectorAll('[data-ss="blurb"]').forEach(function (el) { el.textContent = t.blurb; });
+    overlay.querySelectorAll(".ef-qr-copy-btn").forEach(function (btn) {
+      if (!btn.classList.contains("is-copied")) btn.textContent = t.copyBtn;
+    });
 
     overlay.querySelector('[data-ss="extraTitle"]').textContent = t.extraTitle;
     overlay.querySelector('[data-ss="extraDesc"]').textContent = t.extraDesc;
-    overlay.querySelector(".ef-qr-action-btn").textContent = t.extraBtn;
-    overlay.querySelector(".ef-qr-action-hint").textContent = t.extraHint;
+    var ghBtn = overlay.querySelector(".ef-qr-action-btn-inline");
+    if (ghBtn) ghBtn.textContent = t.extraBtn;
 
     overlay.querySelector('[data-ss="supportTitle"]').textContent = t.supportTitle;
     setSupportDesc(overlay.querySelector('[data-ss="supportDesc"]'), t);
@@ -256,14 +259,16 @@
     if (lang === "zh") {
       overlay.querySelector('[data-ss="supportPickHint"]').textContent = t.supportPickHint;
       overlay.querySelector(".ef-qr-amounts").setAttribute("aria-label", t.amountGroup);
-      var otherLink = overlay.querySelector(".ef-qr-other-link");
+      var otherLink = overlay.querySelector(".ef-qr-other-link:not(.ef-qr-action-btn-inline):not(.ef-qr-kofi-link)");
       otherLink.textContent = t.otherLink;
       otherLink.href = SUPPORT_URL + "?lang=zh";
+      overlay.querySelector(".ef-qr-kofi-link").textContent = t.kofiLink;
       overlay.querySelector(".ef-qr-btn").textContent = t.openBtn;
       overlay.querySelector(".ef-qr-pay-meta").textContent = t.payMeta;
       if (selected) overlay.querySelector(".ef-qr-pay-hint").textContent = t.payHint(selected);
     } else {
       overlay.querySelector('[data-ss="enStatus"]').textContent = t.enStatus;
+      overlay.querySelector('[data-ss="enKofiBtn"]').textContent = t.enKofiBtn;
       overlay.querySelector('[data-ss="enAltPrefix"]').textContent = t.enAltPrefix;
       var enAltLink = overlay.querySelector('[data-ss="enAltLink"]');
       enAltLink.textContent = t.enAltLink;
@@ -286,19 +291,22 @@
     document.body.removeChild(ta);
   }
 
-  function copyBlurb() {
+  function copyBlurb(clickedBtn) {
     if (!overlay) return;
     sendPulse("share_copy");
     var t = COPY[currentLang()];
-    var btn = overlay.querySelector(".ef-qr-copy-btn");
+    var btns = clickedBtn ? [clickedBtn] : Array.prototype.slice.call(overlay.querySelectorAll(".ef-qr-copy-btn"));
     var done = function () {
-      if (!btn) return;
-      btn.textContent = t.copiedBtn;
-      btn.classList.add("is-copied");
+      btns.forEach(function (btn) {
+        btn.textContent = t.copiedBtn;
+        btn.classList.add("is-copied");
+      });
       if (copyTimer) clearTimeout(copyTimer);
       copyTimer = setTimeout(function () {
-        btn.textContent = COPY[currentLang()].copyBtn;
-        btn.classList.remove("is-copied");
+        btns.forEach(function (btn) {
+          btn.textContent = COPY[currentLang()].copyBtn;
+          btn.classList.remove("is-copied");
+        });
       }, 2400);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -336,10 +344,12 @@
       '<div data-pane="support">' +
       '<h3 class="ef-qr-sec-title" data-ss="extraTitle"></h3>' +
       '<p class="ef-qr-sub" data-ss="extraDesc"></p>' +
-      '<div class="ef-qr-action-row">' +
-      '<a class="ef-qr-action-btn" data-no-qr="1" target="_blank" rel="noopener noreferrer" href="' + GITHUB_URL + '"></a>' +
+      '<div class="ef-qr-sec-head">' +
+      '<span class="ef-qr-blurb-label" data-ss="blurbLabel"></span>' +
+      '<button type="button" class="ef-qr-copy-btn"></button>' +
       "</div>" +
-      '<p class="ef-qr-action-hint"></p>' +
+      '<div class="ef-qr-blurb" data-ss="blurb"></div>' +
+      '<p class="ef-qr-other-row"><a class="ef-qr-other-link ef-qr-action-btn-inline" data-no-qr="1" target="_blank" rel="noopener noreferrer" href="' + GITHUB_URL + '"></a></p>' +
       '<div class="ef-qr-divider" aria-hidden="true"></div>' +
       '<h3 class="ef-qr-sec-title" data-ss="supportTitle"></h3>' +
       '<p class="ef-qr-sub" data-ss="supportDesc"></p>' +
@@ -347,6 +357,7 @@
       '<p class="ef-qr-sub ef-qr-pick-hint" data-ss="supportPickHint"></p>' +
       '<div class="ef-qr-amounts" role="group">' + amountsHtml + "</div>" +
       '<p class="ef-qr-other-row"><a class="ef-qr-other-link" data-no-qr="1" target="_blank" rel="noopener noreferrer"></a></p>' +
+      '<p class="ef-qr-other-row"><a class="ef-qr-other-link ef-qr-kofi-link" data-no-qr="1" target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/eunofield"></a></p>' +
       '<div class="ef-qr-pay-panel">' +
       '<img class="ef-qr-img" width="136" height="136" alt="">' +
       '<div class="ef-qr-pay-body">' +
@@ -358,14 +369,16 @@
       "</div>" +
       '<div data-ef-lang-box="en" hidden>' +
       '<p class="ef-qr-sub" data-ss="enStatus"></p>' +
+      '<p class="ef-qr-en-kofi"><a class="ef-qr-btn" data-no-qr="1" data-ss="enKofiBtn" target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/eunofield"></a></p>' +
       '<p class="ef-qr-en-alt"><span data-ss="enAltPrefix"></span><a data-no-qr="1" data-ss="enAltLink" target="_blank" rel="noopener noreferrer"></a></p>' +
       "</div>" +
       "</div>" +
       "</div>";
 
     overlay.addEventListener("click", function (e) {
-      if (e.target.closest && e.target.closest(".ef-qr-copy-btn")) {
-        copyBlurb();
+      var cbtn = e.target.closest && e.target.closest(".ef-qr-copy-btn");
+      if (cbtn) {
+        copyBlurb(cbtn);
         return;
       }
       var amt = e.target.closest && e.target.closest(".ef-qr-amount");
@@ -383,8 +396,12 @@
         }
         return;
       }
-      if (e.target.closest && e.target.closest(".ef-qr-action-btn")) {
+      if (e.target.closest && e.target.closest(".ef-qr-action-btn-inline")) {
         sendPulse("github_click");
+        return;
+      }
+      if (e.target.closest && (e.target.closest(".ef-qr-kofi-link") || e.target.closest('[data-ss="enKofiBtn"]'))) {
+        sendPulse("kofi_out");
         return;
       }
       if (e.target.closest && (e.target.closest(".ef-qr-btn") || e.target.closest('[data-ss="enAltLink"]'))) {
