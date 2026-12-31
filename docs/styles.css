@@ -1188,12 +1188,65 @@ code {
   margin-bottom: 0;
 }
 
-.prose pre {
-  margin: 1rem 0 1.25rem;
-  padding: 0.9rem 1.05rem;
-  background-color: var(--bg-subtle);
+.code-block-wrap {
+  margin: 1rem 0 1.35rem;
   border: 1px solid var(--border);
   border-radius: 4px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.code-block-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(23, 69, 54, 0.05);
+}
+
+.code-block-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.code-block-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.copy-code-feedback {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.copy-code-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #F8F8F5;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.24rem 0.68rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.copy-code-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.prose pre {
+  margin: 0;
+  padding: 0.9rem 1.05rem;
+  background-color: transparent;
+  border: 0;
   overflow-x: auto;
   line-height: 1.6;
 }

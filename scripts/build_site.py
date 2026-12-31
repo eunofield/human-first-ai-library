@@ -246,7 +246,7 @@ WORKFLOW_DOCS = [
     {
         "slug": "multi-agent-review-and-audit",
         "title": "工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用）",
-        "summary": "面向重要发布与论文终审的只读盲审、门禁前置与非对称 2 轮验证协议，附网页多标签页平替法与可复制 v3 提示词。",
+        "summary": "面向重要发布与论文终审的只读盲审、门禁前置与非对称 2 轮验证协议，附网页多标签页平替法与可复制提示词。",
     },
     {
         "slug": "open-protocols-and-refs",
@@ -519,7 +519,18 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             if i < n:
                 i += 1
             code_text = html.escape("\n".join(code_lines))
-            out.append(f"<pre><code>{code_text}</code></pre>")
+            out.append(
+                '<div class="code-block-wrap">'
+                '<div class="code-block-bar">'
+                '<span class="code-block-label">可复制提示词 / 模板</span>'
+                '<div class="code-block-actions">'
+                '<span class="copy-code-feedback" role="status" aria-live="polite"></span>'
+                '<button type="button" class="copy-code-btn">一键复制</button>'
+                '</div>'
+                '</div>'
+                f'<pre><code>{code_text}</code></pre>'
+                '</div>'
+            )
             continue
 
         if re.match(r"^-{3,}$", stripped):
@@ -2364,12 +2375,65 @@ code {
   margin-bottom: 0;
 }
 
-.prose pre {
-  margin: 1rem 0 1.25rem;
-  padding: 0.9rem 1.05rem;
-  background-color: var(--bg-subtle);
+.code-block-wrap {
+  margin: 1rem 0 1.35rem;
   border: 1px solid var(--border);
   border-radius: 4px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.code-block-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(23, 69, 54, 0.05);
+}
+
+.code-block-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.code-block-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.copy-code-feedback {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.copy-code-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #F8F8F5;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.24rem 0.68rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.copy-code-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.prose pre {
+  margin: 0;
+  padding: 0.9rem 1.05rem;
+  background-color: transparent;
+  border: 0;
   overflow-x: auto;
   line-height: 1.6;
 }
@@ -2919,7 +2983,41 @@ MAIN_JS_TEMPLATE = """\
     });
   }
 
+  function setupCodeCopyButtons() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".copy-code-btn"));
+    if (!buttons.length) return;
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var wrap = btn.closest(".code-block-wrap");
+        var codeEl = wrap ? wrap.querySelector("pre code") : null;
+        var feedback = wrap ? wrap.querySelector(".copy-code-feedback") : null;
+        if (!codeEl) return;
+        var text = codeEl.textContent || "";
+        var onDone = function (success) {
+          if (feedback) {
+            feedback.textContent = success ? "已复制" : "请手动复制";
+          }
+          if (success) {
+            btn.textContent = "已复制";
+            window.setTimeout(function () {
+              btn.textContent = "一键复制";
+            }, 2000);
+          }
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            function () { onDone(true); },
+            function () { onDone(copyTextFallback(text)); }
+          );
+        } else {
+          onDone(copyTextFallback(text));
+        }
+      });
+    });
+  }
+
   setupCopyPrompt();
+  setupCodeCopyButtons();
   setupLobbySearch();
   setupTopicNavigation();
   setupToolFilter();

@@ -82,7 +82,7 @@
     <article class="prose">
       <h1 id="工作流-05多-agent-交叉审校与终审代码维护与论文书稿通用">工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用）</h1>
 <blockquote>
-<p>适用场景：重要版本封版、公开网站/代码库上线终审、学术论文与书稿投稿前全面核查 涉及工具：支持并行子 Agent 的本地/云端 AI 助手；或零安装平替（3 个独立网页对话标签页） 隐私级别：涉及未公开手稿、私密代码或本机敏感配置时，务必在本地安全环境中执行，禁止把密钥与未脱敏隐私传给云端服务</p>
+<p>适用场景：重要版本封版、公开网站/代码库上线终审、学术论文与书稿投稿前全面核查 涉及工具：支持并行子 Agent 的本地/云端 AI 助手；或零安装平替（3 个独立网页对话标签页） 隐私级别：涉及未公开手稿、私密代码或本机敏感配置时，务必在本地安全环境中执行，禁止把密钥与未脱敏隐私传给云端服务 上线时间：2026-12-30 · 最近更新：2026-12-30</p>
 </blockquote>
 <h2 id="什么时候该用什么时候别用">什么时候该用，什么时候别用？</h2>
 <p>这套模式属于<strong>发布前的高规格交叉把关流程</strong>，不是日常改稿的默认开关：</p>
@@ -109,9 +109,9 @@
 </ul></li>
 <li><strong>由你汇总拍板</strong>：把 3 份独立意见对照原稿逐条筛选，剔除误判和过度改写，自己决定采纳哪些修改，再落到新版本副本中。</li>
 </ol>
-<h2 id="完整可复制的通用协作提示词v3">完整可复制的通用协作提示词（v3）</h2>
-<p>如果你使用的是支持并行子 Agent 的 AI 助手，可以直接复制下方完整模板；<strong>使用时从「第四节」二选一，把另一项删掉，再填好方括号里的内容即可</strong>：</p>
-<pre><code>&gt; 适用场景：已有基线的多轮审校与修订（通用于开发维护与论文/书稿审校；日常小改用单 Agent 即可。使用时从「第四节」二选一，删除另一项）。
+<h2 id="完整可复制的通用协作提示词">完整可复制的通用协作提示词</h2>
+<p>如果你使用的是支持并行子 Agent 的 AI 助手，点击下方按钮即可一键复制完整模板；<strong>使用时从「第四节」二选一，把另一项删掉，再填好方括号里的内容即可</strong>：</p>
+<div class="code-block-wrap"><div class="code-block-bar"><span class="code-block-label">可复制提示词 / 模板</span><div class="code-block-actions"><span class="copy-code-feedback" role="status" aria-live="polite"></span><button type="button" class="copy-code-btn">一键复制</button></div></div><pre><code>&gt; 适用场景：已有基线的多轮审校与修订（通用于开发维护与论文/书稿审校；日常小改用单 Agent 即可。使用时从「第四节」二选一，删除另一项）。
 
 请以「1 名主控 Agent（你）+ [填写：N，默认 3–4；封版/投稿终审可增至 5–7] 名独立只读子 Agent」的模式，对以下目标执行「门禁前置 → 非对称 2 轮审校与验证」流程（仅当第 2 轮仍冒出新 `P0/P1` 时才进入第 3 轮）。
 
@@ -189,7 +189,7 @@
   1. 各目标每轮的版本留痕总表（Git `commit` 哈希或版本副本路径）；
   2. 按轮次归纳的核心修复要点（含真实缺陷修复与第 2 轮回归验证结果）；
   3. 争议待定项（`DISPUTED`，附双方依据与最小选项，交我拍板）；
-  4. 仍未覆盖的验证盲区（`UNVERIFIED / GAPS`，如真机/运行环境、付费文献原文、印刷校样、外部权限受限项）。</code></pre>
+  4. 仍未覆盖的验证盲区（`UNVERIFIED / GAPS`，如真机/运行环境、付费文献原文、印刷校样、外部权限受限项）。</code></pre></div>
     </article>
     <nav class="doc-pager" aria-label="上下篇导航">
       <a class="pager-link pager-prev" href="three-tier-writing-and-review.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">工作流 04：三级写作与审阅（原文、主协作与侧边栏监督）</span></a><a class="pager-link pager-next" href="open-protocols-and-refs.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">进阶参考：开放协议与 AI 安全框架</span></a>
