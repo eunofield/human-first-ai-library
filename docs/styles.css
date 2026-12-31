@@ -723,24 +723,19 @@ code {
   display: none;
 }
 
-.prompt-details {
-  margin-top: 0.45rem;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
+.agent-prompt-box {
+  margin-top: 0.65rem;
 }
 
-.prompt-details summary {
-  cursor: pointer;
-  display: inline-block;
+.agent-prompt-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--ink-muted);
-}
-
-.prompt-details summary:hover {
-  color: var(--accent);
 }
 
 .agent-prompt-preview {
-  margin: 0.35rem 0 0;
+  margin: 0;
   padding: 0.55rem 0.75rem;
   background-color: var(--bg);
   border: 1px solid var(--border);
@@ -1135,8 +1130,14 @@ code {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.7vw, 1.95rem);
   line-height: 1.32;
-  margin: 0 0 1rem;
+  margin: 0 0 0.45rem;
   color: var(--ink);
+}
+
+.doc-dates {
+  margin: 0 0 1.1rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
 }
 
 .prose h2 {

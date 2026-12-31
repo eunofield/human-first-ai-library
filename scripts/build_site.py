@@ -1049,10 +1049,10 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
         </div>
       </div>
       <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
-      <details class="prompt-details">
-        <summary>查看给 AI 的提示词全文</summary>
+      <div class="agent-prompt-box">
+        <p class="agent-prompt-label">发给 AI 助手的提示词全文（点击上方按钮复制的就是以下内容）：</p>
         <p class="agent-prompt-preview"><span id="prompt-preview-text">{html.escape(prompt_preview)}</span></p>
-      </details>
+      </div>
     </div>
   </section>
 
@@ -1118,6 +1118,25 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
     )
 
 
+def get_git_dates(path: Path) -> tuple[str, str]:
+    """Return (published_date, updated_date) in YYYY-MM-DD from git history."""
+    rel = path.relative_to(ROOT).as_posix()
+    try:
+        res = subprocess.run(
+            ["git", "log", "--follow", "--format=%cs", "--", rel],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        dates = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
+        if dates:
+            return dates[-1], dates[0]
+    except OSError:
+        pass
+    return "", ""
+
+
 def build_article_page(
     current_kind: str,
     current_key: str,
@@ -1128,6 +1147,8 @@ def build_article_page(
     root_prefix: str = "../",
     topic_label: str = "",
     topic_id: str = "",
+    published_date: str = "",
+    updated_date: str = "",
 ) -> str:
     toc_html = build_toc_links(current_kind, current_key, root_prefix)
     prev_label = "← 上一张" if current_kind == "guide" else "← 上一篇"
@@ -1152,6 +1173,14 @@ def build_article_page(
         if topic_label and topic_id
         else ""
     )
+    if published_date or updated_date:
+        pub = published_date or updated_date
+        upd = updated_date or published_date
+        dates_html = f'<p class="doc-dates">上线时间：{html.escape(pub)} · 最近更新：{html.escape(upd)}</p>'
+        if "</h1>" in article_html:
+            article_html = article_html.replace("</h1>", f"</h1>\n{dates_html}", 1)
+        else:
+            article_html = f"{dates_html}\n{article_html}"
 
     body = f"""<div class="container doc-layout">
   <aside class="doc-sidebar" aria-label="目录">
@@ -1910,24 +1939,19 @@ code {
   display: none;
 }
 
-.prompt-details {
-  margin-top: 0.45rem;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
+.agent-prompt-box {
+  margin-top: 0.65rem;
 }
 
-.prompt-details summary {
-  cursor: pointer;
-  display: inline-block;
+.agent-prompt-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--ink-muted);
-}
-
-.prompt-details summary:hover {
-  color: var(--accent);
 }
 
 .agent-prompt-preview {
-  margin: 0.35rem 0 0;
+  margin: 0;
   padding: 0.55rem 0.75rem;
   background-color: var(--bg);
   border: 1px solid var(--border);
@@ -2322,8 +2346,14 @@ code {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.7vw, 1.95rem);
   line-height: 1.32;
-  margin: 0 0 1rem;
+  margin: 0 0 0.45rem;
   color: var(--ink);
+}
+
+.doc-dates {
+  margin: 0 0 1.1rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
 }
 
 .prose h2 {
@@ -3096,6 +3126,7 @@ def main() -> None:
         src = GUIDE_DIR / card["topic_id"] / f"{card['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
         doc_title, article_html = render_guide_markdown(md_text)
+        pub_date, upd_date = get_git_dates(src)
         prev_link = (
             (ALL_GUIDE_CARDS[idx - 1]["title"], f"../../guide/{ALL_GUIDE_CARDS[idx - 1]['rel']}.html")
             if idx > 0
@@ -3118,6 +3149,8 @@ def main() -> None:
             root_prefix="../../",
             topic_label=card["topic_title"],
             topic_id=card["topic_id"],
+            published_date=pub_date,
+            updated_date=upd_date,
         )
         (DOCS / "guide" / card["topic_id"] / f"{card['slug']}.html").write_text(page, encoding="utf-8")
 
@@ -3126,6 +3159,7 @@ def main() -> None:
         src = WORKFLOWS_DIR / f"{w['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
         doc_title, article_html = render_toolbox_markdown(md_text)
+        pub_date, upd_date = get_git_dates(src)
         if idx > 0:
             prev_link = (WORKFLOW_DOCS[idx - 1]["title"], f"{WORKFLOW_DOCS[idx - 1]['slug']}.html")
         else:
@@ -3143,6 +3177,8 @@ def main() -> None:
             prev_link=prev_link,
             next_link=next_link,
             root_prefix="../",
+            published_date=pub_date,
+            updated_date=upd_date,
         )
         (DOCS / "workflows" / f"{w['slug']}.html").write_text(page, encoding="utf-8")
 
@@ -3151,6 +3187,7 @@ def main() -> None:
         src = TOOLBOX_DIR / f"{t['slug']}.md"
         md_text = src.read_text(encoding="utf-8")
         doc_title, article_html = render_toolbox_markdown(md_text)
+        pub_date, upd_date = get_git_dates(src)
         if idx > 0:
             prev_link = (TOOLBOX_DOCS[idx - 1]["title"], f"{TOOLBOX_DOCS[idx - 1]['slug']}.html")
         else:
@@ -3168,6 +3205,8 @@ def main() -> None:
             prev_link=prev_link,
             next_link=next_link,
             root_prefix="../",
+            published_date=pub_date,
+            updated_date=upd_date,
         )
         (DOCS / "toolbox" / f"{t['slug']}.html").write_text(page, encoding="utf-8")
 
