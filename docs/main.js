@@ -251,6 +251,7 @@
     var buttons = Array.prototype.slice.call(document.querySelectorAll(".copy-code-btn"));
     if (!buttons.length) return;
     buttons.forEach(function (btn) {
+      var timer = null;
       btn.addEventListener("click", function () {
         var wrap = btn.closest(".code-block-wrap");
         var codeEl = wrap ? wrap.querySelector("pre code") : null;
@@ -263,8 +264,12 @@
           }
           if (success) {
             btn.textContent = "已复制";
-            window.setTimeout(function () {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(function () {
               btn.textContent = "一键复制";
+              if (feedback) {
+                feedback.textContent = "";
+              }
             }, 2000);
           }
         };

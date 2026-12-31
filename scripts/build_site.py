@@ -757,7 +757,7 @@ def build_page_shell(
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
-  <link rel="stylesheet" href="{root_prefix}styles.css?v=20261230r1">
+  <link rel="stylesheet" href="{root_prefix}styles.css?v=20261230r2">
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳至主要内容</a>
@@ -766,7 +766,7 @@ def build_page_shell(
 {body_html}
 </div>
 {build_footer(root_prefix, is_home=is_home)}
-<script src="{root_prefix}main.js?v=20261230r1" defer></script>
+<script src="{root_prefix}main.js?v=20261230r2" defer></script>
 </body>
 </html>
 """
@@ -2473,8 +2473,8 @@ code {
   padding: 0;
   border-radius: 0;
   font-size: 0.85rem;
-  word-break: normal;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .prose hr {
@@ -2743,7 +2743,11 @@ footer a:hover {
   .mobile-toc,
   .doc-pager,
   .card-breadcrumb,
-  .footer-source-note {
+  .footer-source-note,
+  .copy-code-btn,
+  .copy-code-feedback,
+  #copy-agent-prompt,
+  #copy-feedback {
     display: none !important;
   }
 
@@ -2759,6 +2763,16 @@ footer a:hover {
 
   .prose {
     max-width: none;
+  }
+
+  .code-block-wrap,
+  .prose pre {
+    overflow: visible;
+  }
+
+  .prose pre code {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
   }
 }
 """
@@ -3017,6 +3031,7 @@ MAIN_JS_TEMPLATE = """\
     var buttons = Array.prototype.slice.call(document.querySelectorAll(".copy-code-btn"));
     if (!buttons.length) return;
     buttons.forEach(function (btn) {
+      var timer = null;
       btn.addEventListener("click", function () {
         var wrap = btn.closest(".code-block-wrap");
         var codeEl = wrap ? wrap.querySelector("pre code") : null;
@@ -3029,8 +3044,12 @@ MAIN_JS_TEMPLATE = """\
           }
           if (success) {
             btn.textContent = "已复制";
-            window.setTimeout(function () {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(function () {
               btn.textContent = "一键复制";
+              if (feedback) {
+                feedback.textContent = "";
+              }
             }, 2000);
           }
         };
@@ -3074,6 +3093,12 @@ HEADERS_FILE = """/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://pulse.eunofield.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+
+/styles.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/main.js
+  Cache-Control: public, max-age=0, must-revalidate
 """
 
 

@@ -6,7 +6,7 @@
   <title>工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用） · AI 协作图书馆</title>
   <meta name="description" content="AI 协作图书馆：工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用）（Eunofield 晴旷之野 制作，源码公开，个人及非商业使用免费）。">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=20261230r1">
+  <link rel="stylesheet" href="../styles.css?v=20261230r2">
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳至主要内容</a>
@@ -94,9 +94,9 @@
 <h2 id="为什么这套模式更稳妥四条核心设计">为什么这套模式更稳妥？（四条核心设计）</h2>
 <ol>
 <li><strong>只读盲审 + 单点写入</strong>：所有子 Agent 严格只读且互不可见初稿，避免多个 AI 同时改文件撞车，也防止前一个 AI 的判断带偏后面的人；只有主控 Agent 统一核实并落盘修改。</li>
-<li><strong>门禁前置 + 非对称 2 轮</strong>：派发 AI 之前，先用确定性工具跑完构建、测试、字数或编译校验，把算力留给机器查不出来的逻辑、论证与表达问题；第 1 轮全量深审，第 2 轮只派 2 名验证 Agent 聚焦变更差异（diff）与回归风险，避免无休止空转。</li>
+<li><strong>门禁前置 + 非对称 2 轮</strong>：派发 AI 之前，先用确定性工具跑完构建、测试、字数或编译校验，把 AI 额度与精力留给机器查不出来的逻辑、论证与表达问题；第 1 轮全量深审，第 2 轮只派 2 名验证 Agent 聚焦变更差异（diff）与回归风险，避免无休止空转。</li>
 <li><strong>允许声明 <code>CLEAN</code>，反过度修改</strong>：AI 常有“为了证明自己干活了而硬凑修改”的倾向。规则明文规定“无可验证改善则保持原文”，无缺陷直接标 <code>CLEAN</code>，所有问题必须附精确位置与原文实据。</li>
-<li><strong>最终拍板权始终在人手里</strong>：单轮复核最多 1 次，避免无限扯皮；真正存在取舍或未解争议的项归入 <code>DISPUTED</code> 栏交给人拍板；严禁未经授权执行 <code>git push</code>、部署、删除或外发消息等不可逆操作。</li>
+<li><strong>最终拍板权始终在人手里</strong>：单轮复核最多 1 次，避免无限扯皮；真正存在取舍或未解争议的项归入「争议待定（<code>DISPUTED</code>）」栏交给人拍板；严禁未经授权执行 <code>git push</code>、部署、删除或外发消息等不可逆操作。</li>
 </ol>
 <h2 id="零门槛平替法纯网页多标签页人工盲审">零门槛平替法：纯网页多标签页人工盲审</h2>
 <p>如果你平时不用本地 Agent 工具（例如正在改论文、书稿或商业计划书），只需开 <strong>3 个彼此独立的干净对话窗口</strong>，自己当主控，就能复现这套方法的核心收益：</p>
@@ -111,7 +111,7 @@
 <li><strong>由你汇总拍板</strong>：把 3 份独立意见对照原稿逐条筛选，剔除误判和过度改写，自己决定采纳哪些修改，再落到新版本副本中。</li>
 </ol>
 <h2 id="完整可复制的通用协作提示词">完整可复制的通用协作提示词</h2>
-<p>如果你使用的是支持并行子 Agent 的 AI 助手，点击下方按钮即可一键复制完整模板；<strong>使用时从「第四节」二选一，把另一项删掉，再填好方括号里的内容即可</strong>：</p>
+<p>如果你使用的是支持并行子 Agent 的 AI 助手，复制下方代码块中的完整模板即可使用（官网页面可直接点复制按钮）；<strong>使用时从「第四节」二选一，把另一项删掉，再填好方括号里的内容即可</strong>：</p>
 <div class="code-block-wrap"><div class="code-block-bar"><span class="code-block-label">可复制提示词 / 模板</span><div class="code-block-actions"><span class="copy-code-feedback" role="status" aria-live="polite"></span><button type="button" class="copy-code-btn">一键复制</button></div></div><pre><code>&gt; 适用场景：已有基线的多轮审校与修订（通用于开发维护与论文/书稿审校；日常小改用单 Agent 即可。使用时从「第四节」二选一，删除另一项）。
 
 请以「1 名主控 Agent（你）+ [填写：N，默认 3–4；封版/投稿终审可增至 5–7] 名独立只读子 Agent」的模式，对以下目标执行「门禁前置 → 非对称 2 轮审校与验证」流程（仅当第 2 轮仍冒出新 `P0/P1` 时才进入第 3 轮）。
@@ -169,7 +169,7 @@
 - 刷新外置快照，**不再全量重读**，仅派 **2 名独立验证子 Agent** 审校「第 1 轮变更摘要（diff）+ 关联受影响文件/章节 + 第 1 轮已采纳台账」：
   1. **回归与红线验证 Agent**：检查修改是否引入新 bug、逻辑断裂、回归或违背红线；
   2. **修复落地验证 Agent**：逐条核验第 1 轮全部 `P0/P1` 是否真正修到位、无漏项。
-- 若零新增 `P0/P1` 且无须再改，直接收尾；若发现新问题，按第 1 轮步骤 2–4 快速闭环。仅当第 2 轮仍冒出新的 `P0/P1` 时，才追加第 3 轮验证。
+- 若零新增 `P0/P1` 且无须再改，直接收尾；若发现新问题，按第 1 轮步骤 2–4 快速处理并收尾。仅当第 2 轮仍冒出新的 `P0/P1` 时，才追加第 3 轮验证。
 
 ## 四、可选扩展（按任务类型二选一，另一项直接删除）
 
@@ -211,6 +211,6 @@
     <p class="footer-source-note">源码公开 · 个人及非商业使用免费，商业使用欢迎联系</p>
   </div>
 </footer>
-<script src="../main.js?v=20261230r1" defer></script>
+<script src="../main.js?v=20261230r2" defer></script>
 </body>
 </html>

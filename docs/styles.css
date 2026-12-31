@@ -1257,8 +1257,8 @@ code {
   padding: 0;
   border-radius: 0;
   font-size: 0.85rem;
-  word-break: normal;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .prose hr {
@@ -1527,7 +1527,11 @@ footer a:hover {
   .mobile-toc,
   .doc-pager,
   .card-breadcrumb,
-  .footer-source-note {
+  .footer-source-note,
+  .copy-code-btn,
+  .copy-code-feedback,
+  #copy-agent-prompt,
+  #copy-feedback {
     display: none !important;
   }
 
@@ -1543,5 +1547,15 @@ footer a:hover {
 
   .prose {
     max-width: none;
+  }
+
+  .code-block-wrap,
+  .prose pre {
+    overflow: visible;
+  }
+
+  .prose pre code {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
   }
 }

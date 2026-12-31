@@ -1,7 +1,7 @@
 # Human-First AI Library — Agent Index (`AGENT_INDEX.md`)
 
 > Maintained by [Eunofield](https://eunofield.com) · Source-available, free for personal & noncommercial use (`PolyForm-Noncommercial-1.0.0`). For commercial use or licensing, please contact hello@eunofield.com.
-> Last verified: `2026-12-25`
+> Last verified: `2026-12-26`
 >
 > **Built to make humans more capable, not replaceable.** A curated library of plain-language AI knowledge cards, clean tools, and human-led workflows for inquiry, creation, and intellectual growth.
 >
