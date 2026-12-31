@@ -1188,6 +1188,25 @@ code {
   margin-bottom: 0;
 }
 
+.prose pre {
+  margin: 1rem 0 1.25rem;
+  padding: 0.9rem 1.05rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.85rem;
+  word-break: normal;
+  white-space: pre;
+}
+
 .prose hr {
   border: 0;
   border-top: 1px solid var(--border);

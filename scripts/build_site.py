@@ -244,6 +244,11 @@ WORKFLOW_DOCS = [
         "summary": "把原文、主协作与侧边栏质询拆成三级并三级封顶，附纯浏览器双标签页零配置法与本地 Agent 模式。",
     },
     {
+        "slug": "multi-agent-review-and-audit",
+        "title": "工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用）",
+        "summary": "面向重要发布与论文终审的只读盲审、门禁前置与非对称 2 轮验证协议，附网页多标签页平替法与可复制 v3 提示词。",
+    },
+    {
         "slug": "open-protocols-and-refs",
         "title": "进阶参考：开放协议与 AI 安全框架",
         "summary": "面向开发者与 AI Agent 的 llms.txt、Agent Skills 安全扫描与 OWASP Agentic Top 10 参考。",
@@ -505,6 +510,18 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             i += 1
             continue
 
+        if stripped.startswith("```"):
+            code_lines: list[str] = []
+            i += 1
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            if i < n:
+                i += 1
+            code_text = html.escape("\n".join(code_lines))
+            out.append(f"<pre><code>{code_text}</code></pre>")
+            continue
+
         if re.match(r"^-{3,}$", stripped):
             out.append("<hr>")
             i += 1
@@ -545,6 +562,7 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             ns = nxt.strip()
             if (
                 not ns
+                or ns.startswith("```")
                 or re.match(r"^#{1,4}\s+", ns)
                 or ns.startswith(">")
                 or re.match(r"^-{3,}$", ns)
@@ -953,7 +971,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       </a>
       <a class="floor-item" href="#workflows">
         <span class="floor-label">二楼 · 实用工作流</span>
-        <span class="floor-desc">4 套常见任务步骤 · 总览与开放协议参考</span>
+        <span class="floor-desc">5 套常见任务步骤 · 总览与开放协议参考</span>
       </a>
       <a class="floor-item" href="#toolbox">
         <span class="floor-label">三楼 · 精选工具箱与 AI 侧门</span>
@@ -2344,6 +2362,25 @@ code {
 
 .prose blockquote p:last-child {
   margin-bottom: 0;
+}
+
+.prose pre {
+  margin: 1rem 0 1.25rem;
+  padding: 0.9rem 1.05rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.85rem;
+  word-break: normal;
+  white-space: pre;
 }
 
 .prose hr {

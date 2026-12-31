@@ -60,6 +60,7 @@ When a human user shares this file (or this repository) alongside a task:
 - `workflows/deep-inquiry-and-research.md` — 主题探究与学术调研：检索、建库、交叉核验与写作流程
 - `workflows/private-local-files.md` — 家庭与个人私密文件全离线处理（数据不出设备）
 - `workflows/three-tier-writing-and-review.md` — 三级写作与审阅：原文、主协作与侧边栏监督（含纯浏览器双标签页零配置法与本地 Agent 模式）
+- `workflows/multi-agent-review-and-audit.md` — 多 Agent 交叉审校与终审：面向代码发布与论文投稿的只读盲审、门禁前置与非对称 2 轮验证协议（附纯网页多标签页平替法与可复制 v3 提示词）
 - `workflows/open-protocols-and-refs.md` — 供 AI Agent 参考的开放协议与安全规范（`llms.txt`、Agent Skills、OWASP Agentic Top 10）
 
 ## Scenario Playbooks (`toolbox/`)
