@@ -229,6 +229,42 @@ code {
   color: #FFFFFF;
 }
 
+.nav-toggle {
+  display: none;
+  appearance: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid rgba(200, 184, 152, 0.45);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: #C8B898;
+}
+
+.nav-toggle[aria-expanded="true"] {
+  background-color: rgba(248, 248, 245, 0.20);
+  border-color: #C8B898;
+}
+
+.nav-toggle-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
 @media (max-width: 960px) {
   .site-title-en {
     display: none;
@@ -1405,7 +1441,7 @@ footer a:hover {
 }
 
 @media (max-width: 720px) {
-  html { scroll-padding-top: 7.25rem; }
+  html { scroll-padding-top: 4rem; }
   .floor-map,
   .path-grid,
   .kmap-nodes,
@@ -1478,7 +1514,9 @@ footer a:hover {
   }
 
   .header-inner {
-    gap: 0.45rem 0.75rem;
+    flex-wrap: nowrap;
+    padding: 0.52rem clamp(1rem, 4vw, 2.5rem);
+    gap: 0.55rem;
   }
 
   .agent-strip-row {
@@ -1490,16 +1528,59 @@ footer a:hover {
   }
 
   .site-title {
-    white-space: normal;
-    line-height: 1.3;
-    font-size: 1rem;
+    white-space: nowrap;
+    line-height: 1;
+    font-size: 0.98rem;
+    gap: 0.42rem;
+    min-width: 0;
+  }
+
+  .header-actions {
+    gap: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .nav-share {
+    font-size: 0.78rem;
+    padding: 0.24rem 0.5rem;
+  }
+
+  .nav-support {
+    font-size: 0.78rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
   }
 
   .site-nav {
-    gap: 0.65rem 0.85rem;
-    font-size: 0.86rem;
-    order: 3;
-    width: 100%;
+    display: none;
+  }
+
+  .site-header.is-nav-open .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.35rem clamp(1rem, 4vw, 2.5rem) 0.7rem;
+    background-color: #174536;
+    border-bottom: 1px solid rgba(200, 184, 152, 0.34);
+    box-shadow: 0 12px 28px rgba(10, 28, 22, 0.24);
+  }
+
+  .site-header.is-nav-open .site-nav a {
+    padding: 0.7rem 0.2rem;
+    font-size: 0.95rem;
+    color: rgba(248, 248, 245, 0.92);
+    border-bottom: 1px solid rgba(200, 184, 152, 0.14);
+  }
+
+  .site-header.is-nav-open .site-nav a:last-child {
+    border-bottom: 0;
   }
 
   .brand-mark {

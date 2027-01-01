@@ -285,6 +285,45 @@
     });
   }
 
+  function setupMobileNav() {
+    var header = document.getElementById("site-header");
+    var toggle = document.getElementById("nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!header || !toggle || !nav) return;
+
+    function setOpen(open) {
+      header.classList.toggle("is-nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!header.classList.contains("is-nav-open"));
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (header.classList.contains("is-nav-open") && !header.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("is-nav-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720 && header.classList.contains("is-nav-open")) {
+        setOpen(false);
+      }
+    });
+  }
+
+  setupMobileNav();
   setupCopyPrompt();
   setupCodeCopyButtons();
   setupLobbySearch();

@@ -702,13 +702,13 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
     toolbox_href = "#toolbox" if is_home else f"{root_prefix}index.html#toolbox"
     side_door_href = "#ai-side-door" if is_home else f"{root_prefix}index.html#ai-side-door"
     home_href = f"{root_prefix}index.html"
-    return f"""<header class="site-header">
+    return f"""<header class="site-header" id="site-header">
   <div class="header-inner">
     <a class="site-title" href="{home_href}">
       <img class="site-emblem" src="{root_prefix}eunofield-emblem-white-inline.svg" alt="" aria-hidden="true">
       <span class="site-title-zh">AI 协作图书馆</span><span class="site-title-en">Human-First AI Library</span>
     </a>
-    <nav class="site-nav" aria-label="主导航">
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
       <a href="{lobby_href}">大厅导览</a>
       <a href="{guides_href}">AI 通识</a>
       <a href="{workflows_href}">实用工作流</a>
@@ -718,6 +718,10 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
     <div class="header-actions">
       <a class="nav-share" href="{home_href}#support">分享</a>
       <a class="nav-support" href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg class="nav-toggle-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-toggle-label">菜单</span>
+      </button>
     </div>
   </div>
 </header>"""
@@ -757,7 +761,7 @@ def build_page_shell(
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
-  <link rel="stylesheet" href="{root_prefix}styles.css?v=20261230r2">
+  <link rel="stylesheet" href="{root_prefix}styles.css?v=20261231r1">
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳至主要内容</a>
@@ -766,7 +770,7 @@ def build_page_shell(
 {body_html}
 </div>
 {build_footer(root_prefix, is_home=is_home)}
-<script src="{root_prefix}main.js?v=20261230r2" defer></script>
+<script src="{root_prefix}main.js?v=20261231r1" defer></script>
 </body>
 </html>
 """
@@ -1443,6 +1447,42 @@ code {
 
 .nav-support:hover {
   color: #FFFFFF;
+}
+
+.nav-toggle {
+  display: none;
+  appearance: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.28rem 0.52rem;
+  border: 1px solid rgba(200, 184, 152, 0.45);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: #C8B898;
+}
+
+.nav-toggle[aria-expanded="true"] {
+  background-color: rgba(248, 248, 245, 0.20);
+  border-color: #C8B898;
+}
+
+.nav-toggle-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 @media (max-width: 960px) {
@@ -2621,7 +2661,7 @@ footer a:hover {
 }
 
 @media (max-width: 720px) {
-  html { scroll-padding-top: 7.25rem; }
+  html { scroll-padding-top: 4rem; }
   .floor-map,
   .path-grid,
   .kmap-nodes,
@@ -2694,7 +2734,9 @@ footer a:hover {
   }
 
   .header-inner {
-    gap: 0.45rem 0.75rem;
+    flex-wrap: nowrap;
+    padding: 0.52rem clamp(1rem, 4vw, 2.5rem);
+    gap: 0.55rem;
   }
 
   .agent-strip-row {
@@ -2706,16 +2748,59 @@ footer a:hover {
   }
 
   .site-title {
-    white-space: normal;
-    line-height: 1.3;
-    font-size: 1rem;
+    white-space: nowrap;
+    line-height: 1;
+    font-size: 0.98rem;
+    gap: 0.42rem;
+    min-width: 0;
+  }
+
+  .header-actions {
+    gap: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .nav-share {
+    font-size: 0.78rem;
+    padding: 0.24rem 0.5rem;
+  }
+
+  .nav-support {
+    font-size: 0.78rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
   }
 
   .site-nav {
-    gap: 0.65rem 0.85rem;
-    font-size: 0.86rem;
-    order: 3;
-    width: 100%;
+    display: none;
+  }
+
+  .site-header.is-nav-open .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.35rem clamp(1rem, 4vw, 2.5rem) 0.7rem;
+    background-color: #174536;
+    border-bottom: 1px solid rgba(200, 184, 152, 0.34);
+    box-shadow: 0 12px 28px rgba(10, 28, 22, 0.24);
+  }
+
+  .site-header.is-nav-open .site-nav a {
+    padding: 0.7rem 0.2rem;
+    font-size: 0.95rem;
+    color: rgba(248, 248, 245, 0.92);
+    border-bottom: 1px solid rgba(200, 184, 152, 0.14);
+  }
+
+  .site-header.is-nav-open .site-nav a:last-child {
+    border-bottom: 0;
   }
 
   .brand-mark {
@@ -3065,6 +3150,45 @@ MAIN_JS_TEMPLATE = """\
     });
   }
 
+  function setupMobileNav() {
+    var header = document.getElementById("site-header");
+    var toggle = document.getElementById("nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!header || !toggle || !nav) return;
+
+    function setOpen(open) {
+      header.classList.toggle("is-nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!header.classList.contains("is-nav-open"));
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (header.classList.contains("is-nav-open") && !header.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && header.classList.contains("is-nav-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720 && header.classList.contains("is-nav-open")) {
+        setOpen(false);
+      }
+    });
+  }
+
+  setupMobileNav();
   setupCopyPrompt();
   setupCodeCopyButtons();
   setupLobbySearch();
