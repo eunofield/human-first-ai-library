@@ -1442,6 +1442,25 @@ footer a:hover {
   color: rgba(248, 248, 245, 0.76);
   font-size: 0.82rem;
 }
+.footer-text-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 248, 245, 0.88);
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.footer-text-btn:hover {
+  color: #FFFFFF;
+}
+.footer-share-feedback {
+  margin-left: 0.5rem;
+  color: #C8B898;
+  font-weight: 600;
+}
 
 /* Responsive */
 @media (max-width: 899px) {

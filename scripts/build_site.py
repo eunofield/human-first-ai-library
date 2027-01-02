@@ -763,7 +763,7 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
       <a href="{toolbox_href}">精选工具箱</a>
     </nav>
     <div class="header-actions">
-      <a class="nav-share" href="{home_href}#support">分享</a>
+      <a class="nav-share" href="#footer-support">分享</a>
       <a class="nav-support" href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持</a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
         <svg class="nav-toggle-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -775,20 +775,28 @@ def build_header(root_prefix: str, is_home: bool = False) -> str:
 
 
 def build_footer(root_prefix: str = "", is_home: bool = False) -> str:
+    home_href = "./" if is_home else root_prefix
     support_item = "" if is_home else """
       <span aria-hidden="true">·</span>
       <a href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持与赞助</a>"""
-    return f"""<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="footer-copy"><span class="footer-meta"><img class="footer-emblem" src="{root_prefix}eunofield-emblem-white-inline.svg" alt="" aria-hidden="true"><span>© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">Eunofield 晴旷之野</a> · AI 协作图书馆 (PolyForm Noncommercial 1.0.0)</span></span></p>
-    <p class="footer-links">
-      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>{support_item}
-      <span aria-hidden="true">·</span>
-      商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
-    </p>
-    <p class="footer-source-note">源码公开 · 个人及非商业使用免费，商业使用欢迎联系</p>
-  </div>
-</footer>"""
+    return f"""<footer class="site-footer" id="footer-support">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">晴旷之野 · AI 协作图书馆</p>
+          <p class="footer-meta">Human-First AI Library · CC BY-NC-SA 4.0（代码 MIT）</p>
+        </div>
+        <div class="footer-links">
+          <a href="{home_href}">首页</a>
+          <a href="{home_href}toolbox/">工具导航</a>
+          <a href="{home_href}workflows/">工作流</a>
+          <a href="{home_href}about/">关于</a>
+          <button type="button" id="share-library-btn" class="footer-text-btn">分享</button>
+          <a href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持</a>
+          <a href="https://eunofield.com/zh/" target="_blank" rel="noopener noreferrer">晴旷之野主站</a>
+        </div>
+      </div>
+      <p class="footer-source-note">个人及非商业使用免费。如果对你有帮助，欢迎分享，或自愿支持项目持续维护。<span id="share-feedback" class="footer-share-feedback" role="status" aria-live="polite"></span></p>
+    </footer>"""
 
 
 def build_page_shell(
@@ -808,7 +816,7 @@ def build_page_shell(
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
   <link rel="icon" type="image/svg+xml" href="{root_prefix}favicon.svg">
-  <link rel="stylesheet" href="{root_prefix}styles.css?v=20261231r1">
+  <link rel="stylesheet" href="{root_prefix}styles.css?v=20270102a">
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳至主要内容</a>
@@ -817,7 +825,7 @@ def build_page_shell(
 {body_html}
 </div>
 {build_footer(root_prefix, is_home=is_home)}
-<script src="{root_prefix}main.js?v=20261231r1" defer></script>
+<script src="{root_prefix}main.js?v=20270102a" defer></script>
 </body>
 </html>
 """
@@ -1033,7 +1041,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
       </a>
       <a class="floor-item" href="#workflows">
         <span class="floor-label">二楼 · 实用工作流</span>
-        <span class="floor-desc">5 套常见任务步骤 · 总览与开放协议参考</span>
+        <span class="floor-desc">常见任务步骤 · 总览与开放协议参考</span>
       </a>
       <a class="floor-item" href="#toolbox">
         <span class="floor-label">三楼 · 精选工具箱与 AI 侧门</span>
@@ -1144,19 +1152,6 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
         {"".join(playbook_links)}
       </div>
     </div>
-  </section>
-
-  <section id="support" class="home-section" aria-labelledby="support-heading">
-    <div class="section-head">
-      <h2 id="support-heading">分享与支持</h2>
-      <p class="section-meta">源码公开 · 个人及非商业使用免费</p>
-    </div>
-    <p class="support-desc">本项目不设付费门槛（限个人及非商业使用）。如果这些卡片和工具箱对你有帮助，欢迎分享给身边的朋友或家人；也欢迎自愿支持项目持续维护。</p>
-    <div class="support-actions">
-      <button type="button" id="share-library-btn" class="btn-primary">分享给朋友</button>
-      <a class="btn-secondary" href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持项目 →</a>
-    </div>
-    <p id="share-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
   </section>
 </main>"""
 
@@ -2709,6 +2704,25 @@ footer a:hover {
 .footer-source-note {
   color: rgba(248, 248, 245, 0.76);
   font-size: 0.82rem;
+}
+.footer-text-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 248, 245, 0.88);
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.footer-text-btn:hover {
+  color: #FFFFFF;
+}
+.footer-share-feedback {
+  margin-left: 0.5rem;
+  color: #C8B898;
+  font-weight: 600;
 }
 
 /* Responsive */
