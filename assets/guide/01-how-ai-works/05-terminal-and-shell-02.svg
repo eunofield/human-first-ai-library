@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t2-title t2-desc">
+  <title id="t2-title">真实终端窗口结构标注图（脱敏示例）</title>
+  <desc id="t2-desc">展示一个脱敏后的 macOS 终端窗口，并用 1 到 4 编号标注当前目录路径、输入命令、正常输出与报错日志、以及 Ctrl+C 紧急刹车位置。</desc>
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#174536"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B5382A"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="440" rx="8" fill="#F8F8F5"/>
+
+  <!-- Top Callouts: ① and ② -->
+  <rect x="20" y="14" width="246" height="48" rx="6" fill="#FFFFFF" stroke="#174536" stroke-width="1.3"/>
+  <circle cx="40" cy="38" r="11" fill="#174536"/>
+  <text x="40" y="42.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F8F8F5" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">1</text>
+  <text x="58" y="34" font-size="12.5" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">当前目录路径（在哪动手）</text>
+  <text x="58" y="51" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">~/Desktop 表示你的桌面文件夹</text>
+
+  <rect x="292" y="14" width="248" height="48" rx="6" fill="#FFFFFF" stroke="#174536" stroke-width="1.3"/>
+  <circle cx="312" cy="38" r="11" fill="#174536"/>
+  <text x="312" y="42.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F8F8F5" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">2</text>
+  <text x="330" y="34" font-size="12.5" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">输入的命令（动词决定风险）</text>
+  <text x="330" y="51" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">ls 仅查看文件，不改不删</text>
+
+  <!-- Terminal Window Frame -->
+  <rect x="20" y="88" width="490" height="296" rx="8" fill="#161E1B" stroke="#2D3C36" stroke-width="1.5"/>
+  <!-- Titlebar -->
+  <path d="M 20 96 Q 20 88 28 88 L 502 88 Q 510 88 510 96 L 510 116 L 20 116 Z" fill="#25302C"/>
+  <circle cx="40" cy="102" r="5.5" fill="#E06C65"/>
+  <circle cx="58" cy="102" r="5.5" fill="#E5C07B"/>
+  <circle cx="76" cy="102" r="5.5" fill="#7FB883"/>
+  <text x="265" y="106" text-anchor="middle" font-size="11.5" fill="#C9D3CE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">demo — -zsh — 80×24</text>
+
+  <!-- Highlight boxes inside terminal -->
+  <!-- Highlight 1: ~/Desktop -->
+  <rect x="111" y="131" width="76" height="20" rx="3" fill="#174536" fill-opacity="0.7" stroke="#7FB883" stroke-width="1"/>
+  <!-- Highlight 2: ls -->
+  <rect x="204" y="131" width="24" height="20" rx="3" fill="#174536" fill-opacity="0.7" stroke="#C8B898" stroke-width="1"/>
+  <!-- Highlight 3: Error block -->
+  <rect x="32" y="218" width="464" height="58" rx="4" fill="#B5382A" fill-opacity="0.16" stroke="#E06C65" stroke-dasharray="4 3" stroke-width="1"/>
+  <!-- Highlight 4: ^C -->
+  <rect x="32" y="318" width="380" height="44" rx="4" fill="#C8B898" fill-opacity="0.12" stroke="#C8B898" stroke-dasharray="4 3" stroke-width="1"/>
+
+  <!-- Terminal text lines -->
+  <text x="36" y="145" font-size="12.5" fill="#9BC4AE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">demo@mac</text>
+  <text x="116" y="145" font-size="12.5" font-weight="700" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">~/Desktop</text>
+  <text x="192" y="145" font-size="12.5" fill="#8D9E97" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">%</text>
+  <text x="208" y="145" font-size="12.5" font-weight="700" fill="#F2E2B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">ls</text>
+
+  <text x="36" y="170" font-size="12.5" fill="#DDE6E2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">notes.md    photos/    report.pdf</text>
+
+  <text x="36" y="204" font-size="12.5" fill="#9BC4AE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">demo@mac ~/Desktop %</text>
+  <text x="208" y="204" font-size="12.5" fill="#F2E2B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">python3 run.py</text>
+
+  <text x="40" y="236" font-size="12" fill="#F2A69E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">python3: can't open file 'run.py':</text>
+  <text x="40" y="254" font-size="12" font-weight="700" fill="#FF8E84" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">[Errno 2] No such file or directory</text>
+  <text x="40" y="270" font-size="11" fill="#C9A8A4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">（出错时，把这类报错原文直接复制给 AI）</text>
+
+  <text x="36" y="306" font-size="12.5" fill="#9BC4AE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">demo@mac ~/Desktop %</text>
+  <text x="208" y="306" font-size="12.5" fill="#F2E2B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">python3 watch_folder.py</text>
+
+  <text x="40" y="336" font-size="12" fill="#DDE6E2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Running... (press Ctrl+C to stop)  <tspan font-weight="700" fill="#F2E2B8">^C</tspan></text>
+  <text x="40" y="354" font-size="12" fill="#9BC4AE" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">KeyboardInterrupt — 已立即停止当前任务</text>
+
+  <!-- Right Callouts: ③ and ④ -->
+  <rect x="536" y="206" width="206" height="82" rx="6" fill="#FFFFFF" stroke="#B5382A" stroke-width="1.3"/>
+  <circle cx="556" cy="228" r="11" fill="#B5382A"/>
+  <text x="556" y="232.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">3</text>
+  <text x="574" y="232" font-size="12.5" font-weight="700" fill="#B5382A" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">日志与报错位置</text>
+  <text x="548" y="253" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">成功通常很安静；遇红字别慌，</text>
+  <text x="548" y="270" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">复制最后几行原文发给 AI 即可。</text>
+
+  <rect x="536" y="308" width="206" height="76" rx="6" fill="#FFFFFF" stroke="#174536" stroke-width="1.3"/>
+  <circle cx="556" cy="330" r="11" fill="#174536"/>
+  <text x="556" y="334.5" text-anchor="middle" font-size="12" font-weight="700" fill="#F8F8F5" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">4</text>
+  <text x="574" y="334" font-size="12.5" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">紧急刹车 Ctrl + C</text>
+  <text x="548" y="355" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">卡死或跑偏时按下，出现 ^C</text>
+  <text x="548" y="372" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">即表示已立刻中断当前任务。</text>
+
+  <!-- Connector Arrows -->
+  <path d="M 148 62 L 148 128" fill="none" stroke="#174536" stroke-width="1.4" marker-end="url(#arr-g)"/>
+  <path d="M 350 62 L 350 76 L 216 76 L 216 128" fill="none" stroke="#174536" stroke-width="1.4" marker-end="url(#arr-g)"/>
+  <path d="M 536 247 L 500 247" fill="none" stroke="#B5382A" stroke-width="1.4" marker-end="url(#arr-r)"/>
+  <path d="M 536 340 L 416 340" fill="none" stroke="#174536" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+  <!-- Footer Note for Windows -->
+  <rect x="20" y="398" width="722" height="28" rx="4" fill="#EFEFE9"/>
+  <text x="381" y="416" text-anchor="middle" font-size="11.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">Windows（PowerShell）逻辑完全相同：提示符常见为 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#14211C">PS C:\Users\demo\Desktop&gt;</tspan>，同样支持 Ctrl + C 叫停。</text>
+</svg>

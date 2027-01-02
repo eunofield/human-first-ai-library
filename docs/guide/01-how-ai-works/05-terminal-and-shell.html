@@ -160,7 +160,11 @@
 <li><strong>输密码与系统授权</strong>：涉及 <code>sudo</code> 管理员密码、Touch ID、首次授权访问文件夹或登录账号验证时，操作系统会刻意拦住自动化程序，必须本人输入确认。（小常识：在终端里输密码时，屏幕<strong>不会显示星号或黑点</strong>，这是防偷窥设计，正常敲完按回车即可。）</li>
 <li><strong>交互式确认与选择</strong>：不少安装工具运行到一半会停下来问你“按 <code>y</code> 继续 / 用方向键选配置 / 按 <code>q</code> 退出”，AI 容易在这里卡住，或者本就不该替你拍板，需要人亲自按一下。</li>
 <li><strong>接管卡顿与重启环境</strong>：装完新工具往往要关掉重开终端才能生效，程序跑偏或卡死时也需要你亲手按 <code>Ctrl + C</code> 叫停并清理现场。</li>
-</ul></li>
+</ul>
+<figure class="diagram-figure card-figure">
+<img src="../../assets/guide/01-how-ai-works/05-terminal-and-shell-03.svg" alt="终端人工接管常见特写：左侧为 sudo 输入密码时屏幕不显示任何星号或黑点，右侧为工具停下来等待输入 y 或 N 确认继续" loading="lazy">
+<figcaption>图 2：需要本人亲手接管的两种常见瞬间——输密码时屏幕不显示星号（防偷窥设计），以及程序停在 [y/N] 处等待你拍板。</figcaption>
+</figure></li>
 <li><p><strong>普通人协作时，真正要看懂的 5 件事</strong></p>
 <p>无需背命令，但要能看清眼前发生了什么：</p>
 <ul>
@@ -169,7 +173,11 @@
 <li><strong>日志与报错（发生了什么）</strong>：终端里一口气滚出满屏英文，叫做<strong>日志（Log）</strong>，记录着程序每一步在干嘛。不用逐行读懂，也别被红字吓到——程序成功时往往很安静，失败时把最后几行报错原文直接复制给 AI，就是最有效的求助方式。</li>
 <li><strong>紧急刹车 <code>Ctrl + C</code></strong>：遇到程序卡死、跑偏或刷屏停不下来，按键盘上的 <strong><code>Ctrl + C</code></strong> 可以立刻中断当前任务（在终端里它不是“复制”，而是刹车键）。</li>
 <li><strong>两个高频词——包管理器与环境变量</strong>：AI 常说“先装个依赖”，背后调用的就是<strong>包管理器</strong>（如 macOS 的 Homebrew、Python 的 <code>pip</code>、Node.js 的 <code>npm</code>），它像官方软件仓库管理员，负责下载现成的开源零件；工具所需的 API 密钥或账号令牌，通常会放在<strong>环境变量</strong>或本地 <code>.env</code> 文件里，相当于锁在自己抽屉里的门禁卡——<strong>绝不要把密钥直接贴进聊天框、截图或公开文件</strong>。</li>
-</ul></li>
+</ul>
+<figure class="diagram-figure card-figure">
+<img src="../../assets/guide/01-how-ai-works/05-terminal-and-shell-02.svg" alt="脱敏终端窗口四处关键要素编号示意图：1 为当前目录路径 ~/Desktop，2 为无害查看命令 ls，3 为正常输出与红色报错日志，4 为按下 Ctrl+C 后出现的 ^C 紧急中断提示" loading="lazy">
+<figcaption>图 3：打开本机终端后重点看这 4 处——当前路径（在哪动手）、命令动词（要干什么）、日志与报错（发生了什么）以及 Ctrl+C 紧急刹车。</figcaption>
+</figure></li>
 <li><p><strong>红线与安全协作规矩</strong></p>
 <p>本机终端没有回收站，也没有“你确定要删除吗”的弹窗，删掉往往就真的没了；以 <code>sudo</code> 开头的命令等于动用电脑最高管理员权限，出事影响整个系统；从网页或陌生教程直接复制的命令可能夹带恶意代码。 和 AI 协作时守住四条规矩：<strong>先让 AI 用白话讲清这条命令做什么、再放行</strong>；涉及删除、覆盖、安装、联网外发的动作逐条确认；改重要文件前先备份或用 Git 留好退路；看不懂的命令绝不闭眼回车（更多权限与防投毒细节，可延伸阅读主题四的<a href="../04-safety-and-anti-scam/02-poisoning-and-fakes.html">内容投毒与山寨下载</a>和<a href="../04-safety-and-anti-scam/03-agent-permissions.html">智能体权限底线</a>）。</p></li>
 </ol>

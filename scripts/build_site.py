@@ -396,6 +396,30 @@ def render_tool_cell(tool_raw: str) -> tuple[str, str]:
     return "".join(parts), " / ".join(plain_names)
 
 
+def render_image_figure(line: str, rel_prefix: str = "") -> str | None:
+    """Render a standalone Markdown image line into a semantic figure block."""
+    m = re.match(r'^\s*!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$', line)
+    if not m:
+        return None
+    alt_text = m.group(1).strip()
+    src_url = m.group(2).strip()
+    caption_text = (m.group(3) or "").strip()
+    if not src_url.startswith(("http://", "https://", "/", "data:")):
+        src_url = rel_prefix + src_url
+    esc_src = html.escape(src_url, quote=True)
+    esc_alt = html.escape(alt_text, quote=True)
+    cap_html = (
+        f"\n<figcaption>{render_inline(caption_text, rel_prefix)}</figcaption>"
+        if caption_text
+        else ""
+    )
+    return (
+        '<figure class="diagram-figure card-figure">\n'
+        f'<img src="{esc_src}" alt="{esc_alt}" loading="lazy">{cap_html}\n'
+        '</figure>'
+    )
+
+
 def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: str) -> tuple[str, int]:
     """Parse an ordered or unordered list, supporting indented continuation lines and nested sublists."""
     item_pat = re.compile(r"^(\s*)(\d+)\.\s+(.*)$") if ordered else re.compile(r"^(\s*)[-*]\s+(.*)$")
@@ -454,7 +478,11 @@ def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: s
                         k += 1
                         continue
                     sl = sub_lines[k]
-                    if re.match(r"^\s*[-*]\s+", sl):
+                    img_html = render_image_figure(sl, rel_prefix)
+                    if img_html is not None:
+                        sub_chunks.append(img_html)
+                        k += 1
+                    elif re.match(r"^\s*[-*]\s+", sl):
                         sub_html, k = _parse_list_items(sub_lines, k, False, rel_prefix)
                         sub_chunks.append(sub_html)
                     elif re.match(r"^\s*\d+\.\s+", sl):
@@ -466,6 +494,7 @@ def _parse_list_items(lines: list[str], start: int, ordered: bool, rel_prefix: s
                         while (
                             k < len(sub_lines)
                             and sub_lines[k].strip()
+                            and not sub_lines[k].strip().startswith("![")
                             and not re.match(r"^\s*([-*]|\d+\.)\s+", sub_lines[k])
                         ):
                             para_lines.append(sub_lines[k].strip())
@@ -577,6 +606,12 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             out.append(list_html)
             continue
 
+        img_html = render_image_figure(line, rel_prefix)
+        if img_html is not None:
+            out.append(img_html)
+            i += 1
+            continue
+
         para: list[str] = [stripped]
         i += 1
         while i < n:
@@ -585,6 +620,7 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             if (
                 not ns
                 or ns.startswith("```")
+                or ns.startswith("![")
                 or re.match(r"^#{1,4}\s+", ns)
                 or ns.startswith(">")
                 or re.match(r"^-{3,}$", ns)
@@ -2545,12 +2581,14 @@ code {
   overflow-x: auto;
 }
 
-.diagram-figure svg {
+.diagram-figure svg,
+.diagram-figure img {
   display: block;
   width: 100%;
   max-width: 720px;
   height: auto;
   margin: 0 auto;
+  border-radius: 4px;
 }
 
 .diagram-figure figcaption {
@@ -3462,6 +3500,10 @@ def main() -> None:
         for asset in sorted(support_src_dir.iterdir()):
             if asset.is_file():
                 shutil.copy2(asset, DOCS / asset.name)
+    for asset_sub in ("guide", "workflows"):
+        sub_src = ROOT / "assets" / asset_sub
+        if sub_src.exists():
+            shutil.copytree(sub_src, DOCS / "assets" / asset_sub, dirs_exist_ok=True)
     if preserved_headers is not None:
         (DOCS / "_headers").write_bytes(preserved_headers)
     else:

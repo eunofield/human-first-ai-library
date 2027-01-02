@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 198" role="img" aria-labelledby="t3-title t3-desc">
+  <title id="t3-title">终端中需要人工接管的两个常见特写：输密码与交互确认</title>
+  <desc id="t3-desc">左侧展示 sudo 输入密码时屏幕不显示星号或黑点的正常现象；右侧展示程序暂停并等待人工按 y 或 n 确认的交互提示。</desc>
+  <rect x="0" y="0" width="720" height="198" rx="8" fill="#F8F8F5"/>
+
+  <!-- Left Card: Password blind input -->
+  <rect x="16" y="16" width="336" height="166" rx="7" fill="#FFFFFF" stroke="#C8B898" stroke-width="1.2"/>
+  <text x="32" y="38" font-size="12.5" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">场景 A：输密码时不显示星号（正常现象）</text>
+  <rect x="30" y="50" width="308" height="74" rx="5" fill="#161E1B"/>
+  <text x="42" y="72" font-size="12" fill="#9BC4AE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">demo@mac ~ % <tspan fill="#F2E2B8">sudo ...</tspan></text>
+  <text x="42" y="96" font-size="12.5" fill="#DDE6E2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Password: </text>
+  <rect x="120" y="84" width="8" height="15" fill="#7FB883"/>
+  <text x="136" y="96" font-size="11" fill="#8D9E97" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">← 打字时这里保持空白</text>
+  <text x="32" y="146" font-size="11.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">防偷窥设计：不是键盘失灵，</text>
+  <text x="32" y="164" font-size="11.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">正常敲完电脑开机密码后直接按 <tspan font-weight="700" fill="#14211C">回车</tspan> 即可。</text>
+
+  <!-- Right Card: Interactive [y/N] confirmation -->
+  <rect x="368" y="16" width="336" height="166" rx="7" fill="#FFFFFF" stroke="#C8B898" stroke-width="1.2"/>
+  <text x="384" y="38" font-size="12.5" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">场景 B：程序停下来等你按 y / n 确认</text>
+  <rect x="382" y="50" width="308" height="74" rx="5" fill="#161E1B"/>
+  <text x="394" y="72" font-size="12" fill="#DDE6E2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Install package pandoc (18 MB)?</text>
+  <text x="394" y="96" font-size="12.5" fill="#F2E2B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Proceed? [y/N] </text>
+  <rect x="514" y="84" width="8" height="15" fill="#7FB883"/>
+  <text x="384" y="146" font-size="11.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">看清将要做什么：确认继续就敲 <tspan font-weight="700" fill="#14211C">y</tspan> 回车，</text>
+  <text x="384" y="164" font-size="11.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif">不确定就敲 <tspan font-weight="700" fill="#14211C">n</tspan> 回车（大写字母是默认选项）。</text>
+</svg>
