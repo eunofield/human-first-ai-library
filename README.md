@@ -8,7 +8,7 @@
 
 ## 这座图书馆的三层结构
 
-1. **给普通人、孩子与长辈的 AI 通识书架（`guide/`，5 大主题 × 18 张 AI 通识卡片）**
+1. **给普通人、孩子与长辈的 AI 通识书架（`guide/`，5 大主题 × 19 张 AI 通识卡片）**
    告别冗长说教，每张卡片 2–3 分钟读完，均附「一句话看懂」「记住一条行动线」与「讲给孩子听」。重点讲清 AI 的工作原理与边界、人机关系与心智保护、提问力与核验力、安全防骗以及家庭亲子共读。过时卡片随时独立更新或移入 `guide/archive/` 归档。
 2. **给 AI Agent 的精选工具箱（`AGENT_INDEX.md` 与 `toolbox/`）**
    不仅收录 AI 工具，也收录 Zotero、Pandoc、LocalSend、BentoPDF 这类本身不带 AI、但可被 AI 串联进工作流的干净软件。帮普通人把手边轻量、免费的 AI 变得可靠、干净、听使唤。
@@ -17,7 +17,7 @@
 
 ## 快速开始
 
-### 给人类读者（5 大主题 × 18 张 AI 通识卡片）
+### 给人类读者（5 大主题 × 19 张 AI 通识卡片）
 请直接访问面向人类阅读排版的主页：**https://ailibrary.eunofield.com**（也可以在本仓库 `guide/` 按主题单张阅读）：
 
 - **主题一：认识 AI 的工作原理与边界**
@@ -25,6 +25,7 @@
   - [为什么 AI 擅长写代码和做题，却不能替人做人生决定？](guide/01-how-ai-works/02-strengths-and-limits.md)
   - [白话词汇卡（上）：模型、参数、推理模型、多模态与开源闭源](guide/01-how-ai-works/03-glossary-basics.md)
   - [白话词汇卡（下）：RAG、记忆、微调、API、MCP 与数字水印](guide/01-how-ai-works/04-glossary-advanced.md)
+  - [终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口](guide/01-how-ai-works/05-terminal-and-shell.md)
 - **主题二：人与 AI 的关系与心智保护**
   - [心智增幅：AI 是副驾驶，人是掌舵者](guide/02-human-and-mind/01-intelligence-augmentation.md)
   - [为什么 AI 说话那么像人？看懂“拟人错觉”与情感陪伴边界](guide/02-human-and-mind/02-anthropomorphism-and-companionship.md)

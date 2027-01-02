@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口 · AI 协作图书馆</title>
+  <meta name="description" content="AI 协作图书馆：终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口（Eunofield 晴旷之野 制作，源码公开，个人及非商业使用免费）。">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=20261231r1">
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="../../index.html">
+      <img class="site-emblem" src="../../eunofield-emblem-white-inline.svg" alt="" aria-hidden="true">
+      <span class="site-title-zh">AI 协作图书馆</span><span class="site-title-en">Human-First AI Library</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="../../index.html#lobby">大厅导览</a>
+      <a href="../../index.html#guides">AI 通识</a>
+      <a href="../../index.html#workflows">实用工作流</a>
+      <a href="../../index.html#ai-side-door">AI 侧门</a>
+      <a href="../../index.html#toolbox">精选工具箱</a>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-share" href="../../index.html#support">分享</a>
+      <a class="nav-support" href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg class="nav-toggle-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-toggle-label">菜单</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="main-content" tabindex="-1">
+<div class="container doc-layout">
+  <aside class="doc-sidebar" aria-label="目录">
+    <nav class="desktop-toc">
+      <div class="toc-group">
+  <p class="toc-heading">AI 通识卡片</p>
+  <div class="toc-sub"><p class="toc-subhead">主题一：认识 AI 的工作原理与边界</p><ul><li><a href="../../guide/01-how-ai-works/01-tokens-and-prediction.html">词元、书桌与概率接龙：AI 为什么聪明又会编造？</a></li><li><a href="../../guide/01-how-ai-works/02-strengths-and-limits.html">为什么 AI 擅长写代码和做题，却不能替人做人生决定？</a></li><li><a href="../../guide/01-how-ai-works/03-glossary-basics.html">白话词汇卡（上）：模型、参数、推理模型、多模态与开源闭源</a></li><li><a href="../../guide/01-how-ai-works/04-glossary-advanced.html">白话词汇卡（下）：RAG、记忆、微调、API、MCP 与数字水印</a></li><li><a href="../../guide/01-how-ai-works/05-terminal-and-shell.html" class="is-active" aria-current="page">终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题二：人与 AI 的关系与心智保护</p><ul><li><a href="../../guide/02-human-and-mind/01-intelligence-augmentation.html">心智增幅：AI 是副驾驶，人是掌舵者</a></li><li><a href="../../guide/02-human-and-mind/02-anthropomorphism-and-companionship.html">为什么 AI 说话那么像人？看懂“拟人错觉”与情感陪伴边界</a></li><li><a href="../../guide/02-human-and-mind/03-automation-bias.html">警惕“过度依赖”：为什么平时全交给 AI，出错时反而接管不过来？</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题三：提问、思考与日常协作</p><ul><li><a href="../../guide/03-inquiry-and-collaboration/01-four-step-asking.html">四步提问法：把模糊念头变成清晰行动</a></li><li><a href="../../guide/03-inquiry-and-collaboration/02-thinking-space-and-verification.html">守住“思考卡壳期”与交叉核验三步法</a></li><li><a href="../../guide/03-inquiry-and-collaboration/03-common-formats.html">和 AI 配合的通用格式：Markdown、HTML 与 GitHub</a></li><li><a href="../../guide/03-inquiry-and-collaboration/04-choosing-and-budgeting.html">怎么选 AI 不花冤枉钱：免费档、付费档与本地离线三层搭配</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题四：安全、隐私与家庭防骗</p><ul><li><a href="../../guide/04-safety-and-anti-scam/01-privacy-redlines.html">隐私红线：哪些信息绝不能发给云端 AI？</a></li><li><a href="../../guide/04-safety-and-anti-scam/02-poisoning-and-fakes.html">识破内容投毒、提示词注入与山寨下载站</a></li><li><a href="../../guide/04-safety-and-anti-scam/03-agent-permissions.html">当 AI 开始“自己动手”：智能体（Agent）的四条权限底线</a></li><li><a href="../../guide/04-safety-and-anti-scam/04-family-anti-scam-card.html">给家人的防骗三道防线：识破换脸、仿声与虚假科普（可打印口诀卡）</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题五：孩子、学生与家庭共读</p><ul><li><a href="../../guide/05-kids-and-family/01-age-tiered-guide.html">分龄陪伴指南：6–9 岁、10–15 岁、16 岁以上怎么用 AI？</a></li><li><a href="../../guide/05-kids-and-family/02-family-projects.html">4 个周末就能做的亲子探究小项目</a></li><li><a href="../../guide/05-kids-and-family/03-family-agreement-card.html">《家庭 AI 使用小约定》（可打印行动卡）</a></li></ul></div>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">实用工作流</p>
+  <ul><li><a href="../../workflows/README.html">工作流总览与组装原则</a></li><li><a href="../../workflows/voice-to-finished-doc.html">工作流 01：口述灵感 → 离线转写 → 协作改稿 → 导出成品</a></li><li><a href="../../workflows/deep-inquiry-and-research.html">工作流 02：主题探究与学术调研</a></li><li><a href="../../workflows/private-local-files.html">工作流 03：家庭与个人私密文件全离线处理</a></li><li><a href="../../workflows/three-tier-writing-and-review.html">工作流 04：三级写作与审阅（原文、主协作与侧边栏监督）</a></li><li><a href="../../workflows/multi-agent-review-and-audit.html">工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用）</a></li><li><a href="../../workflows/open-protocols-and-refs.html">进阶参考：开放协议与 AI 安全框架</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">精选工具箱</p>
+  <ul><li><a href="../../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../../toolbox/visual-and-docs.html">文档转换与视觉</a></li><li><a href="../../toolbox/web-and-coding.html">建站与前端基础件</a></li><li><a href="../../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI 助手</p>
+  <ul>
+    <li><a href="https://github.com/eunofield/human-first-ai-library" target="_blank" rel="noopener noreferrer">GitHub 仓库（AI 侧门）↗</a></li>
+    <li><a href="https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a></li>
+  </ul>
+</div>
+    </nav>
+  </aside>
+  <main class="doc-main">
+    <details class="mobile-toc">
+      <summary>目录切换</summary>
+      <nav aria-label="移动端目录">
+        <div class="toc-group">
+  <p class="toc-heading">AI 通识卡片</p>
+  <div class="toc-sub"><p class="toc-subhead">主题一：认识 AI 的工作原理与边界</p><ul><li><a href="../../guide/01-how-ai-works/01-tokens-and-prediction.html">词元、书桌与概率接龙：AI 为什么聪明又会编造？</a></li><li><a href="../../guide/01-how-ai-works/02-strengths-and-limits.html">为什么 AI 擅长写代码和做题，却不能替人做人生决定？</a></li><li><a href="../../guide/01-how-ai-works/03-glossary-basics.html">白话词汇卡（上）：模型、参数、推理模型、多模态与开源闭源</a></li><li><a href="../../guide/01-how-ai-works/04-glossary-advanced.html">白话词汇卡（下）：RAG、记忆、微调、API、MCP 与数字水印</a></li><li><a href="../../guide/01-how-ai-works/05-terminal-and-shell.html" class="is-active" aria-current="page">终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题二：人与 AI 的关系与心智保护</p><ul><li><a href="../../guide/02-human-and-mind/01-intelligence-augmentation.html">心智增幅：AI 是副驾驶，人是掌舵者</a></li><li><a href="../../guide/02-human-and-mind/02-anthropomorphism-and-companionship.html">为什么 AI 说话那么像人？看懂“拟人错觉”与情感陪伴边界</a></li><li><a href="../../guide/02-human-and-mind/03-automation-bias.html">警惕“过度依赖”：为什么平时全交给 AI，出错时反而接管不过来？</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题三：提问、思考与日常协作</p><ul><li><a href="../../guide/03-inquiry-and-collaboration/01-four-step-asking.html">四步提问法：把模糊念头变成清晰行动</a></li><li><a href="../../guide/03-inquiry-and-collaboration/02-thinking-space-and-verification.html">守住“思考卡壳期”与交叉核验三步法</a></li><li><a href="../../guide/03-inquiry-and-collaboration/03-common-formats.html">和 AI 配合的通用格式：Markdown、HTML 与 GitHub</a></li><li><a href="../../guide/03-inquiry-and-collaboration/04-choosing-and-budgeting.html">怎么选 AI 不花冤枉钱：免费档、付费档与本地离线三层搭配</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题四：安全、隐私与家庭防骗</p><ul><li><a href="../../guide/04-safety-and-anti-scam/01-privacy-redlines.html">隐私红线：哪些信息绝不能发给云端 AI？</a></li><li><a href="../../guide/04-safety-and-anti-scam/02-poisoning-and-fakes.html">识破内容投毒、提示词注入与山寨下载站</a></li><li><a href="../../guide/04-safety-and-anti-scam/03-agent-permissions.html">当 AI 开始“自己动手”：智能体（Agent）的四条权限底线</a></li><li><a href="../../guide/04-safety-and-anti-scam/04-family-anti-scam-card.html">给家人的防骗三道防线：识破换脸、仿声与虚假科普（可打印口诀卡）</a></li></ul></div><div class="toc-sub"><p class="toc-subhead">主题五：孩子、学生与家庭共读</p><ul><li><a href="../../guide/05-kids-and-family/01-age-tiered-guide.html">分龄陪伴指南：6–9 岁、10–15 岁、16 岁以上怎么用 AI？</a></li><li><a href="../../guide/05-kids-and-family/02-family-projects.html">4 个周末就能做的亲子探究小项目</a></li><li><a href="../../guide/05-kids-and-family/03-family-agreement-card.html">《家庭 AI 使用小约定》（可打印行动卡）</a></li></ul></div>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">实用工作流</p>
+  <ul><li><a href="../../workflows/README.html">工作流总览与组装原则</a></li><li><a href="../../workflows/voice-to-finished-doc.html">工作流 01：口述灵感 → 离线转写 → 协作改稿 → 导出成品</a></li><li><a href="../../workflows/deep-inquiry-and-research.html">工作流 02：主题探究与学术调研</a></li><li><a href="../../workflows/private-local-files.html">工作流 03：家庭与个人私密文件全离线处理</a></li><li><a href="../../workflows/three-tier-writing-and-review.html">工作流 04：三级写作与审阅（原文、主协作与侧边栏监督）</a></li><li><a href="../../workflows/multi-agent-review-and-audit.html">工作流 05：多 Agent 交叉审校与终审（代码维护与论文书稿通用）</a></li><li><a href="../../workflows/open-protocols-and-refs.html">进阶参考：开放协议与 AI 安全框架</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">精选工具箱</p>
+  <ul><li><a href="../../toolbox/writing-and-research.html">写作与学术调研</a></li><li><a href="../../toolbox/visual-and-docs.html">文档转换与视觉</a></li><li><a href="../../toolbox/web-and-coding.html">建站与前端基础件</a></li><li><a href="../../toolbox/automation-and-daily.html">日常整理与离线转写</a></li><li><a href="../../toolbox/VETTING_RULES.html">收录与反投毒核验标准</a></li></ul>
+</div>
+<div class="toc-group">
+  <p class="toc-heading">给 AI 助手</p>
+  <ul>
+    <li><a href="https://github.com/eunofield/human-first-ai-library" target="_blank" rel="noopener noreferrer">GitHub 仓库（AI 侧门）↗</a></li>
+    <li><a href="https://raw.githubusercontent.com/eunofield/human-first-ai-library/main/AGENT_INDEX.md" target="_blank" rel="noopener noreferrer">AGENT_INDEX.md 原文 ↗</a></li>
+  </ul>
+</div>
+      </nav>
+    </details>
+    <article class="prose">
+      <p class="card-breadcrumb"><a href="../../index.html#topic-01-how-ai-works">← 主题一：认识 AI 的工作原理与边界</a></p>
+<h1 id="终端terminal用文字指挥电脑的窗口也是-ai-借道动手的入口">终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口</h1>
+<p class="doc-dates">上线时间：2027-01-02 · 最近更新：2027-01-02</p>
+<blockquote>
+<p><strong>一句话看懂</strong>：终端原本是人用来“打字代替点鼠标”、直接指挥电脑的窗口；如今具备操作能力的 AI Agent 和编程助手，也常常借这道门来读文件、装工具、跑程序。看懂它在电脑里的位置，以及命令到底在<strong>你的电脑</strong>还是<strong>云端沙箱</strong>里执行，你才能在和 AI 协作时既放手让它跑腿，又随时握紧方向盘。</p>
+</blockquote>
+<h2 id="展开说清楚">展开说清楚</h2>
+<ol>
+<li><p><strong>终端在电脑里处于什么位置？（附位置与协作图）</strong></p>
+<p>平时我们靠点图标、拖窗口来用电脑，那是操作系统铺在外面的一层<strong>图形界面</strong>；而在它旁边，一直有一条更直接的文字通道——<strong>终端</strong>。AI 并没有另造一套系统，而是和人共用这条通道：</p></li>
+</ol>
+<figure class="diagram-figure" aria-label="终端在电脑与 AI 协作中的位置示意图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="terminal-diagram-title">
+  <title id="terminal-diagram-title">终端在电脑与 AI 协作中的位置：本机通道与云端沙箱对比</title>
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#174536"/>
+    </marker>
+    <marker id="arr-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4A5953"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="330" rx="6" fill="#F8F8F5"/>
+  <rect x="18" y="16" width="684" height="210" rx="6" fill="#FFFFFF" stroke="#C8B898" stroke-width="1.2"/>
+  <text x="32" y="36" font-size="12" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">你的电脑（本机环境：真实文件 · 软件 · 系统权限）</text>
+  <rect x="32" y="52" width="118" height="56" rx="6" fill="#174536"/>
+  <text x="91" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#F8F8F5" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">人（你）</text>
+  <text x="91" y="95" text-anchor="middle" font-size="11" fill="#E3ECE7" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">掌舵者 / 安全闸门</text>
+  <rect x="218" y="48" width="190" height="48" rx="6" fill="#EFEFE9" stroke="#14211C" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="313" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">图形界面（GUI）</text>
+  <text x="313" y="86" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">桌面 · 窗口 · 按钮（平时点鼠标）</text>
+  <rect x="218" y="124" width="150" height="66" rx="6" fill="#F0F5F2" stroke="#174536" stroke-width="1.6"/>
+  <text x="293" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">本机终端窗口</text>
+  <text x="293" y="164" text-anchor="middle" font-size="11" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">Terminal（文字柜台）</text>
+  <text x="293" y="180" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">输密码 · 确认 · Ctrl+C</text>
+  <rect x="414" y="124" width="118" height="66" rx="6" fill="#EFEFE9" stroke="#174536" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="473" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">Shell</text>
+  <text x="473" y="168" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">zsh / PowerShell</text>
+  <text x="473" y="183" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">听懂并执行命令</text>
+  <rect x="570" y="62" width="118" height="128" rx="6" fill="#174536" fill-opacity="0.08" stroke="#174536" stroke-width="1.3"/>
+  <text x="629" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">操作系统</text>
+  <text x="629" y="126" text-anchor="middle" font-size="11.5" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">本地文件</text>
+  <text x="629" y="144" text-anchor="middle" font-size="11.5" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">已装软件</text>
+  <text x="629" y="162" text-anchor="middle" font-size="11.5" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">系统权限</text>
+  <rect x="18" y="242" width="684" height="72" rx="6" fill="#EFEFE9" stroke="#14211C" stroke-opacity="0.18" stroke-dasharray="5 4" stroke-width="1.2"/>
+  <rect x="32" y="254" width="164" height="48" rx="6" fill="#FFFFFF" stroke="#174536" stroke-width="1.3"/>
+  <text x="114" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">AI Agent / 编程助手</text>
+  <text x="114" y="292" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">擅长读写纯文本命令</text>
+  <rect x="398" y="254" width="290" height="48" rx="6" fill="#FFFFFF" stroke="#4A5953" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="543" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">云端沙箱终端（隔离的临时云电脑）</text>
+  <text x="543" y="292" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">默认在此运行 · 碰不到你硬盘里的文件</text>
+  <path d="M 150 72 L 214 72" fill="none" stroke="#174536" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+  <path d="M 150 92 L 182 92 L 182 152 L 214 152" fill="none" stroke="#174536" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+  <path d="M 408 72 L 566 96" fill="none" stroke="#4A5953" stroke-width="1.3" marker-end="url(#arr-dashed)"/>
+  <path d="M 368 157 L 410 157" fill="none" stroke="#174536" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+  <path d="M 532 157 L 566 157" fill="none" stroke="#174536" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+  <path d="M 570 198 L 293 198 L 293 193" fill="none" stroke="#4A5953" stroke-dasharray="4 3" stroke-width="1.2" marker-end="url(#arr-dashed)"/>
+  <text x="432" y="214" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">返回执行结果 / 日志 / 报错</text>
+  <path d="M 196 278 L 394 278" fill="none" stroke="#4A5953" stroke-width="1.4" marker-end="url(#arr-dashed)"/>
+  <text x="295" y="271" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">默认隔离运行</text>
+  <path d="M 114 254 L 114 210 L 250 210 L 250 194" fill="none" stroke="#174536" stroke-dasharray="5 3" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+  <text x="182" y="236" text-anchor="middle" font-size="10.5" font-weight="600" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">仅在授权接入本机后借道</text>
+</svg>
+<figcaption>终端原本是人与操作系统直接对话的文字通道；AI 默认在云端沙箱隔离运行，仅在授权接入本机后才会借道你的本机终端。</figcaption>
+</figure>
+<p>- <strong>终端（Terminal）</strong>：打开后看到的那个纯文字窗口（通常黑底白字），相当于办事柜台。 - <strong>命令行（Command Line / CLI）</strong>：在窗口里输入的一行行文字指令，相当于递进去的条子。 - <strong>Shell</strong>：柜台后面真正听懂指令、去调动电脑系统的程序（macOS 默认是 <code>zsh</code>，Windows 常见 <code>PowerShell</code>）。 - <strong>先分清“命令在哪台机器上跑”</strong>：终端窗口开在哪、命令实际在哪台机器执行，是两件事。<strong>本机终端</strong>直接操作你自己的电脑、文件和权限；<strong>云端沙箱终端</strong>是网页版 AI 自带的临时隔离云电脑，能在云端算表、画图、跑脚本，但默认碰不到你硬盘里的文件，也装不了你本机的软件；至于常听到的 <strong>SSH 远程连接</strong>，只是从本机终端“拨号”连去控制另一台远方电脑的通道，并非另一种终端。</p>
+<ol>
+<li><p><strong>为什么 AI Agent 和氛围编程也要借这道门</strong></p>
+<p>图形界面是给人眼和鼠标设计的，按钮位置一变、弹窗一多，AI 就容易点偏；终端只认纯文本，正好契合语言模型读写文字的长处。一条简短的命令就能完成“把文件夹里两百张照片按日期改名”这类点鼠标极耗时的活，还能完整留痕、反复执行。现在常说的 <strong>AI 编程助手</strong>与<strong>氛围编程（Vibe Coding）</strong>，大多围绕这套循环运转：<strong>AI 思考 → 借终端敲命令 → 看返回结果 → 接着敲下一条</strong>。</p></li>
+<li><p><strong>为什么有时必须由你亲自在本机终端里敲命令？</strong></p>
+<p>哪怕 AI 已经能操作终端，协作里仍有四类关键时刻需要人亲自上手——这正是“人掌舵”的体现：</p>
+<ul>
+<li><strong>这一步必须在你的机器、你的权限下发生</strong>：网页版 AI 跑在云端沙箱里，碰不到你的电脑；即便接了本地 Agent，按最小权限原则，你也可以不给它自动执行权——由 AI 写出命令并讲清作用，你核对后自己复制进本机终端回车，把你变成最后一道安全闸门。</li>
+<li><strong>输密码与系统授权</strong>：涉及 <code>sudo</code> 管理员密码、Touch ID、首次授权访问文件夹或登录账号验证时，操作系统会刻意拦住自动化程序，必须本人输入确认。（小常识：在终端里输密码时，屏幕<strong>不会显示星号或黑点</strong>，这是防偷窥设计，正常敲完按回车即可。）</li>
+<li><strong>交互式确认与选择</strong>：不少安装工具运行到一半会停下来问你“按 <code>y</code> 继续 / 用方向键选配置 / 按 <code>q</code> 退出”，AI 容易在这里卡住，或者本就不该替你拍板，需要人亲自按一下。</li>
+<li><strong>接管卡顿与重启环境</strong>：装完新工具往往要关掉重开终端才能生效，程序跑偏或卡死时也需要你亲手按 <code>Ctrl + C</code> 叫停并清理现场。</li>
+</ul></li>
+<li><p><strong>普通人协作时，真正要看懂的 5 件事</strong></p>
+<p>无需背命令，但要能看清眼前发生了什么：</p>
+<ul>
+<li><strong>路径与当前目录（在哪动手）</strong>：命令行前面通常会显示当前所在的文件夹路径（比如 <code>~/Desktop</code> 里，<code>~</code> 代表你的个人主目录，<code>./</code> 代表当前文件夹）。路径就像抽屉套抽屉的地址，命令默认只作用在当前目录里。</li>
+<li><strong>动词决定风险（要干什么）</strong>：同样一行命令，只是查看、搜索，还是修改、删除、安装、联网发送，风险完全不同。</li>
+<li><strong>日志与报错（发生了什么）</strong>：终端里一口气滚出满屏英文，叫做<strong>日志（Log）</strong>，记录着程序每一步在干嘛。不用逐行读懂，也别被红字吓到——程序成功时往往很安静，失败时把最后几行报错原文直接复制给 AI，就是最有效的求助方式。</li>
+<li><strong>紧急刹车 <code>Ctrl + C</code></strong>：遇到程序卡死、跑偏或刷屏停不下来，按键盘上的 <strong><code>Ctrl + C</code></strong> 可以立刻中断当前任务（在终端里它不是“复制”，而是刹车键）。</li>
+<li><strong>两个高频词——包管理器与环境变量</strong>：AI 常说“先装个依赖”，背后调用的就是<strong>包管理器</strong>（如 macOS 的 Homebrew、Python 的 <code>pip</code>、Node.js 的 <code>npm</code>），它像官方软件仓库管理员，负责下载现成的开源零件；工具所需的 API 密钥或账号令牌，通常会放在<strong>环境变量</strong>或本地 <code>.env</code> 文件里，相当于锁在自己抽屉里的门禁卡——<strong>绝不要把密钥直接贴进聊天框、截图或公开文件</strong>。</li>
+</ul></li>
+<li><p><strong>红线与安全协作规矩</strong></p>
+<p>本机终端没有回收站，也没有“你确定要删除吗”的弹窗，删掉往往就真的没了；以 <code>sudo</code> 开头的命令等于动用电脑最高管理员权限，出事影响整个系统；从网页或陌生教程直接复制的命令可能夹带恶意代码。 和 AI 协作时守住四条规矩：<strong>先让 AI 用白话讲清这条命令做什么、再放行</strong>；涉及删除、覆盖、安装、联网外发的动作逐条确认；改重要文件前先备份或用 Git 留好退路；看不懂的命令绝不闭眼回车（更多权限与防投毒细节，可延伸阅读主题四的<a href="../04-safety-and-anti-scam/02-poisoning-and-fakes.html">内容投毒与山寨下载</a>和<a href="../04-safety-and-anti-scam/03-agent-permissions.html">智能体权限底线</a>）。</p></li>
+</ol>
+<h2 id="记住一条行动线">记住一条行动线</h2>
+<ul>
+<li>放行或亲自敲下任何一条终端命令前，先问三句：<strong>在哪台机器、哪个文件夹？动什么东西？能撤销吗？</strong> 三句都答得上来再回车，跑偏了立刻按 <code>Ctrl + C</code> 叫停。</li>
+</ul>
+<section class="kids-callout" aria-label="讲给孩子听">
+<h2 id="讲给孩子听">讲给孩子听</h2>
+<p>电脑平时像一个带按钮的玩具，点哪里动哪里；终端像玩具背面的遥控键盘，本来就是留给人直接指挥它的，现在 AI 也会借这块键盘帮忙干活。不过要先看清这块键盘连的是<strong>你自己的电脑</strong>，还是 AI 在云端借来的<strong>临时练习机</strong>；只要连的是自己电脑，就没有“后悔键”，每次按下之前都要先看清。</p>
+</section>
+    </article>
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-link pager-prev" href="../../guide/01-how-ai-works/04-glossary-advanced.html"><span class="pager-dir">← 上一张</span><span class="pager-title">白话词汇卡（下）：RAG、记忆、微调、API、MCP 与数字水印</span></a><a class="pager-link pager-next" href="../../guide/02-human-and-mind/01-intelligence-augmentation.html"><span class="pager-dir">下一张 →</span><span class="pager-title">心智增幅：AI 是副驾驶，人是掌舵者</span></a>
+    </nav>
+  </main>
+</div>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy"><span class="footer-meta"><img class="footer-emblem" src="../../eunofield-emblem-white-inline.svg" alt="" aria-hidden="true"><span>© 2026 <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">Eunofield 晴旷之野</a> · AI 协作图书馆 (PolyForm Noncommercial 1.0.0)</span></span></p>
+    <p class="footer-links">
+      <a href="https://eunofield.com" target="_blank" rel="noopener noreferrer">eunofield.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://eunofield.com/support?lang=zh" target="_blank" rel="noopener noreferrer">支持与赞助</a>
+      <span aria-hidden="true">·</span>
+      商业授权联系：<a href="mailto:hello@eunofield.com">hello@eunofield.com</a>
+    </p>
+    <p class="footer-source-note">源码公开 · 个人及非商业使用免费，商业使用欢迎联系</p>
+  </div>
+</footer>
+<script src="../../main.js?v=20261231r1" defer></script>
+</body>
+</html>

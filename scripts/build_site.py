@@ -11,6 +11,7 @@ Usage (from repository root):
 
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import re
@@ -41,9 +42,9 @@ GUIDE_TOPICS = [
     {
         "id": "01-how-ai-works",
         "short": "认识原理",
-        "map_note": "看懂词元、幻觉与常见术语",
+        "map_note": "看懂词元、术语与终端入口",
         "title": "主题一：认识 AI 的工作原理与边界",
-        "intro": "不讲公式，只用日常例子讲清 AI 为什么聪明、为什么会编造、擅长哪些任务，以及新闻里常见的 AI 词汇到底指什么。",
+        "intro": "不讲公式，只用日常例子讲清 AI 为什么聪明、为什么会编造、擅长哪些任务，以及新闻里常见的 AI 词汇和终端入口到底怎么回事。",
         "cards": [
             {
                 "slug": "01-tokens-and-prediction",
@@ -64,6 +65,11 @@ GUIDE_TOPICS = [
                 "slug": "04-glossary-advanced",
                 "title": "白话词汇卡（下）：RAG、记忆、微调、API、MCP 与数字水印",
                 "summary": "看清 AI 怎么查资料、连软件，以及数字水印能防什么、防不了什么。",
+            },
+            {
+                "slug": "05-terminal-and-shell",
+                "title": "终端（Terminal）：用文字指挥电脑的窗口，也是 AI 借道动手的入口",
+                "summary": "分清本机终端、云端沙箱与 SSH，看懂终端在电脑与 AI 协作中的位置，以及何时须由人亲手接管。",
             },
         ],
     },
@@ -511,6 +517,7 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
             continue
 
         if stripped.startswith("```"):
+            fence_lang = stripped[3:].strip().lower()
             code_lines: list[str] = []
             i += 1
             while i < n and not lines[i].strip().startswith("```"):
@@ -518,7 +525,11 @@ def render_blocks(lines: list[str], rel_prefix: str = "") -> str:
                 i += 1
             if i < n:
                 i += 1
-            code_text = html.escape("\n".join(code_lines))
+            raw_code = "\n".join(code_lines)
+            if fence_lang == "mermaid" and ("本机终端窗口" in raw_code or "云端沙箱终端" in raw_code):
+                out.append(TERMINAL_POSITION_DIAGRAM_HTML)
+                continue
+            code_text = html.escape(raw_code)
             out.append(
                 '<div class="code-block-wrap">'
                 '<div class="code-block-bar">'
@@ -875,7 +886,7 @@ def build_home_page(last_verified: str, tools: list[dict[str, str]]) -> str:
 
     map_nodes = []
     topic_tabs = [
-        '<button type="button" class="topic-tab is-active" data-topic-filter="all" aria-pressed="true">全部主题（18）</button>'
+        f'<button type="button" class="topic-tab is-active" data-topic-filter="all" aria-pressed="true">全部主题（{len(ALL_GUIDE_CARDS)}）</button>'
     ]
     topic_shelves = []
 
@@ -1138,7 +1149,8 @@ def get_git_dates(path: Path) -> tuple[str, str]:
             return dates[-1], dates[0]
     except OSError:
         pass
-    return "", ""
+    today = datetime.date.today().isoformat()
+    return today, today
 
 
 def build_article_page(
@@ -2523,6 +2535,32 @@ code {
   margin: 1.75rem 0;
 }
 
+/* Embedded static SVG diagrams */
+.diagram-figure {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1rem 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.diagram-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-figure figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.55;
+}
+
 /* Kids callout for parent-child co-reading */
 .kids-callout {
   margin: 1.85rem 0 1.25rem;
@@ -3197,6 +3235,61 @@ MAIN_JS_TEMPLATE = """\
   setupShareLibrary();
 })();
 """
+
+TERMINAL_POSITION_DIAGRAM_HTML = """<figure class="diagram-figure" aria-label="终端在电脑与 AI 协作中的位置示意图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="terminal-diagram-title">
+  <title id="terminal-diagram-title">终端在电脑与 AI 协作中的位置：本机通道与云端沙箱对比</title>
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#174536"/>
+    </marker>
+    <marker id="arr-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4A5953"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="330" rx="6" fill="#F8F8F5"/>
+  <rect x="18" y="16" width="684" height="210" rx="6" fill="#FFFFFF" stroke="#C8B898" stroke-width="1.2"/>
+  <text x="32" y="36" font-size="12" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">你的电脑（本机环境：真实文件 · 软件 · 系统权限）</text>
+  <rect x="32" y="52" width="118" height="56" rx="6" fill="#174536"/>
+  <text x="91" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#F8F8F5" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">人（你）</text>
+  <text x="91" y="95" text-anchor="middle" font-size="11" fill="#E3ECE7" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">掌舵者 / 安全闸门</text>
+  <rect x="218" y="48" width="190" height="48" rx="6" fill="#EFEFE9" stroke="#14211C" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="313" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">图形界面（GUI）</text>
+  <text x="313" y="86" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">桌面 · 窗口 · 按钮（平时点鼠标）</text>
+  <rect x="218" y="124" width="150" height="66" rx="6" fill="#F0F5F2" stroke="#174536" stroke-width="1.6"/>
+  <text x="293" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">本机终端窗口</text>
+  <text x="293" y="164" text-anchor="middle" font-size="11" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">Terminal（文字柜台）</text>
+  <text x="293" y="180" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">输密码 · 确认 · Ctrl+C</text>
+  <rect x="414" y="124" width="118" height="66" rx="6" fill="#EFEFE9" stroke="#174536" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="473" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">Shell</text>
+  <text x="473" y="168" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">zsh / PowerShell</text>
+  <text x="473" y="183" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">听懂并执行命令</text>
+  <rect x="570" y="62" width="118" height="128" rx="6" fill="#174536" fill-opacity="0.08" stroke="#174536" stroke-width="1.3"/>
+  <text x="629" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">操作系统</text>
+  <text x="629" y="126" text-anchor="middle" font-size="11.5" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">本地文件</text>
+  <text x="629" y="144" text-anchor="middle" font-size="11.5" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">已装软件</text>
+  <text x="629" y="162" text-anchor="middle" font-size="11.5" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">系统权限</text>
+  <rect x="18" y="242" width="684" height="72" rx="6" fill="#EFEFE9" stroke="#14211C" stroke-opacity="0.18" stroke-dasharray="5 4" stroke-width="1.2"/>
+  <rect x="32" y="254" width="164" height="48" rx="6" fill="#FFFFFF" stroke="#174536" stroke-width="1.3"/>
+  <text x="114" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">AI Agent / 编程助手</text>
+  <text x="114" y="292" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">擅长读写纯文本命令</text>
+  <rect x="398" y="254" width="290" height="48" rx="6" fill="#FFFFFF" stroke="#4A5953" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="543" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#14211C" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">云端沙箱终端（隔离的临时云电脑）</text>
+  <text x="543" y="292" text-anchor="middle" font-size="11" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">默认在此运行 · 碰不到你硬盘里的文件</text>
+  <path d="M 150 72 L 214 72" fill="none" stroke="#174536" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+  <path d="M 150 92 L 182 92 L 182 152 L 214 152" fill="none" stroke="#174536" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+  <path d="M 408 72 L 566 96" fill="none" stroke="#4A5953" stroke-width="1.3" marker-end="url(#arr-dashed)"/>
+  <path d="M 368 157 L 410 157" fill="none" stroke="#174536" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+  <path d="M 532 157 L 566 157" fill="none" stroke="#174536" stroke-width="1.6" marker-end="url(#arr-solid)"/>
+  <path d="M 570 198 L 293 198 L 293 193" fill="none" stroke="#4A5953" stroke-dasharray="4 3" stroke-width="1.2" marker-end="url(#arr-dashed)"/>
+  <text x="432" y="214" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">返回执行结果 / 日志 / 报错</text>
+  <path d="M 196 278 L 394 278" fill="none" stroke="#4A5953" stroke-width="1.4" marker-end="url(#arr-dashed)"/>
+  <text x="295" y="271" text-anchor="middle" font-size="10.5" fill="#4A5953" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">默认隔离运行</text>
+  <path d="M 114 254 L 114 210 L 250 210 L 250 194" fill="none" stroke="#174536" stroke-dasharray="5 3" stroke-width="1.5" marker-end="url(#arr-solid)"/>
+  <text x="182" y="236" text-anchor="middle" font-size="10.5" font-weight="600" fill="#174536" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">仅在授权接入本机后借道</text>
+</svg>
+<figcaption>终端原本是人与操作系统直接对话的文字通道；AI 默认在云端沙箱隔离运行，仅在授权接入本机后才会借道你的本机终端。</figcaption>
+</figure>"""
 
 INLINE_EMBLEM_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="80.79 176.48 350.42 151.04" fill="none">\n  <circle cx="256.0" cy="205.48" r="29.00" fill="#F8F8F5"/>\n  <path d="M 80.79 300.94 L 85.47 298.63 L 90.22 296.55 L 95.00 294.57 L 99.79 292.67 L 104.59 290.83 L 109.40 289.06 L 114.22 287.35 L 119.05 285.70 L 123.88 284.11 L 128.72 282.58 L 133.57 281.11 L 138.42 279.70 L 143.28 278.34 L 148.14 277.04 L 153.01 275.80 L 157.88 274.62 L 162.76 273.49 L 167.64 272.42 L 172.53 271.41 L 177.42 270.45 L 182.31 269.55 L 187.21 268.71 L 192.11 267.93 L 197.01 267.21 L 201.92 266.54 L 206.82 265.93 L 211.74 265.38 L 216.65 264.89 L 221.56 264.45 L 226.48 264.07 L 231.40 263.75 L 236.32 263.49 L 241.24 263.29 L 246.16 263.14 L 251.08 263.05 L 256.00 263.03 L 260.92 263.05 L 265.84 263.14 L 270.76 263.29 L 275.68 263.49 L 280.60 263.75 L 285.52 264.07 L 290.44 264.45 L 295.35 264.89 L 300.26 265.38 L 305.18 265.93 L 310.08 266.54 L 314.99 267.21 L 319.89 267.93 L 324.79 268.71 L 329.69 269.55 L 334.58 270.45 L 339.47 271.41 L 344.36 272.42 L 349.24 273.49 L 354.12 274.62 L 358.99 275.80 L 363.86 277.04 L 368.72 278.34 L 373.58 279.70 L 378.43 281.11 L 383.28 282.58 L 388.12 284.11 L 392.95 285.70 L 397.78 287.35 L 402.60 289.06 L 407.41 290.83 L 412.21 292.67 L 417.00 294.57 L 421.78 296.55 L 426.53 298.63 L 431.21 300.94 L 431.21 300.94 L 426.15 299.67 L 421.17 298.27 L 416.21 296.88 L 411.27 295.51 L 406.34 294.18 L 401.41 292.88 L 396.50 291.61 L 391.59 290.39 L 386.69 289.21 L 381.80 288.08 L 376.91 286.98 L 372.03 285.93 L 367.16 284.92 L 362.28 283.95 L 357.42 283.03 L 352.56 282.15 L 347.70 281.31 L 342.85 280.52 L 338.00 279.77 L 333.16 279.06 L 328.32 278.40 L 323.48 277.78 L 318.65 277.20 L 313.81 276.67 L 308.99 276.18 L 304.16 275.73 L 299.34 275.32 L 294.52 274.96 L 289.70 274.64 L 284.88 274.36 L 280.07 274.13 L 275.25 273.94 L 270.44 273.79 L 265.62 273.68 L 260.81 273.62 L 256.00 273.60 L 251.19 273.62 L 246.38 273.68 L 241.56 273.79 L 236.75 273.94 L 231.93 274.13 L 227.12 274.36 L 222.30 274.64 L 217.48 274.96 L 212.66 275.32 L 207.84 275.73 L 203.01 276.18 L 198.19 276.67 L 193.35 277.20 L 188.52 277.78 L 183.68 278.40 L 178.84 279.06 L 174.00 279.77 L 169.15 280.52 L 164.30 281.31 L 159.44 282.15 L 154.58 283.03 L 149.72 283.95 L 144.84 284.92 L 139.97 285.93 L 135.09 286.98 L 130.20 288.08 L 125.31 289.21 L 120.41 290.39 L 115.50 291.61 L 110.59 292.88 L 105.66 294.18 L 100.73 295.51 L 95.79 296.88 L 90.83 298.27 L 85.85 299.67 L 80.79 300.94 Z" fill="#F8F8F5"/>\n  <path d="M 138.19 327.52 L 141.34 326.00 L 144.55 324.63 L 147.76 323.32 L 150.99 322.06 L 154.22 320.85 L 157.45 319.67 L 160.70 318.54 L 163.95 317.45 L 167.20 316.40 L 170.45 315.39 L 173.71 314.41 L 176.98 313.48 L 180.24 312.58 L 183.51 311.72 L 186.79 310.90 L 190.06 310.12 L 193.34 309.37 L 196.62 308.66 L 199.91 307.99 L 203.20 307.36 L 206.48 306.77 L 209.78 306.21 L 213.07 305.69 L 216.36 305.21 L 219.66 304.77 L 222.96 304.37 L 226.26 304.00 L 229.56 303.68 L 232.86 303.39 L 236.17 303.14 L 239.47 302.93 L 242.78 302.76 L 246.08 302.62 L 249.39 302.52 L 252.69 302.47 L 256.00 302.45 L 259.31 302.47 L 262.61 302.52 L 265.92 302.62 L 269.22 302.76 L 272.53 302.93 L 275.83 303.14 L 279.14 303.39 L 282.44 303.68 L 285.74 304.00 L 289.04 304.37 L 292.34 304.77 L 295.64 305.21 L 298.93 305.69 L 302.22 306.21 L 305.52 306.77 L 308.80 307.36 L 312.09 307.99 L 315.38 308.66 L 318.66 309.37 L 321.94 310.12 L 325.21 310.90 L 328.49 311.72 L 331.76 312.58 L 335.02 313.48 L 338.29 314.41 L 341.55 315.39 L 344.80 316.40 L 348.05 317.45 L 351.30 318.54 L 354.55 319.67 L 357.78 320.85 L 361.01 322.06 L 364.24 323.32 L 367.45 324.63 L 370.66 326.00 L 373.81 327.52 L 373.81 327.52 L 370.42 326.66 L 367.08 325.71 L 363.75 324.77 L 360.43 323.85 L 357.11 322.95 L 353.81 322.07 L 350.50 321.22 L 347.21 320.40 L 343.91 319.61 L 340.63 318.84 L 337.34 318.10 L 334.06 317.40 L 330.78 316.72 L 327.51 316.07 L 324.23 315.44 L 320.96 314.85 L 317.70 314.29 L 314.44 313.75 L 311.17 313.25 L 307.92 312.77 L 304.66 312.33 L 301.41 311.91 L 298.15 311.52 L 294.90 311.16 L 291.66 310.83 L 288.41 310.53 L 285.16 310.26 L 281.92 310.01 L 278.68 309.80 L 275.44 309.61 L 272.20 309.45 L 268.96 309.32 L 265.72 309.22 L 262.48 309.15 L 259.24 309.11 L 256.00 309.09 L 252.76 309.11 L 249.52 309.15 L 246.28 309.22 L 243.04 309.32 L 239.80 309.45 L 236.56 309.61 L 233.32 309.80 L 230.08 310.01 L 226.84 310.26 L 223.59 310.53 L 220.34 310.83 L 217.10 311.16 L 213.85 311.52 L 210.59 311.91 L 207.34 312.33 L 204.08 312.77 L 200.83 313.25 L 197.56 313.75 L 194.30 314.29 L 191.04 314.85 L 187.77 315.44 L 184.49 316.07 L 181.22 316.72 L 177.94 317.40 L 174.66 318.10 L 171.37 318.84 L 168.09 319.61 L 164.79 320.40 L 161.50 321.22 L 158.19 322.07 L 154.89 322.95 L 151.57 323.85 L 148.25 324.77 L 144.92 325.71 L 141.58 326.66 L 138.19 327.52 Z" fill="#F8F8F5"/>\n</svg>\n'
 

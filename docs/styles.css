@@ -1303,6 +1303,32 @@ code {
   margin: 1.75rem 0;
 }
 
+/* Embedded static SVG diagrams */
+.diagram-figure {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1rem 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.diagram-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-figure figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.55;
+}
+
 /* Kids callout for parent-child co-reading */
 .kids-callout {
   margin: 1.85rem 0 1.25rem;
